@@ -56,7 +56,7 @@ export function Benchmarks({ here }: { here?: boolean }) {
         <div className="bench">
           <div>
             <Tabs label="Benchmarks" name="bench" className="number-list" items={BENCHMARKS} value={id} onChange={setId} vertical
-              render={(b, i) => <><span className="num">0{i + 1}</span><strong>{b.name}</strong><small>{b.about}</small></>} />
+              render={(b) => <><strong>{b.name}</strong><small>{b.about}</small></>} />
             <p className="metric">{test.metric}</p>
           </div>
           <div className="card panel" data-play="" {...panelProps('bench', id)}>

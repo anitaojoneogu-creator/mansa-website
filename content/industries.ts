@@ -56,7 +56,7 @@ export const INDUSTRIES: Industry[] = [
     ],
   },
   {
-    slug: 'education', name: 'Education', short: 'Education', photo: 'gourds', story: 'Nile Learning',
+    slug: 'education', name: 'Education', short: 'Education', photo: 'baobab', story: 'Nile Learning',
     title: 'Teach and learn in the languages students think in',
     lead: `Help teachers explain, students practice and schools talk with families, in ${ALL}.`,
     built: 'Built for schools, universities and learning teams',
@@ -106,7 +106,7 @@ export const INDUSTRIES: Industry[] = [
     ],
   },
   {
-    slug: 'government-and-legal', name: 'Government and legal', short: 'Government', photo: 'pottery', story: 'Kora Bank',
+    slug: 'government-and-legal', name: 'Government and legal', short: 'Government', photo: 'dusk', story: 'Kora Bank',
     title: 'Public services in every language citizens speak',
     lead: `Help citizens understand forms, rights and services, and help legal teams work across languages, in ${ALL}.`,
     built: 'Built for public agencies, courts and legal aid teams',
@@ -171,7 +171,7 @@ export const INDUSTRIES: Industry[] = [
     ],
   },
   {
-    slug: 'nonprofits', name: 'Nonprofits', short: 'Nonprofits', photo: 'hands', story: 'Sahel Agro',
+    slug: 'nonprofits', name: 'Nonprofits', short: 'Nonprofits', photo: 'lantern', story: 'Sahel Agro',
     title: 'Reach every community in its own language',
     lead: `Help program, health and outreach teams share information, gather feedback and serve communities in ${ALL}.`,
     built: 'Built for NGOs, foundations and community groups',

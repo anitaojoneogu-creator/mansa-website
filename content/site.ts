@@ -168,7 +168,7 @@ export const FOOTER_WORDS: [path: string, words: string, dark?: boolean][] = [
 ];
 
 // Pages that open on a dark photo, where the header is dark too.
-export const DARK_HEADER = ['/products/mansa-ai', '/products/transcribe', '/products/voice-agents', '/products/mansa-nano', '/enterprise', '/enterprise/api'];
+export const DARK_HEADER = ['/', '/products/mansa-ai', '/products/transcribe', '/products/voice-agents', '/products/mansa-nano', '/enterprise', '/enterprise/api'];
 
 // Pages the menus link to that have no design yet. Each shows a "Coming soon" page.
 export const PAGES = new Map<string, string>(

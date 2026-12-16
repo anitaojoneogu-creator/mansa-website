@@ -36,13 +36,13 @@
 .greetings li:nth-child(4) { top: -3.5rem; left: 1rem; --lean: 3deg; --sway: 7.8s; }
 .greetings li > div { padding: 1.125rem 1.25rem; border-radius: 1.25rem; background: var(--bg-cream-dark); color: var(--ink); font-size: .9375rem; line-height: 1.5; box-shadow: var(--shadow); rotate: var(--lean); pointer-events: auto; }
 .greetings b { display: block; margin-bottom: .25rem; font-size: .75rem; font-weight: 600; color: var(--maroon); }
-/* Blurred photos, further away than the cards. The last one ends above the foot of the section, or it would be cut off straight. */
+/* Photos, further away than the cards. The last one ends above the foot of the section, or it would be cut off straight. */
 .adrift { position: absolute; inset: 0 calc(50% - 50vw); pointer-events: none; }
 .adrift > div { position: absolute; width: 15rem; aspect-ratio: 4 / 3; overflow: clip; border-radius: 1.25rem; opacity: .75; }
 .adrift img { object-fit: cover; }
-.adrift > div:nth-child(1) { left: 3%; top: 13rem; width: 12rem; filter: blur(14px); }
-.adrift > div:nth-child(2) { left: -5rem; top: 43rem; filter: blur(5px); }
-.adrift > div:nth-child(3) { right: 7%; bottom: -8rem; filter: blur(10px); }
+.adrift > div:nth-child(1) { left: 3%; top: 13rem; width: 12rem; }
+.adrift > div:nth-child(2) { left: -5rem; top: 43rem; }
+.adrift > div:nth-child(3) { right: 7%; bottom: -8rem; }
 /* The orbit. A tile's place comes from --go, the angle the whole orbit has turned. Tiles at the front are larger. */
 .ring { position: relative; container-type: size; display: grid; place-items: center; width: min(56rem, 100% - 6rem); aspect-ratio: 2.4; margin-top: 6.5rem; }
 .ring > * { grid-area: 1 / 1; }

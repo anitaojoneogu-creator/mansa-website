@@ -3,8 +3,10 @@
 import { type MouseEvent, type ReactNode, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { INDUSTRIES } from '@/content/products';
-import { Hills } from './BuiltWith';
+import { Picture } from './Screen';
 import { Go, Icon } from './ui';
+
+const PLACES = ['market', 'hills', 'night', 'baobab', 'seeds']; // one for each industry, in order
 
 /** `screens`: one phone for each industry, in the same order. It starts playing when its panel opens. */
 export function Industries({ screens }: { screens: ReactNode[] }) {
@@ -23,18 +25,18 @@ export function Industries({ screens }: { screens: ReactNode[] }) {
   return (
     <section className="section" id="solutions" aria-labelledby="industries-title">
       <div className="wrap">
-        <h2 id="industries-title" className="h2-sm">Proven where language matters most</h2>
+        <h2 id="industries-title" className="h2-lg">Proven where language matters most</h2>
         <p className="under">Five places Mansa is already a fit.</p>
         <ul className="industries">
           {INDUSTRIES.map((item, i) => (
             <li key={item.id} data-look={item.id} data-open={open === item.id}>
-              {item.id === 'support' && <Hills />}
+              <Picture name={`photo-${PLACES[i]}`} sizes="(max-width: 68rem) 100vw, 70rem" />
               <button type="button" aria-expanded={open === item.id} aria-controls={`industry-${item.id}`} onClick={choose(item.id)}>
-                <span className="num">0{i + 1}</span><span className="name">{item.label}</span><i className="round"><Icon name="out" /></i>
+                <span className="name">{item.label}</span><i className="round"><Icon name="out" /></i>
               </button>
               <div className="inside" id={`industry-${item.id}`} tabIndex={-1} role="group" aria-label={item.label} inert={open !== item.id}>
                 <div>
-                  <p className="label">{item.label}</p>
+                  <p className="mono">{item.label}</p>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                   <Go className="more" href={item.href}>{item.cta} <Icon name="arrow" /></Go>

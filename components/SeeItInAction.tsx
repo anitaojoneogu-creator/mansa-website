@@ -30,16 +30,15 @@ export function SeeItInAction() {
   return (
     <section className="section" id="see-it" aria-labelledby="see-title">
       <div className="wrap">
-        <Eyebrow>See it in action</Eyebrow>
-        <h2 id="see-title">See Mansa in the real world</h2>
-        <Tabs label="Choose a scene" name="film" className="step-tabs" items={FILMS} value={id} onChange={(next) => { setHeld(true); setId(next); seek(0); setTurn((t) => t + 1); }}
-          render={(p, i) => <><span className="num">0{i + 1}</span>{p.short}</>} />
+        <div className="center-head"><Eyebrow>See it in action</Eyebrow><h2 id="see-title" className="h2-lg">See Mansa in the real world</h2></div>
+        <Tabs label="Choose a scene" name="film" className="pill-tabs framed" items={FILMS} value={id} onChange={(next) => { setHeld(true); setId(next); seek(0); setTurn((t) => t + 1); }}
+          render={(p) => p.short} />
         <div className="film" ref={box} {...panelProps('film', id)}>
-          <Image key={film.image} src={file(film.image)} alt="" fill sizes="(max-width: 78rem) 100vw, 1200px" />
+          <Image key={film.image} src={file(film.image)} alt="" fill sizes="(max-width: 90rem) 100vw, 84rem" quality={90} />
           <div className="film-left">
             <button type="button" className="round big" aria-label={playing ? 'Pause the scene' : 'Play the scene'} onClick={() => setPlaying(!playing)}><Icon name={playing ? 'pause' : 'play'} /></button>
             <div>
-              <p className="label">0{FILMS.indexOf(product) + 1} / {product.name} · {film.place}</p>
+              <p className="mono">{product.name} · {film.place}</p>
               <h3>{film.title}</h3>
               <p>{film.text}</p>
             </div>

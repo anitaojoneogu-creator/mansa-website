@@ -97,7 +97,7 @@ export function Chip({ children }: { children: ReactNode }) {
 }
 
 export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="eyebrow">{children}</p>;
+  return <p className="mono eyebrow">{children}</p>;
 }
 
 /** Text that may be in an African language. Sets the language for screen readers and a font that has every letter. */

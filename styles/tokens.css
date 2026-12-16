@@ -20,24 +20,12 @@
   --line-dark: rgb(251 248 242 / .16);
   --on-dark-muted: rgb(251 248 242 / .72);
 
-  /* Illustration and panel colours */
+  /* Panel colours */
   --taupe: #b2a495;
-  --green: #24302b;
-  --blush: #e9c2aa;
-  --sand: #f7ebda;
-  --sun: #faf5ea;
-  --hill: #8b5a2b;
-  --hill-dark: #6b3e1e;
-  --sky: linear-gradient(#f3ddaf, #e9c681);
-  --dusk: linear-gradient(90deg, #f3ddb0, #f3d4c1);
 
   --panel-blush: #ecd9cb; /* worked examples and code panels */
   --panel-olive: #e3dec4;
   --ember: rgb(122 60 26 / .75);
-
-  /* Soft glows, always behind content */
-  --glow-gold: rgb(232 177 92 / .28);
-  --glow-rose: rgb(194 87 31 / .14);
 
   /* Code windows and status labels */
   --window-red: #e0674c;
@@ -78,6 +66,7 @@
 
   --section: clamp(4.5rem, 3rem + 5vw, 6.5rem);
   --wide: min(84rem, 100% - 2 * var(--gutter)); /* the header, and anything wider than the text */
+  --wide-inside: min(84rem, 100vw - 2 * var(--gutter)); /* the same width, for a part that sits inside .wrap */
   --gutter: max(clamp(1.25rem, .6rem + 2.8vw, 3rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 
   --r-sm: .75rem;

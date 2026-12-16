@@ -83,7 +83,7 @@ export const STORY_PAGES: Story[] = [
     more: ['kora-bank', 'lumo-telecom', 'sahel-agro'],
   },
   {
-    slug: 'nile-learning', photo: 'gourds', tile: 'gourds', screen: 'swahili',
+    slug: 'nile-learning', photo: 'baobab', tile: 'gourds', screen: 'swahili',
     title: 'How Nile Learning gives every student homework help in Swahili',
     card: 'Gives students homework help in Swahili and English after school.',
     stats: [['2.5x', 'as many questions answered after school'], ['18', 'partner schools'], ['3', 'reading levels for every answer']],

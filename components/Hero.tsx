@@ -7,6 +7,7 @@ import { DEMOS } from '@/content/products';
 import { LANGUAGE_COUNT, LINKS } from '@/content/site';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { FilmButton, saving } from './Film';
+import { Picture } from './Screen';
 import { panelProps, Tabs } from './Tabs';
 import { ButtonLink, Chip, Icon, Phrase, Wave, Words } from './ui';
 
@@ -51,13 +52,14 @@ export function Hero() {
 
   return (
     <section className="hero" data-running={running} aria-labelledby="hero-title">
+      <div className="hero-back"><Picture name="photo-dusk" sizes="100vw" first /></div>
       <div className="wrap hero-copy">
         <Chip>Built for how Africa actually speaks</Chip>
         <h1 id="hero-title"><Words>Speak the way Africa speaks.</Words></h1>
         <p className="lead">Mansa understands conversations the way people really talk: across {LANGUAGE_COUNT} African languages and accents, and the language mixing that happens in every sentence.</p>
         <div className="cta-row">
-          <ButtonLink href={LINKS.app} size="lg" arrow>Try Mansa</ButtonLink>
-          <ButtonLink href="#see-it" size="lg" variant="outline">See it in action</ButtonLink>
+          <ButtonLink href={LINKS.app} variant="light" size="lg" arrow>Try Mansa</ButtonLink>
+          <ButtonLink href="#see-it" size="lg" variant="quiet">See it in action</ButtonLink>
         </div>
         <div className="signal">
           <Wave bars={44} live={running} />

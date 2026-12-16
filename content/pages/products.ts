@@ -102,10 +102,10 @@ export const MANSA_AI: Page = {
     {
       kind: 'tabs', told: 'deck', id: 'work', center: true, title: 'From first question to finished work', text: 'Go deep on any document, voice note or conversation, in the language it happened in.',
       items: [
-        { id: 'ask', name: 'Ask', title: '', media: { screen: 'feedback', photo: 'grass' } },
-        { id: 'translate', name: 'Translate', title: '', media: { screen: 'translate', photo: 'pottery' } },
+        { id: 'ask', name: 'Ask', title: '', media: { screen: 'feedback', photo: 'dusk' } },
+        { id: 'translate', name: 'Translate', title: '', media: { screen: 'translate', photo: 'orb' } },
         { id: 'transcribe', name: 'Transcribe', title: '', media: { screen: 'transcribe', photo: 'hills' } },
-        { id: 'listen', name: 'Listen', title: '', media: { screen: 'speech', photo: 'gourds' } },
+        { id: 'listen', name: 'Listen', title: '', media: { screen: 'speech', photo: 'lantern' } },
       ],
     },
     { kind: 'custom', name: 'trusted' },
@@ -232,10 +232,10 @@ export const INTERPRET: Page = {
       items: [
         { id: 'healthcare', name: 'Healthcare', title: 'Help patients describe symptoms in their own words', text: 'Nurses and doctors hear the translation instantly, and both sides keep a transcript to check details later.', media: { screen: 'headache', photo: 'hills' } },
         { id: 'banking', name: 'Banking', title: 'Explain accounts and loans at the counter', text: 'Staff and customers talk through fees, forms and repayments, each in their own language.', media: { screen: 'banking', photo: 'market' } },
-        { id: 'government', name: 'Government', title: 'Help citizens at the service desk', text: 'Officers explain which documents to bring and what happens next, face to face.', media: { screen: 'government', photo: 'pottery' } },
-        { id: 'education', name: 'Education', title: 'Talk with every parent', text: 'Teachers and families discuss progress without waiting for a relative to translate.', media: { screen: 'education', photo: 'gourds' } },
+        { id: 'government', name: 'Government', title: 'Help citizens at the service desk', text: 'Officers explain which documents to bring and what happens next, face to face.', media: { screen: 'government', photo: 'evening' } },
+        { id: 'education', name: 'Education', title: 'Talk with every parent', text: 'Teachers and families discuss progress without waiting for a relative to translate.', media: { screen: 'education', photo: 'baobab' } },
         { id: 'retail', name: 'Retail', title: 'Serve customers in a busy shop', text: 'Answer questions about price and stock, even with traders calling out nearby.', media: { screen: 'market', photo: 'orb' } },
-        { id: 'ngos', name: 'NGOs', title: 'Listen to communities in the field', text: 'Program staff and residents talk directly, and the transcript goes into the report.', media: { screen: 'nonprofits', photo: 'hands' } },
+        { id: 'ngos', name: 'NGOs', title: 'Listen to communities in the field', text: 'Program staff and residents talk directly, and the transcript goes into the report.', media: { screen: 'nonprofits', photo: 'seeds' } },
         { id: 'support', name: 'Support', title: 'Understand every caller', text: 'Support staff follow what the customer means and reply in the language the customer used.', media: { screen: 'telecoms', photo: 'night' } },
       ],
     },
@@ -256,10 +256,10 @@ export const INTERPRET: Page = {
   ],
 };
 
-export const PLACES: { title: string; text: string; photo: 'market' | 'hills' | 'pottery'; screen: string }[] = [
+export const PLACES: { title: string; text: string; photo: 'market' | 'hills' | 'evening'; screen: string }[] = [
   { title: 'Markets', text: 'Picks out the voice in front of it, even with traders calling out and traffic passing by.', photo: 'market', screen: 'market' },
   { title: 'Clinics', text: 'Follows quiet voices and short answers in a full waiting room.', photo: 'hills', screen: 'headache' },
-  { title: 'Front desks', text: 'Keeps track when one visitor leaves and the next one starts talking.', photo: 'pottery', screen: 'government' },
+  { title: 'Front desks', text: 'Keeps track when one visitor leaves and the next one starts talking.', photo: 'evening', screen: 'government' },
 ];
 
 export const TRANSLATE: Page = {
@@ -272,7 +272,7 @@ export const TRANSLATE: Page = {
         { title: 'Translate text in seconds', text: `Paste a message, a post or a paragraph and get it back in ${ALL}.`, media: { screen: 'text', photo: 'hills' } },
         { title: 'Translate whole documents', text: 'Translate a whole document in one go, not just a sentence at a time.', media: { screen: 'lease', photo: 'market' } },
         { title: 'Translate in batches', text: 'Send many files at once and track each one, or connect Mansa to Phrase TMS.', media: { screen: 'batch', photo: 'orb' } },
-        { title: 'Translate in chat or through the API', text: 'Use it in a Mansa AI conversation, or build it into your app with the Translation API.', media: { screen: 'translate-api', photo: 'hands' } },
+        { title: 'Translate in chat or through the API', text: 'Use it in a Mansa AI conversation, or build it into your app with the Translation API.', media: { screen: 'translate-api', photo: 'dusk' } },
       ],
     },
     { kind: 'custom', name: 'everyday' },

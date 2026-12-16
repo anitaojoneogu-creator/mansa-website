@@ -42,7 +42,7 @@ export const PRODUCTS: Product[] = [
       { kind: 'bubble', side: 'out', text: 'Make it shorter please' },
       { kind: 'bubble', side: 'in', text: 'Of course. Ẹ kú àbọ̀ o, inú wa dùn láti rí yín.', lang: 'yo' },
     ],
-    film: { image: '/img/photo-grass.webp', place: 'Lagos, Nigeria', title: 'Ask in Pidgin', text: 'A shop owner asks a question and gets the answer in the same language.' },
+    film: { image: '/img/photo-hills.webp', place: 'Lagos, Nigeria', title: 'Ask in Pidgin', text: 'A shop owner asks a question and gets the answer in the same language.' },
     demo: {
       status: 'Matching the reply language', signal: ['Pidgin', 'English'],
       facts: ['Pidgin, mixed with English', 'Typed question', 'Replies the way you asked', 'Suggest a follow-up'],
@@ -117,7 +117,7 @@ export const PRODUCTS: Product[] = [
         ],
       },
     }],
-    film: { image: '/img/photo-pottery.webp', place: 'Mombasa, Kenya', title: 'From recording to text', text: 'A sales meeting in Swahili, ready to copy or translate.' },
+    film: { image: '/img/photo-baobab.webp', place: 'Mombasa, Kenya', title: 'From recording to text', text: 'A sales meeting in Swahili, ready to copy or translate.' },
     demo: {
       status: 'Listening to a recording', signal: ['Swahili', 'Text'],
       facts: ['Swahili speech', 'Uploaded audio, 1:24', 'Adds a time to every line', 'Copy or translate the text'],
@@ -138,7 +138,7 @@ export const PRODUCTS: Product[] = [
       top: { label: 'Text', language: 'Yoruba', text: 'Ẹ káàárọ̀! Ẹ kú àbọ̀ sí ìpàdé wa lónìí. A ó bẹ̀rẹ̀ ní agogo mẹ́wàá ààrọ̀.', lang: 'yo', note: 'Good morning! Welcome to today’s meeting. We will start at ten o’clock.' },
       bottom: { label: 'Audio', audio: '0:08' },
     }],
-    film: { image: '/img/photo-gourds.webp', place: 'Lagos, Nigeria', title: 'Read aloud, naturally', text: 'A meeting notice in Yoruba, in a Lagos accent.' },
+    film: { image: '/img/photo-lantern.webp', place: 'Lagos, Nigeria', title: 'Read aloud, naturally', text: 'A meeting notice in Yoruba, in a Lagos accent.' },
     demo: {
       status: 'Generating a voice', signal: ['Text', 'Yoruba'],
       facts: ['Yoruba text', 'Typed message', 'Keeps the tone marks', 'Save it as a voice note'],

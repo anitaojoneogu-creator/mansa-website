@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { CUSTOMER_COUNT, CUSTOMERS, STORIES } from '@/content/unverified';
+import { Picture } from './Screen';
 import { Eyebrow, Icon } from './ui';
 
 export function CustomerWall() {
@@ -33,6 +34,7 @@ export function CustomerProof() {
         </div>
         <div className="proof" style={{ '--way': way } as React.CSSProperties}>
           <figure className="quote" aria-live="polite">
+            <Picture key={lead.photo} name={`photo-${lead.photo}`} sizes="(max-width: 48rem) 100vw, 47rem" />
             <div className="swap" key={lead.name}>
               <Icon name="quote" />
               <blockquote>“{lead.quote}”</blockquote>

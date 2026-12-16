@@ -23,8 +23,8 @@
 
 /* 1. These lift. */
 :is(
-  .grid[data-look="card"] > li, :is(.grid, .bento-grid) > .quote-card, .resource-cards > li, .link-card, .stats > div, .prompt-card, .proof > *, .bento > .card, .card:is(.partner, .highlights),
-  .plan-cards > li, .tiers > li, .proof-cards > *, .task-card, .plugin-card, .greetings li > div, .workshops > li, .wall li, .wall-columns li[data-made], .topics label, .social-cards a, .guide-rows .row-link, .mini, .prompt-link
+  .grid[data-look="card"] > li, :is(.grid, .bento-grid) > .quote-card, .resource-cards > li, .link-card, .stats > div, .prompt-card, .proof > .result, .photo-tile .mini,
+  .plan-cards > li, .tiers > li, .proof-cards > *, .task-card, .plugin-card, .greetings li > div, .workshops > li, .wall-columns li[data-made], .topics label, .social-cards a, .guide-rows .row-link, .prompt-link
 ) {
   --edge: var(--line-strong);
   transition-property: transform, box-shadow, border-color, background-color, color, opacity; transition-duration: var(--smooth); transition-timing-function: var(--ease-out);
@@ -41,7 +41,7 @@
 }
 
 /* 2. These clip a photo, so they grow from their bottom edge. */
-:is(.media-card, .result-cards > li, .photo-cards > li) {
+:is(.media-card, .result-cards > li, .photo-cards > li, .photo-tile, .proof > .quote) {
   --edge: var(--line-strong);
   transition-property: transform, box-shadow, border-color, background-color, color, opacity; transition-duration: var(--smooth); transition-timing-function: var(--ease-out);
   @media (hover: hover) and (pointer: fine) {
@@ -51,7 +51,7 @@
 }
 
 /* 3. These hold something to read or use, so they stay put and only their edge answers. */
-:is(.bench > .panel, .facts > div, .readout > .cell, .chapters, .calls-list > li, .cases-report .report, .industries > li[data-open="false"]) {
+:is(.bench > .panel, .chapters, .calls-list > li, .cases-report .report) {
   --edge: var(--line-strong);
   transition-property: border-color, background-color, color, opacity; transition-duration: var(--smooth); transition-timing-function: var(--ease-out);
   @media (hover: hover) and (pointer: fine) { &:hover { border-color: var(--edge); } }
@@ -70,8 +70,8 @@
 
   /* A photo in a card moves a little closer. */
   @media (prefers-reduced-motion: no-preference) {
-    :is(.link-card, .media-card, .photo-cards li, .duo, .lead-story) .scene > img { transition: transform 700ms var(--ease-out); }
-    :is(.link-card, .media-card, .photo-cards li):hover .scene > img, .duo > .scene:hover > img, .lead-story:hover .scene > img { transform: scale(1.04); }
+    :is(.link-card, .media-card, .photo-cards li, .duo, .lead-story) .scene > img, .industries > li > img { transition: transform 700ms var(--ease-out); }
+    :is(.link-card, .media-card, .photo-cards li):hover .scene > img, .industries > li[data-open="false"]:hover > img, .duo > .scene:hover > img, .lead-story:hover .scene > img { transform: scale(1.04); }
   }
 }
 

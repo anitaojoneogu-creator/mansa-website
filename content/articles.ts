@@ -76,7 +76,7 @@ export const ARTICLES: Article[] = [
       'Mansa was built to treat language mixing as the default, not an edge case. That meant changing how we collect data, how we train, and how we test.',
       { h: 'Collecting the way people really talk' },
       'Most public datasets keep languages apart: one corpus for Swahili, another for English. Real conversations do not work that way. We worked with speakers and partners to gather text and speech where switching happens naturally, from customer messages and radio call-ins to everyday chats shared with consent.',
-      { figure: 'order', photo: 'gourds', caption: 'A message that mixes Pidgin and English, and a reply that does the same' },
+      { figure: 'order', photo: 'baobab', caption: 'A message that mixes Pidgin and English, and a reply that does the same' },
       { h: 'Training for the switch' },
       { list: [['Shared understanding.', 'Mansa learns African languages together, so a phrase in one language can inform meaning in another.'], ['Switch points.', 'Training examples include the exact moments where speakers change language, so the model does not lose the thread.'], ['Reply language.', 'Mansa separates what it understands from how it answers, so you can mix languages and still choose the language of the reply.']] },
       { h: 'Testing it the hard way' },
@@ -120,7 +120,7 @@ export const ARTICLES: Article[] = [
     more: ['mansa-agent-connectors', 'introducing-interpret', 'tone-matters'],
   },
   {
-    shelf: 'blog', slug: 'measuring-accuracy', topic: 'Research', date: '2026-11-18', minutes: 6, photo: 'pottery', screen: 'errors',
+    shelf: 'blog', slug: 'measuring-accuracy', topic: 'Research', date: '2026-11-18', minutes: 6, photo: 'dusk', screen: 'errors',
     title: `How we measure accuracy across ${ALL}`,
     lead: 'Automatic scores tell part of the story. Native speakers tell the rest.',
     body: [
@@ -129,7 +129,7 @@ export const ARTICLES: Article[] = [
       'We start with public test sets so anyone can compare results: FLORES-200 for translation, FLEURS for speech recognition, and AfroBench for understanding and reasoning. Every model we compare runs on the same sets with the same prompts.',
       { h: 'Then native speakers' },
       'Automatic metrics miss things that matter to people, like a greeting that is technically right but sounds rude. Native speakers review samples from every language and score them for meaning, fluency and tone.',
-      { figure: 'review', photo: 'hands', caption: 'What a native speaker scores in each sample' },
+      { figure: 'review', photo: 'lantern', caption: 'What a native speaker scores in each sample' },
       { h: 'What we track' },
       { list: [['Translation.', 'chrF++ and COMET scores, checked by reviewers.'], ['Speech recognition.', 'Word error rate, including recordings that mix languages.'], ['Text to speech.', 'Listener ratings for naturalness and pronunciation.']] },
     ],
@@ -137,7 +137,7 @@ export const ARTICLES: Article[] = [
     more: ['following-code-switching', 'community-radio-dataset', 'tone-matters'],
   },
   {
-    shelf: 'blog', slug: 'community-radio-dataset', topic: 'Research', date: '2026-11-14', minutes: 5, photo: 'gourds', screen: 'transcribe',
+    shelf: 'blog', slug: 'community-radio-dataset', topic: 'Research', date: '2026-11-14', minutes: 5, photo: 'baobab', screen: 'transcribe',
     title: 'Building a speech dataset with community radio stations',
     lead: 'Local radio is where many African languages are spoken every day. We partnered with stations to learn from it, with consent.',
     body: [
@@ -153,7 +153,7 @@ export const ARTICLES: Article[] = [
     more: ['measuring-accuracy', 'tone-matters', 'following-code-switching'],
   },
   {
-    shelf: 'blog', slug: 'tone-matters', topic: 'Research', date: '2026-11-12', minutes: 6, photo: 'hands', screen: 'speech',
+    shelf: 'blog', slug: 'tone-matters', topic: 'Research', date: '2026-11-12', minutes: 6, photo: 'lantern', screen: 'speech',
     title: 'Tone matters: handling tonal languages in speech recognition',
     lead: 'In Yoruba, Igbo and many other languages, the same letters can mean different things. Here is how Mansa listens for tone.',
     body: [
@@ -203,7 +203,7 @@ export const ARTICLES: Article[] = [
       'Copying a document into a translator paragraph by paragraph is slow, and it breaks tables, headings and lists along the way. Mansa Translate now translates whole documents and keeps their structure.',
       { h: 'What is new' },
       { list: [['Document translation.', 'Upload a file and get it back translated, with headings, tables and lists where they were.'], ['Batch translation.', 'Send many files at once and track each one as it finishes.'], ['Phrase TMS.', 'Connect Mansa to Phrase TMS to translate inside the workflow your team already uses.']] },
-      { figure: 'batch', photo: 'pottery', caption: 'Four files in translation at once' },
+      { figure: 'batch', photo: 'dusk', caption: 'Four files in translation at once' },
       { h: 'Meaning, not just words' },
       'Mansa Translate keeps meaning, tone and cultural context, so a friendly newsletter stays friendly and a formal contract stays formal.',
     ],
@@ -238,7 +238,7 @@ export const ARTICLES: Article[] = [
     body: [
       'You do not need special words to get good answers from Mansa. Write the way you would explain the task to a capable colleague. These tips help.',
       { list: [['Say who it is for.', '“Explain this to a ten-year-old” gets a different answer from “explain this to a nurse”.'], ['Give the format.', 'Ask for a list, a short message, a table or a letter.'], ['Mix languages freely.', 'If it is natural to mix English and Hausa, do it. Mansa follows.'], ['Set the reply language.', 'Say “reply in Swahili” or set it in the composer.'], ['Add the material.', 'Attach the document, photo or spreadsheet you are asking about.']] },
-      { figure: 'landlord', photo: 'gourds', caption: 'A clear prompt that mixes Pidgin and English' },
+      { figure: 'landlord', photo: 'baobab', caption: 'A clear prompt that mixes Pidgin and English' },
       { h: 'Try these' },
       { list: [['Write.', 'Write a short, warm message to my customers in Pidgin telling them we open late on Friday.'], ['Explain.', 'Explain this contract in simple Hausa and list every date I need to remember.'], ['Plan.', 'Plan a three-day lesson on fractions for a Swahili-speaking class.']] },
     ],
@@ -265,14 +265,14 @@ export const ARTICLES: Article[] = [
     more: ['team-rollout', 'writing-prompts', 'getting-started'],
   },
   {
-    shelf: 'guides', slug: 'translating-documents', topic: 'Guide', minutes: 5, photo: 'pottery', screen: 'translate',
+    shelf: 'guides', slug: 'translating-documents', topic: 'Guide', minutes: 5, photo: 'dusk', screen: 'translate',
     title: 'Translating documents with context',
     lead: 'Keep tone and meaning across contracts, notices and long documents.',
     body: [
       'Mansa Translate keeps meaning, tone and cultural context, and it translates whole documents without breaking their layout.',
       { h: 'Translate a document' },
       { steps: [['Upload the file.', 'Open Mansa Translate and upload your document, up to 50 MB.'], ['Choose the languages.', 'Pick the source language, or leave it on auto-detect, and choose the target language.'], ['Add context.', 'Say who will read it and the tone you want, like formal for a contract or warm for a newsletter.'], ['Review and download.', 'Check the result and download it in the same format.']] },
-      { figure: 'lease', photo: 'hands', caption: 'A tenancy agreement, page by page, in Swahili' },
+      { figure: 'lease', photo: 'lantern', caption: 'A tenancy agreement, page by page, in Swahili' },
       { h: 'Translating many files' },
       'Use batch translation to send many files at once and track each one. If your team already works in Phrase TMS, connect Mansa and translate inside it.',
     ],

@@ -9,7 +9,7 @@ Read this before building or changing any page. The values live in [styles/token
 - **Skill**: from the installed skills in `.claude/skills` (Emil Kowalski's design engineering skills, Google Chrome's Modern Web Guidance).
 - **Proposed**: chosen while building, not yet confirmed by the Mansa team. Change these freely.
 
-The newest export wins over this file. When they disagree, follow the export and update this file in the same change. The homepage is built from the frame **Homepage B**. The earlier homepage exports from 4 Dec are out of date.
+The newest export wins over this file. When they disagree, follow the export and update this file in the same change. The homepage has the words and the order of the frame **Homepage B**. Its look was changed on 16 Dec 2026 to match the inner pages: see "Homepage". The earlier homepage exports from 4 Dec are out of date.
 
 ## Principles
 
@@ -17,6 +17,7 @@ The newest export wins over this file. When they disagree, follow the export and
 2. **Show the product working.** Product screens look like Mansa's real app and play like someone is using it. Never show a still mock-up. *Mansa*
 3. **Only claim what we can back up.** Every number, customer, quote and comparison lives in [content/unverified.ts](content/unverified.ts) until someone at Mansa confirms it. *Proposed*
 4. **Quiet by default.** Warm paper, large light type, one maroon action. *Figma*
+5. **One idea at a time, on a real place.** A wide photo, a few large words and one working screen, then room to breathe. Not many small boxes. *Mansa*
 
 ## Color
 
@@ -35,12 +36,9 @@ The newest export wins over this file. When they disagree, follow the export and
 | `--onbrand` | `#fbf8f2` | Text on maroon, espresso and green |
 | `--on-dark-muted` | off-white at 72% | Supporting text on dark |
 | `--gold` | `#e8b15c` | Labels and focus rings on dark backgrounds |
-| `--terracotta` | `#c2571f` | The eyebrow dot, very large numbers, charts |
+| `--terracotta` | `#c2571f` | Charts |
 | `--clay` | `#8b2e15` | Small warm labels on light backgrounds |
 | `--line` / `--line-strong` | `#e6ddcc` / `#b5aa9c` | Card borders / input borders |
-| `--sky`, `--hill`, `--hill-dark`, `--sun` | see tokens | The landscape drawing |
-| `--blush`, `--green`, `--sand` | see tokens | Industry panels |
-| `--glow-gold`, `--glow-rose` | see tokens | Soft glows behind the hero, the form and some cards |
 | `--app-*`, `--tint-*` | see tokens | Product screens only. They copy the real app, so don't use them on the page around it |
 
 - **Never write a hex value outside `styles/tokens.css`.** Why: one edit there has to change the whole site. Checked by `npm run check:design`. *Proposed*
@@ -52,24 +50,23 @@ The newest export wins over this file. When they disagree, follow the export and
 
 | Style | Size, phone to desktop | Weight | Where |
 | --- | --- | --- | --- |
-| Display | 42 to 83px | 200 | The page's one `h1` |
-| H2 large | 34 to 54px | 300 | Language mixing, customer proof, products |
-| H2 | 32 to 48px | 300 | See it in action, contact |
-| H2 small | 30 to 44px | 300 | Benchmarks, industries, API |
+| Display | 42 to 83px | 300 | The homepage `h1`, and the list of products near its end |
+| H2 large | 34 to 54px | 300 | Homepage sections |
+| H2 | 32 to 48px | 300 | Closing bands, contact |
+| H2 small | 30 to 44px | 300 | Sections on inner pages, benchmarks |
 | H3 | 24 to 30px | 300 | Card titles |
 | Lead | 17 to 19px | 300 | The line under a title |
-| Base | 16px | 400 | Body text |
-| Small | 14px | 300 to 400 | Captions, card text |
-| Eyebrow | 12px, capitals, wide spacing | 600 | Short label above a title, with a terracotta dot |
+| Base | 16px | 300 to 400 | Body text and card text |
+| Small | 14px | 300 to 400 | Captions and notes only, never the main words of a card |
 | Page title | 38 to 60px (`--text-h1`) | 300 | The `h1` on every page but the homepage |
-| Mono | 11 to 13px, capitals | 400 | Breadcrumbs, dates, step numbers and labels on inner pages, and all code |
-| Giant numbers | by section | 200 | 74+, 15+ |
+| Mono | 11 to 13px, capitals | 400 | The short label above a title, breadcrumbs, dates, step numbers, and all code |
+| Giant numbers | 48 to 88px | 200 | 74+, 100B+, 98% |
 
 - **Titles are light, never bold.** Size gives them their weight. On dark backgrounds go one step heavier, because light type looks thinner there. *Figma, with the step Proposed*
 - **Sora is for all interface text and English.** *Figma*
 - **Any phrase in an African language goes through the `Phrase` component,** which adds the `.african` class and the `lang` attribute. Why: Sora has no ẹ, ọ, ṣ, ụ, ị, ɛ, ɔ, ɓ, ɗ or ƙ, so the browser swaps in a random font partway through a word. Montserrat has them all and is the typeface in the Mansa logo. `lang` lets screen readers say it properly. *Proposed*
 - **Ethiopic and Arabic scripts need their own fonts.** The hero shows one line of Amharic in whatever font the device has. Choose a font before adding more. *Proposed*
-- **Mono is `--font-mono`.** It is for labels and code, never for sentences. The homepage uses the dotted Eyebrow instead; don't mix the two on one page section. *Figma*
+- **Mono is `--font-mono`.** It is for labels and code, never for sentences. It is the one label style on the whole site: maroon on light, gold on dark. *Mansa*
 - **Sizes are in `rem`, never `px`.** Why: text must grow when someone raises their phone's text size. *Skill*
 - **Numbers that change use `tabular-nums`,** so they don't jitter. *Skill*
 
@@ -91,7 +88,18 @@ The newest export wins over this file. When they disagree, follow the export and
   2. Cards that clip a photo grow by 1.2% from their bottom edge.
   3. Panels you read or use only get a clearer edge.
 - Only things that float get `--shadow`: the hero demo, an open menu, product screens, phones, the contact form and the greeting cards on the Mansa AI page. *Figma*
-- The landscape drawing (`Hills`) sits behind phones only. Never put text over the hills. *Proposed*
+- **Don't put a box inside a box.** Inside a card or panel, separate things with a line or with space. *Mansa*
+
+## Homepage
+
+It used to look unlike the rest of the site: small bordered cards on cream, drawn hills, half of its text at 14px or less. It now uses what works on the inner pages and on Perplexity's site. The words and their order stayed. *Mansa*
+
+- **The hero is a wide photo.** The title sits on the sky, and the product panel rests on the photo's lower edge. The film stays in the left half of that panel.
+- **Light and dark take turns:** photo, paper, cream, paper, dark, cream, paper, dark, cream, photo, paper. Never two dark sections in a row.
+- **Large photo tiles, two across,** hold a working piece of the product with the words below it. `.photo-tile` in `home.css`.
+- **A phone stands in a real place.** "Built with Mansa" changes its photo with the product.
+- **The product names are one large list.** The name in the middle of the screen is lit and the others wait, as in "What we do" on Perplexity's homepage.
+- We borrow the way they lay things out. Never their typeface, pictures or colours.
 
 ## Page sections
 
@@ -138,7 +146,7 @@ To add a post, a guide, a video, a story, an industry or a use case, add an entr
 | --- | --- | --- |
 | Button | [components/ui.tsx](components/ui.tsx) `ButtonLink` | `primary`, `outline`, `light`, `ghost`; `quiet` for dark backgrounds. Sizes `sm` 34px, `md` 44px, `lg` 50px |
 | Chip | `components/ui.tsx` `Chip` | Maroon bar and short text. Used for status, not as a button |
-| Eyebrow | `components/ui.tsx` `Eyebrow` | Dot and capitals, above a title |
+| Eyebrow | `components/ui.tsx` `Eyebrow` | The mono label above a title |
 | Language tag | `.tag`, `.tag.on` in [styles/components.css](styles/components.css) | Outlined in ink, solid maroon when active |
 | Icon | `components/ui.tsx` `Icon` | One drawn set. Never emoji or text arrows, which change between devices |
 | Waveform | `components/ui.tsx` `Wave` | Decorative, hidden from screen readers. `live` makes it move |
@@ -150,7 +158,7 @@ To add a post, a guide, a video, a story, an industry or a use case, add an entr
 | Scroll story | [components/Stories.tsx](components/Stories.tsx), [components/Stage.tsx](components/Stage.tsx) | One for each product page. `Stage` pins a section and says which step is showing |
 | App window | [components/AppWindow.tsx](components/AppWindow.tsx) | The app at desktop size, with its side menu. `PlayWindow` plays it |
 | Menus | [components/SiteHeader.tsx](components/SiteHeader.tsx) | Links come from `MENUS` in [content/site.ts](content/site.ts) |
-| Photo with a screen | `Screen.tsx` `Scene`, `Poster` | `Scene` is a product screen on a blurred photo. `Poster` is the still for a video |
+| Photo with a screen | `Screen.tsx` `Scene`, `Poster` | `Scene` is a product screen on a photo. `Poster` is the still for a video |
 | List with filters | [components/Filter.tsx](components/Filter.tsx) | Topic buttons and a search box. The topic is in the address, so `?topic=developers` can be linked to |
 | Form | [components/MailForm.tsx](components/MailForm.tsx) | Every form on the site. Fields are described with `Field` from `components/fields.ts` |
 | Chart | [components/Benchmarks.tsx](components/Benchmarks.tsx) | Always with a legend, axis labels and the full table |
@@ -204,7 +212,9 @@ The photos came in `mansa-site-images` (412 exports, 16 Dec 2026). The site uses
 - **Heroes and closing bands use the photo the pack gives that page.** *Figma*
 - **Words on a photo need shade behind them.** `sections.css` adds it to heroes and closing bands. Use `--onbrand` for small text there, not `--on-dark-muted`. Check 4.5:1 against the brightest part of the photo. *Skill*
 - `photo-portrait` is a still from the film at 2.8 seconds, because the pack only has it with words on top. `photo-evening` stands in for a photo that the pack only has with a card on it.
-- `pottery`, `gourds`, `hands` and `marbles` are only 776px wide in the pack, so they look soft at full width. Ask for larger ones.
+- **A photo is never stretched past its own size.** Files are 2560px wide (evening 2880, dusk 2080), so they stay sharp on laptops that show 1.5 dots for each pixel. Always make them again from the originals in the pack, never from the files here.
+- **`pottery`, `gourds`, `hands` and `marbles` are for small cards only.** The pack has them at 776px, so they blur in a hero, a cover, a video still or a wide tab. Ask for larger ones.
+- **No blurred photos, not even as decoration,** and don't use `grass` as a main picture: its background is out of focus. Why: people read both as a mistake. *Mansa*
 
 ## Motion
 
@@ -258,7 +268,7 @@ Every product page has a story of its own. It comes from what the product does, 
 - **One or two pinned sections on a page, at most.** Why: each one makes the page longer to get through.
 - **Pinned sections are for product pages.** Articles, pricing and support pages are for reading.
 - **Style only direct children, as in `.deck .wrap > ol > li`.** Why: product screens have lists of their own inside, and a loose selector breaks them.
-- **The orbit on the Mansa AI page** follows Perplexity's homepage: a faint ellipse, glass tiles that are larger at the front, and blurred photos further away. Each tile shows a letter or word that gives its language away.
+- **The orbit on the Mansa AI page** follows Perplexity's homepage: a faint ellipse, glass tiles that are larger at the front, and photos further away. Each tile shows a letter or word that gives its language away.
 
 ### Rules
 

@@ -1,28 +1,29 @@
 import { DEMOS } from '@/content/products';
 import { LINKS } from '@/content/site';
+import { Picture } from './Screen';
 import { ButtonLink, Chip, Eyebrow, Go, Icon, Wave } from './ui';
 
 export function ApiSection() {
   const highlights = [...DEMOS.map((p) => ({ name: p.short, text: p.api, icon: p.icon })), { name: 'One simple API', text: 'One integration for every language and voice.', icon: 'code' as const }];
   return (
-    <section className="section" id="api" aria-labelledby="api-title">
+    <section className="section" data-tone="dark" id="api" aria-labelledby="api-title">
       <div className="wrap api">
         <div>
           <Eyebrow>Mansa API</Eyebrow>
-          <h2 id="api-title" className="h2-sm">Built for conversations happening now.</h2>
+          <h2 id="api-title" className="h2-lg">Built for conversations happening now.</h2>
           <p className="under">Bring chat, translation, transcription and speech into your product, so you can build voice agents, live captions and real-time customer experiences.</p>
           <div className="build">
             <h3>Start building</h3>
-            <div className="cta-row"><ButtonLink href={LINKS.docs} arrow>Read the API docs</ButtonLink><ButtonLink href="/developers/cookbooks" variant="outline">View sample apps</ButtonLink></div>
+            <div className="cta-row"><ButtonLink href={LINKS.docs} variant="light" arrow>Read the API docs</ButtonLink><ButtonLink href="/developers/cookbooks" variant="quiet">View sample apps</ButtonLink></div>
           </div>
-          <div className="card partner">
+          <div className="partner">
             <div><h3>For enterprise partnerships</h3><p>Mansa for your organization, in your customers’ languages.</p></div>
-            <ButtonLink href={LINKS.sales} variant="ghost">Talk to our team</ButtonLink>
+            <ButtonLink href={LINKS.sales} variant="quiet">Talk to our team</ButtonLink>
           </div>
         </div>
-        <div className="card highlights">
-          <p className="label">Platform highlights</p>
-          <ul>{highlights.map((h) => <li key={h.name}><i className="icon-tile"><Icon name={h.icon} /></i><div><h3>{h.name}</h3><p>{h.text}</p></div></li>)}</ul>
+        <div className="highlights">
+          <p className="mono">Platform highlights</p>
+          <ul>{highlights.map((h) => <li key={h.name}><Icon name={h.icon} /><div><h3>{h.name}</h3><p>{h.text}</p></div></li>)}</ul>
         </div>
       </div>
     </section>
@@ -37,8 +38,8 @@ export function EveryWay() {
           <h2 id="ways-title" className="h2-sm">Every way to work in African languages</h2>
           <p className="under">Mansa AI, Interpret, Translate, Transcribe, Text to Speech and Voice Agents, on one platform.</p>
         </div>
-        <ul className="ways" data-play="">
-          {DEMOS.map((p) => <li key={p.id}><Go href={p.href}><i><Icon name={p.icon} /></i><h3>{p.short}</h3><p>{p.step}</p></Go></li>)}
+        <ul className="ways">
+          {DEMOS.map((p) => <li key={p.id}><Go href={p.href}><h3>{p.short}</h3><p>{p.step}</p></Go></li>)}
         </ul>
       </div>
     </section>
@@ -47,14 +48,15 @@ export function EveryWay() {
 
 export function FinalCta() {
   return (
-    <section className="final-wrap" aria-labelledby="final-title">
-      <div className="wrap final" data-play="">
+    <section className="photo-cta final" aria-labelledby="final-title" data-play="">
+      <Picture name="photo-lantern" sizes="100vw" />
+      <div className="wrap"><div className="head" data-center="true">
         <Chip>Mansa AI</Chip>
         <h2 id="final-title" className="h2-lg">Start building for Africa’s languages</h2>
         <p className="lead">Bring AI to your organization in the languages your customers actually speak.</p>
         <div className="cta-row"><ButtonLink href={LINKS.docs} variant="light" size="lg" arrow>Build with Mansa</ButtonLink><ButtonLink href="#contact" variant="quiet" size="lg">Talk to our team</ButtonLink></div>
         <p className="sign"><Wave bars={14} live />Built for how Africa speaks</p>
-      </div>
+      </div></div>
     </section>
   );
 }
