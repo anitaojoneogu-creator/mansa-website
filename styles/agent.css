@@ -8,7 +8,7 @@
 .agent-hero h1 { font-size: clamp(2.75rem, 1rem + 6vw, 5.75rem); line-height: 1.06; }
 .agent-hero h1 span { display: block; color: var(--gold); }
 .agent-hero .head { max-width: none; margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
-.agent-hero .lead { max-width: 34rem; color: var(--on-dark-muted); }
+.agent-hero[data-tone="dark"] .head .lead { max-width: 34rem; color: var(--onbrand); }
 .agent-window .framed { margin-bottom: 1.25rem; background: var(--bg-espresso-light); }
 .agent-window .app-window { min-height: 36.5rem; border: .5rem solid rgb(251 248 242 / .28); border-radius: 1.75rem; background-clip: padding-box; }
 .agent-window .swap { position: relative; }

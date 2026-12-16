@@ -68,7 +68,7 @@ export function WorkshopView({ workshop: w }: { workshop: Workshop }) {
     <>
       <Crumbs items={[{ label: 'Resources', href: '' }, { label: 'Events', href: '/resources/events' }]} />
       <section className="hero-page on-photo workshop" data-tone="dark">
-        <Picture name="band-dusk" sizes="100vw" first />
+        <Picture name={`photo-${w.photo}`} sizes="100vw" first />
         <div className="wrap">
           <span className="pill-gold">Live workshop</span>
           <h1 className="h1-page">{w.title}</h1>

@@ -92,7 +92,7 @@ export const CAPABILITIES: Record<string, Page> = {
           ['Can Mansa Agent work with my files?', 'Yes. Attach a file to a task and Mansa Agent can compare it, summarize it or use it to draft a message for you to approve.'],
         ],
       },
-      { kind: 'cta', photo: 'dawn', title: 'Bring your next file to Mansa', actions: [TRY, { label: 'See pricing', href: '/pricing' }] },
+      { kind: 'cta', photo: 'hills', title: 'Bring your next file to Mansa', actions: [TRY, { label: 'See pricing', href: '/pricing' }] },
     ],
   },
   'language-mixing': {
@@ -125,7 +125,7 @@ export const CAPABILITIES: Record<string, Page> = {
         kind: 'examples', title: 'Start from an example', text: 'Browse conversations that mix languages, then make one your own.', actions: [TRY],
         items: [
           { id: 'customers', tone: 'sand', photo: 'market', title: 'Talk to customers the way they talk', text: 'Read and reply to messages that mix Pidgin, English and local languages, without rewriting them first.', tags: ['Support replies', 'Order updates', 'Reviews', 'Complaints'], prompt: 'Reply to this customer in the same mix of Pidgin and English they used. Keep it warm and short.', screen: 'order', point: 'Reply in the customer’s own mix', detail: 'Mansa answers in the same blend of languages, so the reply sounds like your team, not a template.' },
-          { id: 'voice-notes', tone: 'blush', photo: 'canyon', title: 'Voice notes, understood', text: 'Send a voice note that moves between languages and get a clear summary back.', tags: ['Voice notes', 'Calls', 'Meetings'], prompt: 'Summarize this voice note in English and list anything I need to do.', screen: 'amina', point: 'Hear the whole message', detail: 'Speech that switches between Swahili and English is transcribed and understood as one message.' },
+          { id: 'voice-notes', tone: 'blush', photo: 'evening', title: 'Voice notes, understood', text: 'Send a voice note that moves between languages and get a clear summary back.', tags: ['Voice notes', 'Calls', 'Meetings'], prompt: 'Summarize this voice note in English and list anything I need to do.', screen: 'amina', point: 'Hear the whole message', detail: 'Speech that switches between Swahili and English is transcribed and understood as one message.' },
           { id: 'study', tone: 'olive', photo: 'hills', title: 'Study in the languages you think in', text: 'Ask about anything and get explanations that use your language where it helps most.', tags: ['Homework', 'Explanations', 'Revision'], prompt: 'Explain photosynthesis simply. Use Yoruba for the hard parts.', screen: 'leaf', point: 'Learn without translating in your head', detail: 'Explanations mix in your language where a word or idea is easier to grasp.' },
         ],
       },

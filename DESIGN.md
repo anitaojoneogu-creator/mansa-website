@@ -196,6 +196,16 @@ The real app sets the look. Copy it from the pictures on mymansa.ai's product pa
 - If the film is edited, make the cut again from the original, never from another copy, and update the times in `content/film.ts`.
 - Nothing downloads until the hero is on screen, and nothing plays by itself for people who save data or turn off motion.
 
+## Photos
+
+The photos came in `mansa-site-images` (412 exports, 16 Dec 2026). The site uses the clean photos from it, in `public/img`: `photo-<name>.webp` behind titles and product screens, `thumb-<name>.webp` in lists. The names are the `Photo` type in [content/types.ts](content/types.ts).
+
+- **Never use an export with an app card or words baked into it.** Put the clean photo behind a live `Screen` instead. Why: product screens have to play, and words in a picture can't be read by screen readers or grow on a phone. The pack's README says the opposite; this wins. *Mansa*
+- **Heroes and closing bands use the photo the pack gives that page.** *Figma*
+- **Words on a photo need shade behind them.** `sections.css` adds it to heroes and closing bands. Use `--onbrand` for small text there, not `--on-dark-muted`. Check 4.5:1 against the brightest part of the photo. *Skill*
+- `photo-portrait` is a still from the film at 2.8 seconds, because the pack only has it with words on top. `photo-evening` stands in for a photo that the pack only has with a card on it.
+- `pottery`, `gourds`, `hands` and `marbles` are only 776px wide in the pack, so they look soft at full width. Ask for larger ones.
+
 ## Motion
 
 | What | Value |
@@ -290,7 +300,7 @@ Frames that share a layout should share one template with separate content: indu
 - Everything in [content/unverified.ts](content/unverified.ts): 74+, 100B+, 98%, 15+, the customers, the named quotes and results, and the comparison with GPT, Gemini and Claude.
 - The letters on the orbit, in `AI.ring` in `content/pages/products.ts`: Ɗ, Ng’, Ụ, Na, Ɔ, Hl and Ṣ. A speaker of each language should agree with them.
 - The three labels on the Mansa Nano page ("For phones", "For low bandwidth", "For quick everyday tasks") and its title. They come from a sentence in the export.
-- Scene photos and audio. The current backgrounds were recovered from the blurred exports.
+- Larger copies of four photos (see Photos), more photos of people, and audio.
 - The film's phrases. They are copied from the screens in the film.
 - Where the film should live. It's served with the site for now. The whole film is 65 MB, so a video host is better before launch.
 - Where the contact form should send. Today it opens the visitor's email app.

@@ -64,7 +64,7 @@ export const VIDEOS: Video[] = [
     more: ['translating-a-document', 'setting-up-an-automation', 'using-the-mansa-api'],
   },
   {
-    shelf: 'tutorials', slug: 'setting-up-an-automation', topic: 'Advanced workflows', title: 'Setting up an automation', time: '3:22', photo: 'canyon', screen: 'agent',
+    shelf: 'tutorials', slug: 'setting-up-an-automation', topic: 'Advanced workflows', title: 'Setting up an automation', time: '3:22', photo: 'evening', screen: 'agent',
     about: 'Turn a task you repeat into a Mansa Agent automation that runs on a schedule.',
     learn: ['How to describe a recurring task', 'How to set the schedule', 'How to review each run'],
     chapters: [['Picking the task', '0:00'], ['Setting the schedule', '0:50'], ['Reviewing a run', '1:45'], ['Editing or pausing', '2:40']],
@@ -128,7 +128,7 @@ export const VIDEOS: Video[] = [
     more: ['getting-started-with-mansa', 'mansa-agent-for-small-businesses', 'mansa-for-customer-support'],
   },
   {
-    shelf: 'events', slug: 'your-first-automation', topic: 'Short session', title: 'Your first automation', time: '2:30', host: 'Mansa team', photo: 'canyon', screen: 'agent',
+    shelf: 'events', slug: 'your-first-automation', topic: 'Short session', title: 'Your first automation', time: '2:30', host: 'Mansa team', photo: 'evening', screen: 'agent',
     about: 'Turn a weekly task into a Mansa Agent automation in a few steps.',
     learn: ['How to describe the task', 'How to set the schedule'],
     chapters: [['The task', '0:00'], ['The schedule', '1:10'], ['Reviewing a run', '1:55']],
@@ -142,7 +142,7 @@ export type Workshop = { slug: string; title: string; starts: string; minutes: n
 // so the pages leave the weekday out. CONFIRM the dates before opening registration.
 export const WORKSHOPS: Workshop[] = [
   {
-    slug: 'getting-started-with-mansa', title: 'Getting started with Mansa', starts: '2027-01-15T14:00+01:00', minutes: 60, photo: 'hills', screen: 'ai',
+    slug: 'getting-started-with-mansa', title: 'Getting started with Mansa', starts: '2027-01-15T14:00+01:00', minutes: 60, photo: 'grass', screen: 'ai',
     about: 'A live, hands-on introduction to Mansa for anyone new to the platform. We’ll set up an account together, try Mansa AI in your language, translate a document and make a voice note, with time for your questions at the end.',
     learn: ['How to ask questions in your language and choose the reply language', 'How to translate documents and keep their layout', 'How to turn text into a voice note', 'Where Mansa Agent fits in your day'],
     agenda: [['2:00 PM', 'Welcome and quick tour'], ['2:10 PM', 'Your first chat in Mansa AI'], ['2:25 PM', 'Translating a document'], ['2:40 PM', 'Voice notes with Text to Speech'], ['2:50 PM', 'Questions and answers']],
@@ -150,7 +150,7 @@ export const WORKSHOPS: Workshop[] = [
     more: ['mansa-agent-for-small-businesses', 'mansa-for-customer-support', 'teaching-with-mansa'],
   },
   {
-    slug: 'mansa-agent-for-small-businesses', title: 'Mansa Agent for small businesses', starts: '2027-01-22T11:00+01:00', minutes: 60, photo: 'orb', screen: 'agent',
+    slug: 'mansa-agent-for-small-businesses', title: 'Mansa Agent for small businesses', starts: '2027-01-22T11:00+01:00', minutes: 60, photo: 'baobab', screen: 'agent',
     about: 'See how small business owners use Mansa Agent to handle email, scheduling, supplier research and weekly reports, so they can spend more time with customers.',
     learn: ['How to connect email and calendar safely', 'How to hand off supplier research', 'How to set up a weekly report automation', 'How approvals keep you in control'],
     agenda: [['11:00 AM', 'Welcome'], ['11:05 AM', 'What Mansa Agent can do'], ['11:20 AM', 'Live demo: inbox and calendar'], ['11:40 AM', 'Live demo: weekly report automation'], ['11:50 AM', 'Questions and answers']],

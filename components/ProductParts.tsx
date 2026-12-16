@@ -74,7 +74,7 @@ export function Voices() {
 export function AiHero() {
   return (
     <section className="ai-hero on-photo" data-tone="dark">
-      <Picture name="band-dusk" sizes="100vw" first />
+      <Picture name="photo-evening" sizes="100vw" first />
       <div className="wrap">
         <h1>AI for every African language</h1>
         <p className="lead">Chat in your language. Translate, transcribe and listen, all in one conversation.</p>
@@ -118,7 +118,7 @@ export function Trusted() {
   return (
     <section className="section sec" data-tone="sand">
       <div className="wrap trusted" data-tone="dark">
-        <Picture name="band-dusk" />
+        <Picture name="photo-dusk" />
         <h2>{title}</h2>
         <ul className="grid" data-columns={3} data-look="card">{items.map((i) => <li key={i.name}><h3><Icon name={i.icon} />{i.name}</h3><p>{i.text}</p><ButtonLink href={i.action.href} variant="quiet" size="sm">{i.action.label}</ButtonLink></li>)}</ul>
         <p>Follow Mansa</p>
@@ -169,7 +169,7 @@ export function Bento() {
 export function TranslateHero() {
   return (
     <section className="hero-page on-photo translate-hero" data-tone="dark" data-split="true">
-      <Picture name="band-market" sizes="100vw" first />
+      <Picture name="photo-baobab" sizes="100vw" first />
       <div className="wrap">
         <div className="head">
           <p className="mono">Mansa Translate</p>
@@ -210,7 +210,7 @@ export function Everyday() {
 export function GrassCta() {
   return (
     <section className="grass-cta">
-      <Image src={file('/img/grass.webp')} alt="" fill sizes="100vw" />
+      <Image src={file('/img/photo-grass.webp')} alt="" fill sizes="100vw" />
       <div className="wrap"><h2>Say it once. Reach everyone.</h2><ButtonLink href={LINKS.app}>Start translating</ButtonLink></div>
     </section>
   );
@@ -270,7 +270,7 @@ export function Updates() {
 export function CallsHero() {
   return (
     <section className="hero-page on-photo calls-hero" data-tone="dark">
-      <Picture name="band-dawn" sizes="100vw" first />
+      <Picture name="photo-hills" sizes="100vw" first />
       <div className="wrap">
         <div className="head" data-center="true">
           <h1 className="h1-page">Mansa Voice Agents</h1>

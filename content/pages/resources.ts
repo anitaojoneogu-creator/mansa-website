@@ -28,7 +28,7 @@ export const EVENTS: Page = {
   title: 'Events and workshops', description: 'Live sessions, recordings and short videos to help you get more from Mansa.', crumbs: crumbs('Events'),
   sections: [
     { kind: 'custom', name: 'top' }, { kind: 'custom', name: 'upcoming' }, { kind: 'custom', name: 'recordings' }, { kind: 'custom', name: 'short' }, { kind: 'custom', name: 'academy' },
-    { kind: 'cta', photo: 'dawn', title: 'Ready to take the next step?', text: 'Discover how Mansa can change the way you work.', actions: [TRY, SALES] },
+    { kind: 'cta', photo: 'hills', title: 'Ready to take the next step?', text: 'Discover how Mansa can change the way you work.', actions: [TRY, SALES] },
   ],
 };
 export const ACADEMY = ['your-first-chat', 'translating-a-document', 'setting-up-an-automation'];
@@ -44,7 +44,7 @@ export const GUIDES: Page = {
 export const LEADERBOARD: Page = {
   title: 'Leaderboard', description: 'How Mansa compares on African languages, on public benchmarks for translation, speech recognition and text to speech.', crumbs: crumbs('Leaderboard'),
   sections: [
-    { kind: 'hero', photo: 'market', label: 'Leaderboard', title: 'How Mansa compares on African languages', text: 'Results on public benchmarks for translation, speech recognition and text to speech, tested the same way for every model.', actions: [{ label: 'See the results', href: '#results' }, { label: 'How we test', href: '#method' }], note: 'Last updated · December 2026' },
+    { kind: 'hero', photo: 'lantern', label: 'Leaderboard', title: 'How Mansa compares on African languages', text: 'Results on public benchmarks for translation, speech recognition and text to speech, tested the same way for every model.', actions: [{ label: 'See the results', href: '#results' }, { label: 'How we test', href: '#method' }], note: 'Last updated · December 2026' },
     { kind: 'custom', name: 'ranking' },
     { kind: 'custom', name: 'benchmarks' },
     {
@@ -58,7 +58,7 @@ export const LEADERBOARD: Page = {
     },
     { kind: 'custom', name: 'method' },
     { kind: 'custom', name: 'proof' },
-    { kind: 'cta', photo: 'dusk', title: 'See the difference in your language', actions: [TRY, SALES] },
+    { kind: 'cta', photo: 'evening', title: 'See the difference in your language', actions: [TRY, SALES] },
   ],
 };
 export const METHOD = {
@@ -91,7 +91,7 @@ export const SUPPORTED: Page = {
         ['How do I request a new language?', 'Write to us through the contact page with the language and where it is spoken. New languages are added as research and data grow.'],
       ],
     },
-    { kind: 'cta', photo: 'dusk', title: 'Try Mansa in your language', actions: [TRY] },
+    { kind: 'cta', photo: 'evening', title: 'Try Mansa in your language', actions: [TRY] },
   ],
 };
 
@@ -108,7 +108,7 @@ export const TUTORIALS: Page = {
         ['How often are new videos added?', 'We add them as Mansa changes. New videos go up on the Mansa YouTube channel first.'],
       ],
     },
-    { kind: 'cta', photo: 'dawn', title: 'Ready to take the next step?', actions: [TRY] },
+    { kind: 'cta', photo: 'hills', title: 'Ready to take the next step?', actions: [TRY] },
   ],
 };
 

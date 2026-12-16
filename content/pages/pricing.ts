@@ -97,7 +97,7 @@ export const API_PRICING: Page = {
         ['Where can I see my usage?', 'In the console.'],
       ],
     },
-    { kind: 'cta', photo: 'dusk', title: 'Build with the Mansa API', actions: [DOCS, { label: 'Talk to sales', href: LINKS.sales }] },
+    { kind: 'cta', photo: 'night', title: 'Build with the Mansa API', actions: [DOCS, { label: 'Talk to sales', href: LINKS.sales }] },
   ],
 };
 
@@ -129,6 +129,6 @@ export const ENTERPRISE_PRICING: Page = {
         ['How do we get started?', 'Contact sales with your team size and the languages you need. You can also start on the Free plan today and upgrade later.'],
       ],
     },
-    { kind: 'cta', photo: 'market', title: 'Talk to us about your organization', actions: [SALES, { label: 'See Mansa for Teams', href: '/enterprise/teams' }] },
+    { kind: 'cta', photo: 'seeds', title: 'Talk to us about your organization', actions: [SALES, { label: 'See Mansa for Teams', href: '/enterprise/teams' }] },
   ],
 };

@@ -18,7 +18,7 @@ const place = (i: number) => ({ '--i': i }) as CSSProperties;
 export function AgentHero() {
   return (
     <section className="agent-hero" data-tone="dark">
-      <Picture name="grass" sizes="100vw" first />
+      <Picture name="photo-orb" sizes="100vw" first />
       <div className="wrap head" data-center="true">
         <h1>Mansa Agent <span>{AGENT.line}</span></h1>
         <p className="lead">{AGENT.about[0]}</p>
@@ -99,7 +99,7 @@ export function AgentWall() {
 export function AgentEnd() {
   return (
     <section className="agent-end" data-tone="dark">
-      <Picture name="photo-hills" sizes="100vw" />
+      <Picture name="photo-lantern" sizes="100vw" />
       <div className="wrap head" data-center="true">
         <i className="agent-orb" aria-hidden="true"><Mark /></i>
         <h2>{AGENT.about[2]}</h2>

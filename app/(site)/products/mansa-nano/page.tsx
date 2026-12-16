@@ -13,7 +13,7 @@ export default function Page() {
     <>
       <Crumbs items={[{ label: 'Products', href: '/products' }, { label: 'Mansa Nano', href: '' }]} />
       <section className="nano on-photo" data-tone="dark">
-        <Picture name="band-dusk" sizes="100vw" first />
+        <Picture name="photo-lantern" sizes="100vw" first />
         <div className="wrap">
           <span className="tag-soft">Coming soon</span>
           <h1>Mansa Nano</h1>

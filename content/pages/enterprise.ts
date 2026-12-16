@@ -33,7 +33,7 @@ export const OVERVIEW: Page = {
       kind: 'media', title: 'One place to understand, build and ship', columns: 4, boxed: true,
       items: [
         { title: 'Mansa AI', text: 'Chat, write and solve problems in your language.', media: { screen: 'ai', photo: 'market' }, action: { label: 'Try Mansa AI', href: LINKS.app } },
-        { title: 'Mansa Agent', text: 'Hand off research, email and recurring work.', media: { screen: 'agent', photo: 'canyon' }, action: { label: 'Meet Mansa Agent', href: '/products/mansa-agent' } },
+        { title: 'Mansa Agent', text: 'Hand off research, email and recurring work.', media: { screen: 'agent', photo: 'evening' }, action: { label: 'Meet Mansa Agent', href: '/products/mansa-agent' } },
         { title: 'Mansa Interpret', text: 'Talk face to face across languages, out loud.', media: { screen: 'interpret', photo: 'seeds' }, action: { label: 'See Interpret', href: '/products/interpret' } },
         { title: 'Mansa API', text: 'Build Mansa into your own products.', media: { screen: 'chat', photo: 'night' }, action: DOCS },
       ],
@@ -106,7 +106,7 @@ export const TEAMS: Page = {
         handled,
       ],
     },
-    { kind: 'cta', photo: 'market', title: 'Get your team started with Mansa', actions: [{ label: 'See plans', href: '/pricing/enterprise' }, SALES] },
+    { kind: 'cta', photo: 'seeds', title: 'Get your team started with Mansa', actions: [{ label: 'See plans', href: '/pricing/enterprise' }, SALES] },
   ],
 };
 
@@ -176,7 +176,7 @@ export const ENTERPRISE: Page = {
 export const API: Page = {
   title: 'Mansa API for business', description: 'Chat, Translate, Transcribe and Text to Speech through one API, billed by usage in Mansa Credits.', crumbs: crumbs('Mansa API for business'),
   sections: [
-    { kind: 'hero', photo: 'dusk', label: 'Mansa API', title: 'Build African languages into your product', text: 'Chat, Translate, Transcribe and Text to Speech through one API, billed by usage in Mansa Credits.', actions: [{ label: 'Get an API key', href: LINKS.console }, { label: 'Talk to sales', href: LINKS.sales }], media: { screen: 'chat' } },
+    { kind: 'hero', photo: 'night', label: 'Mansa API', title: 'Build African languages into your product', text: 'Chat, Translate, Transcribe and Text to Speech through one API, billed by usage in Mansa Credits.', actions: [{ label: 'Get an API key', href: LINKS.console }, { label: 'Talk to sales', href: LINKS.sales }], media: { screen: 'chat' } },
     {
       kind: 'features', look: 'card', label: 'Endpoints', title: 'Everything you need in one API',
       items: [
@@ -227,7 +227,7 @@ export const CUSTOMER_STORIES: Page = {
     { kind: 'logos', count: 8 },
     { kind: 'custom', name: 'results' },
     { kind: 'custom', name: 'all' },
-    { kind: 'cta', photo: 'dawn', title: 'Tell us what you want to build', actions: [SALES, { label: 'Try Mansa', href: LINKS.app }] },
+    { kind: 'cta', photo: 'hills', title: 'Tell us what you want to build', actions: [SALES, { label: 'Try Mansa', href: LINKS.app }] },
   ],
 };
 

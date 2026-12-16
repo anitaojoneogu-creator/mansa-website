@@ -3,8 +3,8 @@ import type { IconName } from '@/components/ui';
 export type Action = { label: string; href: string };
 export type Tone = 'paper' | 'cream' | 'sand' | 'dark';
 
-/** The photos in public/img: photo-<name>.webp behind product screens, thumb-<name>.webp in lists. */
-export type Photo = 'market' | 'hills' | 'orb' | 'pottery' | 'night' | 'grass' | 'canyon' | 'gourds' | 'hands' | 'baobab' | 'seeds';
+/** The photos in public/img: photo-<name>.webp behind titles and product screens, thumb-<name>.webp in lists. */
+export type Photo = 'market' | 'hills' | 'orb' | 'pottery' | 'night' | 'grass' | 'evening' | 'gourds' | 'hands' | 'baobab' | 'seeds' | 'dusk' | 'lantern' | 'marbles';
 
 type Said = { label: string; text: string; lang?: string };
 
@@ -66,7 +66,7 @@ type Story = { told?: 'passing' | 'deck' | 'journey' | 'listening' | 'stops' | '
 type Head = { id?: string; tone?: Tone; label?: string; icon?: IconName; title?: string; text?: string; actions?: Action[] };
 
 export type Section =
-  | ({ kind: 'hero'; media?: Media; photo?: 'dusk' | 'dawn' | 'market'; note?: string; big?: boolean } & Head)
+  | ({ kind: 'hero'; media?: Media; photo?: Photo; note?: string; big?: boolean } & Head)
   | { kind: 'logos'; text?: string; count?: number; id?: string; tone?: Tone }
   | ({ kind: 'features'; items: Item[]; columns?: 2 | 3 | 4; look?: 'plain' | 'card' | 'rule' | 'numbered'; center?: boolean } & Head)
   | ({ kind: 'media'; items: Item[]; columns?: 2 | 3 | 4 | 6; center?: boolean; boxed?: boolean } & Story & Head)
@@ -81,7 +81,7 @@ export type Section =
   | { kind: 'quote'; story: string; id?: string; tone?: Tone }
   | ({ kind: 'quotes'; stories: string[] } & Head)
   | ({ kind: 'stats'; items: [value: string, label: string][] } & Head)
-  | ({ kind: 'cta'; photo?: 'dusk' | 'dawn' | 'market'; look?: 'photo' | 'glow' } & Head)
+  | ({ kind: 'cta'; photo?: Photo; look?: 'photo' | 'glow' } & Head)
   | { kind: 'custom'; name: string }; // drawn by the page itself
 
 export type Question = [question: string, answer: string];

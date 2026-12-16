@@ -62,7 +62,7 @@
 
 /* ---------- See it in action ---------- */
 .film { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); align-items: center; gap: 2.5rem; min-height: 35rem; margin-top: 2rem; padding: 3.5rem; padding-right: 6rem; border-radius: 2rem; overflow: clip; background: var(--bg-espresso); color: var(--onbrand); }
-.film::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(12 7 4 / .72)); }
+.film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgb(12 7 4 / .82) 88%), linear-gradient(90deg, rgb(12 7 4 / .4), transparent 60%); }
 .film > img { object-fit: cover; }
 .film .play { display: grid; }
 .film-left, .film .screen { position: relative; z-index: 1; }

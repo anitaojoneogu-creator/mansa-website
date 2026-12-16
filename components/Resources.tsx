@@ -271,7 +271,7 @@ export function AllVideos() {
 
 /* ---------- Use cases ---------- */
 
-const PHOTOS: Photo[] = ['market', 'pottery', 'hands', 'gourds', 'orb', 'canyon', 'seeds', 'baobab', 'night', 'hills', 'grass'];
+const PHOTOS: Photo[] = ['market', 'pottery', 'hands', 'gourds', 'orb', 'evening', 'seeds', 'baobab', 'night', 'hills', 'grass'];
 
 export function Gallery() {
   return (

@@ -58,7 +58,7 @@ export const ARTICLES: Article[] = [
       'Mansa Agent can now work directly with your email, your calendar, your documents and your GitHub repositories. Connect the tools you already use and hand Mansa the work that eats your day.',
       { h: 'What you can hand off' },
       { list: [['Email.', 'Read, search and summarize your inbox, draft replies in the right language, and send them when you approve.'], ['Calendar.', 'Check your schedule, find time and book meetings.'], ['Documents and files.', 'Analyze attached files or connected Google Workspace files and turn them into briefs, tables and reports.'], ['GitHub.', 'Review repositories, summarize open issues and pull requests, and keep development work moving.']] },
-      { figure: 'tools', photo: 'canyon', caption: 'The tools Mansa Agent can work with once you connect them' },
+      { figure: 'tools', photo: 'evening', caption: 'The tools Mansa Agent can work with once you connect them' },
       { h: 'Work that keeps going' },
       'Mansa Agent keeps memory across sessions and can work toward long-term goals. Schedule recurring automations, like a weekly report in English and Yoruba, and they run even when the app is closed.',
       { h: 'You stay in control' },
@@ -103,7 +103,7 @@ export const ARTICLES: Article[] = [
     more: ['following-code-switching', 'measuring-accuracy', 'community-radio-dataset'],
   },
   {
-    shelf: 'blog', slug: 'hausa-phone-agent', topic: 'Developers', date: '2026-11-20', minutes: 8, photo: 'canyon', screen: 'balance',
+    shelf: 'blog', slug: 'hausa-phone-agent', topic: 'Developers', date: '2026-11-20', minutes: 8, photo: 'evening', screen: 'balance',
     title: 'Build a phone agent in Hausa with the Voice Agents API',
     lead: 'A step-by-step guide from first call to going live.',
     body: [
@@ -189,7 +189,7 @@ export const ARTICLES: Article[] = [
     body: [
       'Clear communication is part of good care. Health teams across the continent use Mansa to talk with patients in the language they are most comfortable in. Here are five ways they do it.',
       { steps: [['Talking at the bedside.', 'Nurses use Mansa Interpret to ask about symptoms and explain next steps, out loud, in the patient’s language.'], ['Turning consultations into notes.', 'Doctors record a consultation and Mansa Transcribe turns it into text they can review and file.'], ['Explaining instructions.', 'Teams turn medication and discharge instructions into plain language, then read them aloud with Text to Speech.'], ['Reminders by phone.', 'Clinics send appointment reminders as voice notes in the patient’s language.'], ['Translating health materials.', 'Posters, leaflets and SMS messages are translated with Mansa Translate, keeping the tone right for each community.']] },
-      { figure: 'healthcare', photo: 'canyon', caption: 'A patient and a nurse talking through Mansa Interpret' },
+      { figure: 'healthcare', photo: 'evening', caption: 'A patient and a nurse talking through Mansa Interpret' },
       { quote: 'Patients finally understand their discharge notes. We read them aloud in their own language at the bedside.', by: 'Dr. Halima Bello, Medical Director, Savanna Health' },
     ],
     action: { label: 'See Mansa for healthcare', href: '/industries/healthcare' },
@@ -246,7 +246,7 @@ export const ARTICLES: Article[] = [
     more: ['getting-started', 'mansa-agent', 'translating-documents'],
   },
   {
-    shelf: 'guides', slug: 'mansa-agent', topic: 'Guide', minutes: 7, photo: 'canyon', screen: 'agent',
+    shelf: 'guides', slug: 'mansa-agent', topic: 'Guide', minutes: 7, photo: 'evening', screen: 'agent',
     title: 'Handing work to Mansa Agent',
     lead: 'How to set goals, connect tools and review what the agent did.',
     body: [
@@ -341,7 +341,7 @@ export const ARTICLES: Article[] = [
       'Most AI tools treat African languages as an afterthought. Answers come back stiff, translated through English, or not at all. Mansa starts from the other direction. It is trained on 100B+ African language tokens and speech recordings, and it is built to follow people when they mix languages in one sentence.',
       { h: 'One platform, six ways to work' },
       { list: [['Mansa AI.', 'Chat, write, learn and solve problems in your own language, with replies in the language you choose.'], ['Mansa Agent.', 'An assistant that researches the web, manages email and calendars, works with documents and runs recurring tasks.'], ['Mansa Translate.', 'Context-aware translation that keeps meaning, tone and cultural context, for text, documents and batches.'], ['Mansa Transcribe.', 'Speech to text for African accents and dialects, including recordings that move between languages.'], ['Mansa Text to Speech.', 'Natural speech in African languages and accents, for reading aloud and voice notes.'], ['Mansa Interpret.', 'Real-time, out-loud interpretation so two people can talk across languages on one phone.']] },
-      { figure: 'ai', photo: 'canyon', caption: 'Mansa AI answering in Pidgin' },
+      { figure: 'ai', photo: 'evening', caption: 'Mansa AI answering in Pidgin' },
       { h: 'Built on research' },
       'Mansa comes out of the research program at African Languages Lab, which works with speakers, linguists and researchers across the continent to grow the data behind African language AI. Every product draws on the same language understanding, so a conversation in Mansa AI, a document in Translate and a recording in Transcribe all read the way people actually speak.',
       { h: 'For developers and organizations' },

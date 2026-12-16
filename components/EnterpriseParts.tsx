@@ -16,7 +16,7 @@ import { ButtonLink, Go, Icon, TextLink } from './ui';
 export function OverviewHero() {
   return (
     <section className="hero-page on-photo reach-hero" data-tone="dark">
-      <Picture name="band-dawn" sizes="100vw" first />
+      <Picture name="photo-orb" sizes="100vw" first />
       <div className="wrap">
         <h1>AI for every language</h1>
         <p className="lead">Understand. Build. Work in your language.</p>
@@ -73,7 +73,7 @@ export function PlanCards({ plans }: { plans: Plan[] }) {
 
 /* ---------- Mansa for Enterprise ---------- */
 
-const AROUND: [photo: 'market' | 'hands' | 'hills' | 'seeds' | 'canyon' | 'gourds', screen?: string][] = [['market'], ['hands'], ['hills', 'interpret'], ['seeds'], ['canyon', 'order'], ['gourds', 'ai']];
+const AROUND: [photo: 'market' | 'hands' | 'hills' | 'seeds' | 'evening' | 'gourds', screen?: string][] = [['market'], ['hands'], ['hills', 'interpret'], ['seeds'], ['evening', 'order'], ['gourds', 'ai']];
 
 export function EnterpriseHero() {
   return (
@@ -154,7 +154,7 @@ export function Results() {
         <ul className="grid result-cards" data-columns={3}>
           {STORY_PAGES.map((s) => (
             <li key={s.slug}>
-              <Picture name={`photo-${s.photo}`} sizes="(max-width: 48rem) 100vw, 25rem" />
+              <Picture name={`photo-${s.tile}`} sizes="(max-width: 48rem) 100vw, 25rem" />
               <span className="tag-soft">{named(s.slug)}</span>
               <p><strong>{s.stats[0][0]}</strong>{s.stats[0][1]}</p>
               <Go href={`/enterprise/customers/${s.slug}`}>Read story<span className="sr-only"> from {named(s.slug)}</span> <Icon name="arrow" /></Go>

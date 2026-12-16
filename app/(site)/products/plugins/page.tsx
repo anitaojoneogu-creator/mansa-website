@@ -36,7 +36,7 @@ export default function Page() {
           }))} />
         </div>
       </section>
-      <PhotoCta title="Build a plugin for Mansa" text="Bring your service to people who work in African languages. Read the docs to get started, then submit your plugin for review." actions={[{ label: 'Read the docs', href: LINKS.docs }, { label: 'Submit a plugin', href: LINKS.sales }]} />
+      <PhotoCta photo="night" title="Build a plugin for Mansa" text="Bring your service to people who work in African languages. Read the docs to get started, then submit your plugin for review." actions={[{ label: 'Read the docs', href: LINKS.docs }, { label: 'Submit a plugin', href: LINKS.sales }]} />
     </>
   );
 }

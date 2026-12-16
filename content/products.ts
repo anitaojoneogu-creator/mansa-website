@@ -42,7 +42,7 @@ export const PRODUCTS: Product[] = [
       { kind: 'bubble', side: 'out', text: 'Make it shorter please' },
       { kind: 'bubble', side: 'in', text: 'Of course. Ẹ kú àbọ̀ o, inú wa dùn láti rí yín.', lang: 'yo' },
     ],
-    film: { image: '/img/scene-ai.webp', place: 'Lagos, Nigeria', title: 'Ask in Pidgin', text: 'A shop owner asks a question and gets the answer in the same language.' },
+    film: { image: '/img/photo-grass.webp', place: 'Lagos, Nigeria', title: 'Ask in Pidgin', text: 'A shop owner asks a question and gets the answer in the same language.' },
     demo: {
       status: 'Matching the reply language', signal: ['Pidgin', 'English'],
       facts: ['Pidgin, mixed with English', 'Typed question', 'Replies the way you asked', 'Suggest a follow-up'],
@@ -75,7 +75,7 @@ export const PRODUCTS: Product[] = [
       bottom: { label: 'Translation', language: 'English', text: 'When should I come back to the clinic?', next: 'Come back in two weeks.' },
     }],
     phone: [{ kind: 'face', top: { language: 'Hausa', text: 'Yaushe ne zan dawo asibiti?', lang: 'ha' }, bottom: { language: 'English', text: 'When should I come back to the clinic?' } }],
-    film: { image: '/img/scene-interpret.webp', place: 'Kano, Nigeria', title: 'Language mixing', text: 'One conversation moving naturally between Hausa and English.' },
+    film: { image: '/img/photo-portrait.webp', place: 'Kano, Nigeria', title: 'Language mixing', text: 'One conversation moving naturally between Hausa and English.' },
   },
   {
     id: 'translate', name: 'Mansa Translate', short: 'Translate', icon: 'translate', href: '/products/translate', cta: 'Try Translate',
@@ -89,7 +89,7 @@ export const PRODUCTS: Product[] = [
         bottom: { label: 'To', language: 'Hausa', text: '4.2 Za a biya kuɗi cikin kwanaki 30 bayan isarwa. Jinkirin biya yana jawo ƙarin kashi 2% a wata.', lang: 'ha' },
       },
     ],
-    film: { image: '/img/scene-translate.webp', place: 'Kano, Nigeria', title: 'A contract in two languages', text: 'Fourteen pages from English to Hausa, ready for both sides to read.' },
+    film: { image: '/img/photo-market.webp', place: 'Kano, Nigeria', title: 'A contract in two languages', text: 'Fourteen pages from English to Hausa, ready for both sides to read.' },
     demo: {
       status: 'Translating a document', signal: ['English', 'Hausa'],
       facts: ['English to Hausa', 'PDF, 14 pages', 'Keeps meaning and tone', 'Check the finished file'],
@@ -117,7 +117,7 @@ export const PRODUCTS: Product[] = [
         ],
       },
     }],
-    film: { image: '/img/scene-transcribe.webp', place: 'Mombasa, Kenya', title: 'From recording to text', text: 'A sales meeting in Swahili, ready to copy or translate.' },
+    film: { image: '/img/photo-pottery.webp', place: 'Mombasa, Kenya', title: 'From recording to text', text: 'A sales meeting in Swahili, ready to copy or translate.' },
     demo: {
       status: 'Listening to a recording', signal: ['Swahili', 'Text'],
       facts: ['Swahili speech', 'Uploaded audio, 1:24', 'Adds a time to every line', 'Copy or translate the text'],
@@ -138,7 +138,7 @@ export const PRODUCTS: Product[] = [
       top: { label: 'Text', language: 'Yoruba', text: 'Ẹ káàárọ̀! Ẹ kú àbọ̀ sí ìpàdé wa lónìí. A ó bẹ̀rẹ̀ ní agogo mẹ́wàá ààrọ̀.', lang: 'yo', note: 'Good morning! Welcome to today’s meeting. We will start at ten o’clock.' },
       bottom: { label: 'Audio', audio: '0:08' },
     }],
-    film: { image: '/img/scene-speech.webp', place: 'Lagos, Nigeria', title: 'Read aloud, naturally', text: 'A meeting notice in Yoruba, in a Lagos accent.' },
+    film: { image: '/img/photo-gourds.webp', place: 'Lagos, Nigeria', title: 'Read aloud, naturally', text: 'A meeting notice in Yoruba, in a Lagos accent.' },
     demo: {
       status: 'Generating a voice', signal: ['Text', 'Yoruba'],
       facts: ['Yoruba text', 'Typed message', 'Keeps the tone marks', 'Save it as a voice note'],
@@ -160,7 +160,7 @@ export const PRODUCTS: Product[] = [
       { kind: 'bubble', side: 'out', label: 'Agent', text: 'Odarku tana hanya, za ta isa gobe da safe.', lang: 'ha', note: 'Your order is on the way and will arrive tomorrow morning.' },
       { kind: 'bubble', side: 'in', label: 'Caller', text: 'Na gode sosai.', lang: 'ha', note: 'Thank you very much.' },
     ],
-    film: { image: '/img/scene-voice.webp', place: 'Kano, Nigeria', title: 'A call answered in Hausa', text: 'A customer asks about an order and hears the answer in their own language.' },
+    film: { image: '/img/photo-dusk.webp', place: 'Kano, Nigeria', title: 'A call answered in Hausa', text: 'A customer asks about an order and hears the answer in their own language.' },
     demo: {
       status: 'Answering a phone call', signal: ['Caller', 'Hausa'],
       facts: ['Hausa, by phone', 'Incoming call', 'Replies in the same language', 'Hand over to a person'],

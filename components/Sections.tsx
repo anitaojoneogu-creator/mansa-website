@@ -80,7 +80,7 @@ function Hero({ media, photo, note, big, first, ...head }: Kind<'hero'> & { firs
   const split = media && !big;
   return (
     <section id={head.id} className={`hero-page ${photo ? 'on-photo' : ''}`} data-tone={photo ? 'dark' : head.tone} data-split={split}>
-      {photo && <Picture name={`band-${photo}`} sizes="100vw" first />}
+      {photo && <Picture name={`photo-${photo}`} sizes="100vw" first />}
       <div className="wrap">
         <Head {...head} tone={photo ? 'dark' : head.tone} center={!split} first={first} accent />
         {note && <p className="mono hero-note">{note}</p>}
@@ -300,7 +300,7 @@ export function Stats({ items }: { items: [value: string, label: string][] }) {
 export function PhotoCta({ photo = 'dusk', look = 'photo', title, text, actions }: Omit<Kind<'cta'>, 'kind'>) {
   return (
     <section className="photo-cta" data-look={look}>
-      {look === 'photo' && <Picture name={`band-${photo}`} sizes="100vw" />}
+      {look === 'photo' && <Picture name={`photo-${photo}`} sizes="100vw" />}
       <div className="wrap"><Head title={title} text={text} actions={actions} tone="dark" center /></div>
     </section>
   );

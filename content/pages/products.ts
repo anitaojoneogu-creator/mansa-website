@@ -19,7 +19,7 @@ export const OVERVIEW: Page = {
   title: 'Products', description: `Chat, agents, translation, transcription and speech in ${ALL}, in one place.`,
   crumbs: [{ label: 'Products', href: '' }, { label: 'Overview', href: '' }],
   sections: [
-    { kind: 'hero', title: 'Build with Africa’s AI platform', text: `Chat, agents, translation, transcription and speech in ${ALL}, in one place.`, actions: [TRY, { label: 'See developer docs', href: LINKS.docs }], media: { screen: 'ai', photo: 'canyon' }, big: true },
+    { kind: 'hero', title: 'Build with Africa’s AI platform', text: `Chat, agents, translation, transcription and speech in ${ALL}, in one place.`, actions: [TRY, { label: 'See developer docs', href: LINKS.docs }], media: { screen: 'ai', photo: 'evening' }, big: true },
     {
       kind: 'media', told: 'passing', label: 'What people do with Mansa', title: 'Hand Mansa the work in your language', columns: 6,
       items: [
@@ -35,7 +35,7 @@ export const OVERVIEW: Page = {
       kind: 'media', items: [
         { label: '01', title: 'Use Mansa', text: 'Chat, Agent, Translate, Transcribe and Text to Speech, ready in the app.', media: { screen: 'speech', photo: 'gourds' }, action: { label: 'Open Mansa', href: LINKS.app } },
         { label: '02', title: 'Build with Mansa APIs', text: 'Self-serve access, usage-based pricing and guides for Chat, Translate, Transcribe, Text to Speech, web search and web fetch.', media: { screen: 'code', photo: 'orb' }, action: { label: 'See the API', href: '/enterprise/api' } },
-        { label: '03', title: 'Enterprise AI solutions', text: 'Onboarding support, custom rate limits and invoicing, dedicated language work and help with deployment.', media: { screen: 'team-week', photo: 'canyon' }, action: { label: 'See Enterprise', href: '/enterprise' } },
+        { label: '03', title: 'Enterprise AI solutions', text: 'Onboarding support, custom rate limits and invoicing, dedicated language work and help with deployment.', media: { screen: 'team-week', photo: 'evening' }, action: { label: 'See Enterprise', href: '/enterprise' } },
       ],
     },
     { kind: 'custom', name: 'work' },
@@ -141,7 +141,7 @@ export const AI = {
   ] as [string, string][],
   chat: [
     { icon: 'chat', name: 'Ask', text: 'Ask anything in your language and keep going with follow-ups. Mansa keeps the context.', action: 'Start a chat', screen: 'mpesa', photo: 'hills' },
-    { icon: 'translate', name: 'Translate', text: 'Paste text or drop in a document and get it back in Hausa, Yoruba, Swahili and more.', action: 'Translate in chat', screen: 'notice', photo: 'canyon' },
+    { icon: 'translate', name: 'Translate', text: 'Paste text or drop in a document and get it back in Hausa, Yoruba, Swahili and more.', action: 'Translate in chat', screen: 'notice', photo: 'evening' },
     { icon: 'wave', name: 'Transcribe and listen', text: 'Send a voice note to get a transcript, then hear any reply read aloud.', action: 'Try a voice note', screen: 'voice-note', photo: 'market' },
     { icon: 'mic', name: 'Interpret', text: 'Switch on interpret mode for a live, two-way conversation between two languages.', action: 'Start interpreting', screen: 'enugu', photo: 'night' },
   ] as const,
@@ -181,7 +181,7 @@ export const AGENT = {
   does: [
     { title: 'Scheduled tasks and monitoring', text: 'Set recurring work like weekly price checks or a daily inbox summary, and Mansa Agent keeps it running.', action: { label: 'See how to set one up', href: '/resources/tutorials/setting-up-an-automation' }, media: { screen: 'agent', photo: 'night' } },
     { title: 'Research and browsing at once', text: 'It searches the web, reads the pages, pulls out the facts and writes them up for you.', action: { label: 'Start a task', href: LINKS.app }, media: { screen: 'brief', photo: 'hills' } },
-    { title: 'Create and deliver', text: 'Reports, emails, documents and simple sites, ready to share in the language your reader needs.', action: { label: 'Read the guide', href: '/resources/guides/mansa-agent' }, media: { screen: 'suppliers', photo: 'canyon' } },
+    { title: 'Create and deliver', text: 'Reports, emails, documents and simple sites, ready to share in the language your reader needs.', action: { label: 'Read the guide', href: '/resources/guides/mansa-agent' }, media: { screen: 'suppliers', photo: 'evening' } },
   ] as Item[],
   steps: [
     { title: 'Give Mansa Agent a task', text: 'Describe it in plain words, in English or your language. Mansa Agent plans the steps.', screen: 'tasks' },
@@ -252,7 +252,7 @@ export const INTERPRET: Page = {
         ['How is Mansa Interpret priced for teams?', 'Interpret is part of the Enterprise plan. Contact sales with your team size and languages for a price.'],
       ],
     },
-    { kind: 'cta', photo: 'dawn', title: 'Get started with Mansa Interpret today', actions: [{ label: 'Get started', href: LINKS.app }, { label: 'Contact sales', href: LINKS.sales }] },
+    { kind: 'cta', photo: 'hills', title: 'Get started with Mansa Interpret today', actions: [{ label: 'Get started', href: LINKS.app }, { label: 'Contact sales', href: LINKS.sales }] },
   ],
 };
 
@@ -298,7 +298,7 @@ export const EVERYDAY: { icon: IconName; tag: string; title: string; tries: stri
 export const TRANSCRIBE: Page = {
   title: 'Mansa Transcribe', description: `Upload audio and get clear, readable text in seconds, in ${ALL}.`,
   sections: [
-    { kind: 'hero', photo: 'dusk', label: 'Mansa Transcribe', title: 'Accurate speech to text for African languages', text: `Upload audio and get clear, readable text in seconds, in ${ALL}.`, actions: [{ label: 'Try Transcribe', href: LINKS.app }] },
+    { kind: 'hero', photo: 'night', label: 'Mansa Transcribe', title: 'Accurate speech to text for African languages', text: `Upload audio and get clear, readable text in seconds, in ${ALL}.`, actions: [{ label: 'Try Transcribe', href: LINKS.app }] },
     {
       kind: 'media', tone: 'dark', center: true, title: 'Built to hear it right', text: 'Trained on African voices, accents and the way people really talk.',
       items: [
@@ -336,7 +336,7 @@ export const TRANSCRIBE: Page = {
         { id: 'ask', name: 'Ask Mansa AI', title: 'Pull out what matters', text: 'Ask Mansa AI to summarize it, list the decisions and find the quotes you need.', action: { label: 'Try Mansa AI', href: LINKS.app }, media: { screen: 'feedback' } },
       ],
     },
-    { kind: 'cta', photo: 'dusk', title: 'Where every voice gets heard', actions: [{ label: 'Try Transcribe', href: LINKS.app }] },
+    { kind: 'cta', photo: 'evening', title: 'Where every voice gets heard', actions: [{ label: 'Try Transcribe', href: LINKS.app }] },
   ],
 };
 
@@ -385,7 +385,7 @@ export const SPEECH: Page = {
       ],
     },
     { kind: 'custom', name: 'updates' },
-    { kind: 'cta', photo: 'dawn', title: 'Give your words a voice', actions: [{ label: 'Try Text to Speech', href: LINKS.app }] },
+    { kind: 'cta', photo: 'evening', title: 'Give your words a voice', actions: [{ label: 'Try Text to Speech', href: LINKS.app }] },
   ],
 };
 
@@ -406,7 +406,7 @@ export const VOICE_AGENTS: Page = {
     {
       kind: 'media', columns: 2, center: true, title: 'Give every customer a voice that answers', text: 'Many customers would rather speak than type. Put an agent on the line that understands them the first time.',
       items: [
-        { title: 'Answer in the caller’s language', text: 'Agents detect the language on the first sentence and reply in it, including mixed speech.', media: { screen: 'address', photo: 'canyon' } },
+        { title: 'Answer in the caller’s language', text: 'Agents detect the language on the first sentence and reply in it, including mixed speech.', media: { screen: 'address', photo: 'evening' } },
         { title: 'Handle routine calls end to end', text: 'Check orders, book appointments and take payment details, then send a confirmation.', media: { screen: 'outcome', photo: 'market' } },
       ],
     },
@@ -454,7 +454,7 @@ export const VOICE_AGENTS: Page = {
         ['How is Mansa Voice Agents priced?', 'Voice Agents is part of the Enterprise plan. Contact sales with your call volume and languages for a price.'],
       ],
     },
-    { kind: 'cta', photo: 'dawn', title: 'Get started with Mansa Voice Agents', actions: [{ label: 'Build an agent', href: LINKS.console }, { label: 'Talk to sales', href: LINKS.sales }] },
+    { kind: 'cta', photo: 'lantern', title: 'Get started with Mansa Voice Agents', actions: [{ label: 'Build an agent', href: LINKS.console }, { label: 'Talk to sales', href: LINKS.sales }] },
   ],
 };
 

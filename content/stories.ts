@@ -7,6 +7,8 @@ export type Story = {
   title: string;
   card: string;
   photo: Photo;
+  /** The photo on the Customers page. */
+  tile: Photo;
   screen: string;
   stats: [value: string, label: string][];
   about: string;
@@ -21,7 +23,7 @@ const facts = (industry: string, location: string, products: string): Story['fac
 
 export const STORY_PAGES: Story[] = [
   {
-    slug: 'kora-bank', photo: 'market', screen: 'loan',
+    slug: 'kora-bank', photo: 'market', tile: 'market', screen: 'loan',
     title: 'How Kora Bank answers customers in Hausa, Yoruba and Pidgin',
     card: 'Answers customers in Hausa, Yoruba and Pidgin from one support inbox.',
     stats: [['62%', 'faster replies to customers in local languages'], ['3', 'languages served from one support inbox'], ['24/7', 'answers on WhatsApp, email and phone']],
@@ -36,7 +38,7 @@ export const STORY_PAGES: Story[] = [
     more: ['savanna-health', 'lumo-telecom', 'zuri-logistics'],
   },
   {
-    slug: 'savanna-health', photo: 'hills', screen: 'discharge',
+    slug: 'savanna-health', photo: 'hills', tile: 'pottery', screen: 'discharge',
     title: 'How Savanna Health talks with patients in their own language',
     card: 'Explains discharge notes to patients in Hausa and English.',
     stats: [['3x', 'as many patients helped in their own language'], ['40 min', 'saved per shift on notes'], ['5', 'languages used at the bedside']],
@@ -51,7 +53,7 @@ export const STORY_PAGES: Story[] = [
     more: ['kora-bank', 'nile-learning', 'sahel-agro'],
   },
   {
-    slug: 'lumo-telecom', photo: 'night', screen: 'batch',
+    slug: 'lumo-telecom', photo: 'night', tile: 'marbles', screen: 'batch',
     title: 'How Lumo Telecom launched in four markets with one team',
     card: 'Adapts campaigns for four new markets with one marketing team.',
     stats: [['71%', 'faster launches in new markets'], ['4', 'new markets in one year'], ['1', 'marketing team for every language']],
@@ -66,7 +68,7 @@ export const STORY_PAGES: Story[] = [
     more: ['kora-bank', 'zuri-logistics', 'nile-learning'],
   },
   {
-    slug: 'zuri-logistics', photo: 'canyon', screen: 'agent',
+    slug: 'zuri-logistics', photo: 'evening', tile: 'hands', screen: 'agent',
     title: 'How Zuri Logistics hands its weekly reporting to Mansa Agent',
     card: 'Sends a weekly report in English and Yoruba to its managers and drivers.',
     stats: [['12 h', 'saved every week on reporting'], ['2', 'languages in every report'], ['0', 'reports missed since launch']],
@@ -81,7 +83,7 @@ export const STORY_PAGES: Story[] = [
     more: ['kora-bank', 'lumo-telecom', 'sahel-agro'],
   },
   {
-    slug: 'nile-learning', photo: 'gourds', screen: 'swahili',
+    slug: 'nile-learning', photo: 'gourds', tile: 'gourds', screen: 'swahili',
     title: 'How Nile Learning gives every student homework help in Swahili',
     card: 'Gives students homework help in Swahili and English after school.',
     stats: [['2.5x', 'as many questions answered after school'], ['18', 'partner schools'], ['3', 'reading levels for every answer']],
@@ -96,7 +98,7 @@ export const STORY_PAGES: Story[] = [
     more: ['savanna-health', 'sahel-agro', 'kora-bank'],
   },
   {
-    slug: 'sahel-agro', photo: 'grass', screen: 'field',
+    slug: 'sahel-agro', photo: 'grass', tile: 'seeds', screen: 'field',
     title: 'How Sahel Agro turns field interviews into same-day notes',
     card: 'Turns farmer interviews in three languages into notes the same day.',
     stats: [['90%', 'of field notes ready the same day'], ['300+', 'farmer interviews each month'], ['3', 'languages in every survey']],
