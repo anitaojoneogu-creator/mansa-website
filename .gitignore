@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*
+
+# Figma exports: kept by the design team
+*.zip
+/Group 1.png
+/Mansa Foundations.png
+
+# Skills are installed from skills-lock.json. Settings are personal.
+.claude

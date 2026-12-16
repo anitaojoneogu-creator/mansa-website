@@ -1,0 +1,94 @@
+/* ---------- Tokens. What each one is for: DESIGN.md ---------- */
+:root {
+  --bg-offwhite: #fbf8f2; /* the page */
+  --bg-cream: #f6f1e7;
+  --bg-cream-dark: #ede6d6;
+  --surface: #fff;
+  --bg-espresso: #1c130e;
+  --bg-espresso-light: #2a1c13;
+  --ink: #24170f;
+  --ink-muted: #6b5c4e;
+  --maroon: #7a2a1d;
+  --maroon-dark: #5c1f15;
+  --onbrand: #fbf8f2;
+  --gold: #e8b15c;
+  --terracotta: #c2571f;
+  --clay: #8b2e15;
+
+  --line: #e6ddcc;
+  --line-strong: #b5aa9c;
+  --line-dark: rgb(251 248 242 / .16);
+  --on-dark-muted: rgb(251 248 242 / .72);
+
+  /* Illustration and panel colours */
+  --taupe: #b2a495;
+  --green: #24302b;
+  --blush: #e9c2aa;
+  --sand: #f7ebda;
+  --sun: #faf5ea;
+  --hill: #8b5a2b;
+  --hill-dark: #6b3e1e;
+  --sky: linear-gradient(#f3ddaf, #e9c681);
+  --dusk: linear-gradient(90deg, #f3ddb0, #f3d4c1);
+
+  --panel-blush: #ecd9cb; /* worked examples and code panels */
+  --panel-olive: #e3dec4;
+  --ember: rgb(122 60 26 / .75);
+
+  /* Soft glows, always behind content */
+  --glow-gold: rgb(232 177 92 / .28);
+  --glow-rose: rgb(194 87 31 / .14);
+
+  /* Code windows and status labels */
+  --window-red: #e0674c;
+  --window-green: #7fb069;
+  --good: #2f6b3c;
+  --good-bg: #dfeadb;
+  --warn: #9a3f12;
+  --warn-bg: #f8dfcd;
+
+  /* The Mansa app, copied from the real one. Only product screens use these. */
+  --app-bg: #f9f7f2;
+  --app-ink: #1b0c08;
+  --app-sand: #f0e2bd;
+  --app-pill: #f4f1ea;
+  --app-rust: #8a2f1a;
+  --app-mic: #7a5230;
+  --app-stop: #bf452b;
+  --tint-blue: #dbe8fb;
+  --tint-blue-ink: #2259b8;
+  --tint-purple: #ece3fa;
+  --tint-purple-ink: #7c45b5;
+  --tint-pink: #fbdfe0;
+  --tint-pink-ink: #bd2a33;
+  --tint-teal: #cdf3ea;
+  --tint-teal-ink: #14695f;
+  --tint-grey: #efedf0;
+
+  --font-mono: var(--font-mono-latin), var(--font-mono-accents), ui-monospace, monospace;
+
+  --text-display: clamp(2.625rem, 1rem + 6.2vw, 5.1875rem);
+  --text-h1: clamp(2.375rem, 1.5rem + 3.1vw, 3.75rem); /* inner pages */
+  --text-h2-lg: clamp(2.125rem, 1.35rem + 2.9vw, 3.375rem);
+  --text-h2: clamp(2rem, 1.35rem + 2.4vw, 3rem);
+  --text-h2-sm: clamp(1.875rem, 1.3rem + 2vw, 2.75rem);
+  --text-h3: clamp(1.5rem, 1.3rem + .7vw, 1.875rem);
+  --text-lead: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
+  --text-small: .875rem;
+
+  --section: clamp(4.5rem, 3rem + 5vw, 6.5rem);
+  --wide: min(84rem, 100% - 2 * var(--gutter)); /* the header, and anything wider than the text */
+  --gutter: max(clamp(1.25rem, .6rem + 2.8vw, 3rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+
+  --r-sm: .75rem;
+  --r-md: 1rem;
+  --r-lg: 1.75rem;
+  --r-xl: 2.25rem;
+  --shadow: 0 24px 60px -20px rgb(36 23 15 / .22);
+
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  --ease-sway: cubic-bezier(.37, 0, .63, 1); /* floating back and forth, with no beginning or end */
+  --smooth: 280ms; /* hover, selection, opening. Presses answer in 160ms */
+  --lifted: 0 18px 36px -18px rgb(36 23 15 / .26); /* a card under the pointer */
+}

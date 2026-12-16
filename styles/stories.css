@@ -1,0 +1,346 @@
+/*
+ * The scroll story on each product page. Markup: components/Stories.tsx. The Mansa Agent page has its own file, agent.css.
+ * First come the plain versions, for phones, short windows and reduced motion. The stories start at "Told by scrolling".
+ */
+
+.story { position: relative; }
+.marks { display: none; }
+.story ol { padding: 0; list-style: none; }
+
+/* ---------- Products: jobs going by ---------- */
+.passing .wrap > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+.passing .scene { --ratio: 1 / 1; border-radius: var(--r-lg); }
+.passing h3 { margin-top: .875rem; font-size: 1.125rem; }
+
+/* ---------- Mansa AI: four lines, the ring and the deck ---------- */
+.deck .wrap > ol { display: grid; gap: 1.25rem; max-width: 66rem; margin-inline: auto; }
+.deck .wrap > ol > li { display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 0 .75rem .75rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.deck h3 { display: flex; align-items: center; gap: .75rem; height: 3rem; padding-inline: .75rem; }
+.deck .scene { --ratio: 2 / 1; border-radius: 1.25rem; }
+
+/* ---------- Translate: the journey, and the tiles ---------- */
+.journey .pin > ul { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 1.5rem; width: min(75rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.journey .scene { --ratio: 4 / 3; border-radius: var(--r-lg); margin-bottom: 1.25rem; }
+.journey .pin > ul > li h3 { font-size: 1.25rem; font-weight: 400; }
+.journey .pin > ul > li h3 + p { max-width: 34rem; margin-top: .375rem; font-weight: 300; color: var(--ink-muted); }
+.journey-line { display: none; }
+
+/* ---------- Transcribe: the sound, and the stops ---------- */
+.sound { display: none; }
+.stops .wrap > ol { display: grid; gap: 3.5rem; }
+.stops .wrap > ol > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: center; gap: 2rem 3rem; }
+.stop h3 { margin-top: .375rem; font-size: 1.25rem; font-weight: 400; line-height: 1.3; }
+.stop h3 + p { margin-top: .375rem; font-size: .9375rem; font-weight: 300; color: var(--on-dark-muted); }
+.stop .text-link { margin-top: .375rem; }
+.sec[data-tone="dark"] .stop :is(.mono, .text-link) { color: var(--gold); }
+
+/* ---------- Voice Agents: the call ---------- */
+.ringing .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto 1fr; gap: 0 clamp(2rem, 1rem + 4vw, 5rem); align-items: start; }
+.ringing .head { margin-bottom: 2rem; }
+.ringing .call { position: relative; grid-area: 1 / 2 / 3 / 3; align-self: center; }
+.ringing .wrap > ul { display: grid; gap: 1.5rem; }
+.ringing .wrap > ul > li h3 + p { margin-top: .25rem; font-size: .9375rem; font-weight: 300; color: var(--ink-muted); }
+.rings { display: none; }
+
+/* ---------- Interpret: the meeting, and the places ---------- */
+.meet { position: relative; }
+.meet > .side { display: none; }
+.meet > .play { display: block; width: min(60rem, 100%); margin-inline: auto; position: relative; }
+.meet .play-toggle { bottom: -1.375rem; border: 1px solid var(--line); }
+.place-photos { display: none; }
+.places .wrap > ol { display: grid; gap: 3rem; }
+.places .wrap > ol > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: 1.5rem 3rem; }
+
+/* ---------- Text to Speech: five voices ---------- */
+.voice-list { display: grid; gap: .75rem; max-width: 46rem; margin-inline: auto; }
+.voice-list li { display: flex; gap: 1.125rem; padding: 1.125rem 1.25rem; border-radius: 1.25rem; background: var(--surface); }
+.voice-list li div > p:nth-child(2) { font-size: 1.0625rem; }
+.voice-list li div > p:last-child { font-size: .875rem; color: var(--ink-muted); }
+.voices .cta-row { justify-content: center; margin-top: 2rem; }
+.spoken { display: none; }
+.chip-rows { display: grid; gap: .625rem; }
+
+/* ---------- Plugins: the gathering ---------- */
+/* The outer tiles line up with the edges of the page. */
+.gathering { --apart: calc((min(75rem, 100vw - 2 * var(--gutter)) / 2 - 4.75rem) / 5.5); position: relative; height: clamp(9rem, 6rem + 8vw, 13rem); overflow: clip; }
+.gathering li, .gathering .agent-mark { position: absolute; left: 50%; display: grid; place-items: center; }
+.gathering li { --size: clamp(1.625rem, 6vw, 4rem); top: calc(50% - var(--size) / 2); width: var(--size); height: var(--size); margin-left: calc(var(--size) / -2); border-radius: 28%; background: var(--surface); box-shadow: var(--shadow); color: var(--maroon); font-size: calc(var(--size) * .42); transform: translate(calc(var(--i) * var(--apart) + sign(var(--i)) * 2.75rem), calc(var(--i) * var(--i) * -.16rem + 1rem)); }
+.gathering .agent-mark { top: calc(50% - 1.25rem); margin-left: -2.25rem; }
+
+/* ---------- Mansa Nano: getting smaller ---------- */
+.shrinking .wrap { display: grid; justify-items: center; gap: 2rem; text-align: center; }
+.shrink { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; width: 100%; }
+.shrink .phone { max-width: calc(100vw - 2 * var(--gutter)); }
+.shrink > .big { display: none; }
+.shrink > .small { position: relative; text-align: left; }
+.shrink .play-toggle { right: max(-1.375rem, (18.5rem - 100vw) / 2 + .5rem); bottom: 5rem; border: 1px solid var(--line); }
+.shrinking .wrap > ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .625rem; }
+.shrinking .wrap > ul > li { padding: .5rem 1.25rem; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+
+@media (max-width: 62rem) {
+  .ringing .wrap, .stops .wrap > ol > li, .places .wrap > ol > li { grid-template-columns: minmax(0, 1fr); }
+  .deck .scene { --ratio: 3 / 2; }
+  .ringing .wrap { grid-template-rows: none; gap: 2rem; }
+  .ringing .head { margin: 0; }
+  .ringing .call { grid-area: auto; }
+}
+@media (max-width: 47.9375rem) {
+  .passing .wrap > ul { grid-template-columns: 1fr 1fr; gap: 1.5rem .875rem; }
+  .passing h3 { font-size: .9375rem; }
+  .deck .scene { --ratio: 4 / 5; }
+  :is(.stops, .places) .scene { --ratio: 1 / 1; }
+  .journey .pin > ul { grid-template-columns: minmax(0, 1fr); }
+  .gathering .agent-mark { width: 3.25rem; height: 3.25rem; margin-left: -1.625rem; border-radius: 1rem; }
+  .gathering li { transform: translate(calc(var(--i) * 6.6vw + sign(var(--i)) * 1.375rem), calc(var(--i) * var(--i) * -.1rem + 1rem)); }
+}
+
+/* ---------- Told by scrolling ---------- */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    /* ---------- On every screen ---------- */
+    /* The opening words sink away behind what comes next, as on the Mansa Agent page. */
+    :is(.interpret-hero, .translate-hero, .calls-hero, .speech-hero) > .wrap > .head, .hero-page.on-photo > .wrap > .head { animation: sink linear both; animation-timeline: scroll(); animation-range: 12svh 78svh; }
+    .translate-hero { overflow-x: clip; }
+    .translate-card li { animation: stray linear both; animation-timeline: scroll(); animation-range: 0 80svh; }
+    .translate-card li:nth-child(1) { --to: -3rem -4rem; }
+    .translate-card li:nth-child(2) { --to: 2rem -6rem; }
+    .translate-card li:nth-child(3) { --to: 4rem -1rem; }
+    .translate-card li:nth-child(4) { --to: 2rem 5rem; }
+    .translate-card li:nth-child(5) { --to: -3rem 4rem; }
+    .calls-notes li { animation: stray linear both; animation-timeline: scroll(); animation-range: 0 110svh; --to: 0 -5rem; }
+    .calls-notes li:nth-child(2) { --to: 0 -8rem; }
+    .calls-notes li:nth-child(3) { --to: 0 -2rem; }
+
+    .gathering li { animation: into-mark linear forwards; animation-timing-function: var(--ease-in-out); animation-timeline: scroll(); animation-range: 1rem 24rem; }
+    .gathering .agent-mark { animation: take-in linear both; animation-timeline: scroll(); animation-range: 6rem 24rem; }
+
+    .icon-board { view-timeline: --board; }
+    .sec:has(.icon-board) { overflow-x: clip; }
+    .icon-board li { animation: gather linear both; animation-timing-function: var(--ease-out); animation-timeline: --board; animation-range: entry calc(5% + var(--late, 0%)) cover calc(38% + var(--late, 0%)); }
+    .icon-board li:nth-child(1) { --x: -7rem; --y: 9rem; }
+    .icon-board li:nth-child(2) { --x: 2rem; --y: 14rem; --late: 3%; }
+    .icon-board li:nth-child(3) { --x: 8rem; --y: 7rem; --late: 6%; }
+    .icon-board li:nth-child(4) { --x: -9rem; --y: 4rem; --late: 5%; }
+    .icon-board li:nth-child(5) { --x: -1rem; --y: 11rem; --late: 8%; }
+    .icon-board li:nth-child(6) { --x: 7rem; --y: 10rem; --late: 10%; }
+
+    /* Mansa AI: the languages go round the words, and cards and photos pass at different depths. */
+    .ring { view-timeline: --ring; }
+    .ring ul { animation: go-round linear both; animation-timeline: --ring; }
+    .ring h2 { animation: come-near linear both; animation-timeline: --ring; animation-range: entry 0% cover 50%; }
+    .greetings li, .adrift > div { animation: depth linear both; animation-timeline: view(); }
+    .greetings li { --depth: 1rem; }
+    .greetings li:nth-child(2) { --depth: 3.5rem; }
+    .greetings li:nth-child(3) { --depth: 2.5rem; }
+    .adrift > div:nth-child(1) { --depth: -4rem; }
+    .adrift > div:nth-child(2) { --depth: 5rem; }
+    .adrift > div:nth-child(3) { --depth: 3rem; }
+
+    @media (min-width: 48rem) {
+      .language-chips { --side: 5rem; animation: sideways linear both; animation-timeline: --chips; }
+      .language-chips:nth-child(2n) { --side: -5rem; }
+      .chip-rows { view-timeline: --chips; margin-inline: calc(50% - 50vw); overflow: clip; }
+      .language-chips { flex-wrap: nowrap; max-width: none; }
+      .language-chips li { flex: none; }
+    }
+
+    @media (min-width: 62.01rem) {
+      /* Products: no pin needed. The title stays in the middle by itself. */
+      .passing { overflow-x: clip; }
+      .passing .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 25rem minmax(0, 1fr); grid-auto-rows: 13rem; gap: 0 3rem; width: var(--wide); }
+      .passing .head { grid-area: 1 / 2 / 9 / 3; position: sticky; top: calc(50svh - 5rem); align-self: start; margin: 8rem 0; }
+      .passing .wrap > ul { display: contents; }
+      .passing .wrap > ul > li { --depth: 4rem; animation: depth linear both; animation-timeline: view(); }
+      .passing .wrap > ul > li:nth-child(1) { grid-area: 1 / 1 / 3 / 2; }
+      .passing .wrap > ul > li:nth-child(2) { grid-area: 2 / 3 / 4 / 4; --depth: 9rem; }
+      .passing .wrap > ul > li:nth-child(3) { grid-area: 3 / 1 / 5 / 2; --depth: 7rem; }
+      .passing .wrap > ul > li:nth-child(4) { grid-area: 4 / 3 / 6 / 4; --depth: 3rem; }
+      .passing .wrap > ul > li:nth-child(5) { grid-area: 6 / 1 / 8 / 2; --depth: 8rem; }
+      .passing .wrap > ul > li:nth-child(6) { grid-area: 7 / 3 / 9 / 4; --depth: 5rem; }
+      .passing .wrap > ul > li:nth-child(odd) { justify-self: start; width: min(24rem, 100%); }
+      .passing .wrap > ul > li:nth-child(even) { justify-self: end; width: min(24rem, 100%); }
+    }
+
+    /* ---------- Sections that hold still. They need room, so only on a computer ---------- */
+    @media (min-width: 62.01rem) and (min-height: 38rem) {
+      .story:has(> .pin) { --room: calc(100svh - 4.4375rem); height: var(--long, 340svh); padding: 0; view-timeline: --story; }
+      .story > .pin { position: sticky; top: 4.4375rem; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; height: var(--room); overflow: clip; }
+      /* Each mark is an equal part of the way. */
+      .story > .marks { display: grid; position: absolute; inset: 50svh 0; pointer-events: none; }
+      .story .pin .head { margin-bottom: clamp(1rem, 3svh, 2.5rem); }
+      .story .pin .scene { aspect-ratio: auto; min-height: 0; height: 100%; place-items: safe center; }
+      .shot { min-height: 0; }
+      .story > .pin .wrap.duo > * { animation: none; } /* it arrives with its section */
+
+      /* Words beside a picture: all of them stay readable, the one being told is bright, and its line fills. */
+      .stop { position: relative; opacity: .62; transition: opacity 300ms var(--ease-out); }
+      .stop::before, .stop::after { content: ""; position: absolute; border-radius: 2px; background: var(--line-dark); }
+      .stop::after { background: var(--gold); animation: fill linear both; animation-timeline: --story; animation-range: contain calc(var(--i) * var(--part)) contain calc((var(--i) + 1) * var(--part)); }
+      .story[data-at="0"] .wrap > ol > li:nth-child(1) .stop, .story[data-at="1"] .wrap > ol > li:nth-child(2) .stop, .story[data-at="2"] .wrap > ol > li:nth-child(3) .stop, .story[data-at="3"] .wrap > ol > li:nth-child(4) .stop, .stop:focus-within { opacity: 1; }
+      .story[data-at] .shot { display: none; }
+      .story[data-at="0"] .wrap > ol > li:nth-child(1) .shot, .story[data-at="1"] .wrap > ol > li:nth-child(2) .shot, .story[data-at="2"] .wrap > ol > li:nth-child(3) .shot, .story[data-at="3"] .wrap > ol > li:nth-child(4) .shot { display: grid; animation: rise-far 500ms var(--ease-out); }
+
+      /* Mansa AI: each line fills with ink as you reach it. */
+      .fluent { --long: 320svh; }
+      .fluent h2 { background: linear-gradient(90deg, var(--ink) 50%, var(--taupe) 50%) 100% 0 / 200% 100%; background-clip: text; color: transparent; animation: ink-in linear both; animation-timeline: --story; animation-range: contain calc(var(--i) * 25%) contain calc(var(--i) * 25% + 17%); }
+      .fluent details:first-of-type h2 { animation-range: entry 60% contain 12%; }
+      .fluent details::details-content { block-size: 0; overflow: clip; transition: block-size 420ms var(--ease-out), content-visibility 420ms allow-discrete; }
+      .fluent details[open]::details-content { block-size: auto; }
+      .fluent details { interpolate-size: allow-keywords; }
+
+      .deck { --long: 440svh; }
+      .deck .wrap { display: grid; grid-template-rows: auto minmax(0, 1fr); height: calc(var(--room) - 4rem); }
+      .deck .wrap > ol { position: relative; display: block; width: 100%; }
+      .deck .wrap > ol > li { position: absolute; inset: calc(var(--i) * 3rem) 0 0; transform-origin: 50% 0; box-shadow: 0 -1rem 2.5rem -1.5rem rgb(36 23 15 / .3); animation: deal linear both, step-back linear both; animation-timing-function: var(--ease-out), linear; animation-timeline: --story, --story; animation-range: contain calc(var(--i) * 30% - 19%) contain calc(var(--i) * 30%), contain calc(var(--i) * 30%) contain 92%; }
+      .deck .wrap > ol > li:first-child { animation-name: none, step-back; }
+
+      .journey { --long: 400svh; }
+      .journey .pin { align-content: center; gap: clamp(1rem, 3svh, 2rem); }
+      .journey .head { margin: 0; animation: none; } /* it holds still, level with the first card and the line */
+      .journey .pin > ul { display: flex; gap: 1.5rem; width: max-content; margin: 0; padding-inline: max(var(--gutter), (100vw - 75rem) / 2); animation: go-right linear both; animation-timeline: --story; animation-range: contain 4% contain 96%; }
+      .journey .pin > ul > li { flex: none; width: min(40rem, 58vw); }
+      .journey .pin .scene { height: calc(var(--room) - 21.5rem); min-height: 14rem; }
+      .journey-line { display: block; position: relative; height: 2px; border-radius: 2px; background: var(--line); }
+      .journey-line::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--maroon); transform-origin: 0 50%; animation: reach linear both; animation-timeline: --story; animation-range: contain 4% contain 96%; }
+
+      .listening { --long: 320svh; }
+      .listening .pin { grid-template-rows: minmax(0, 1fr) auto; align-content: normal; gap: 1rem; padding-block: 2rem; }
+      .listening .duo { align-self: center; align-items: center; }
+      .listening .pin .scene { aspect-ratio: 16 / 13; height: auto; max-height: calc(var(--room) - 13rem); }
+      .listening .points { gap: clamp(.5rem, 2svh, 1.25rem); margin-top: 0; }
+      .listening .points > li { animation: light linear both; animation-timeline: --story; animation-range: contain calc(var(--i) * 23% + 2%) contain calc(var(--i) * 23% + 16%); }
+      .sound { position: relative; display: block; height: clamp(4rem, 13svh, 7.5rem); mask: linear-gradient(90deg, transparent, black 8% 92%, transparent); }
+      .sound .wave { position: absolute; inset: 0; height: 100%; }
+      .sound .wave i { flex-basis: 4px; background: rgb(251 248 242 / .16); }
+      .sound .wave + .wave { animation: draw linear both; animation-timeline: --story; animation-range: contain; }
+      .sound .wave + .wave i { background: var(--gold); }
+      .sound > i { position: absolute; inset: 0; border-left: 2px solid var(--onbrand); animation: playhead linear both; animation-timeline: --story; animation-range: contain; }
+
+      .stops { --long: 440svh; --part: 25%; }
+      .stops .wrap { display: grid; grid-template-rows: auto minmax(0, 1fr); height: calc(var(--room) - 4rem); }
+      .stops .wrap > ol { display: grid; grid-template: minmax(0, 1fr) auto / repeat(4, minmax(0, 1fr)); gap: 1.75rem 1.5rem; }
+      .stops .wrap > ol > li, .places .wrap > ol, .places .wrap > ol > li { display: contents; }
+      .stops .shot { grid-area: 1 / 1 / 2 / -1; }
+      .stops .scene .screen { zoom: .84; margin-block: 1.25rem; }
+      .stops .stop { grid-row: 2; padding-top: 1.25rem; }
+      .stops .stop h3 { font-size: 1.125rem; }
+      .stops .stop :is(.mono) { display: none; } /* the picture and title already say it */
+      .stops .stop::before, .stops .stop::after { inset: 0 0 auto; height: 2px; }
+      .stops .stop::after { transform-origin: 0 50%; animation-name: reach; }
+
+      .ringing { --long: 340svh; }
+      .ringing .wrap { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) min(31rem, var(--room) - 4rem) minmax(0, 1fr); gap: 0 2.5rem; height: min(40rem, var(--room) - 4rem); }
+      .ringing .head { position: relative; z-index: 1; }
+      .ringing .head h2 { font-size: clamp(1.75rem, 1rem + 1.6vw, 2.5rem); }
+      .ringing .call { grid-area: 1 / 2 / 3 / 3; aspect-ratio: 1; }
+      .ringing .pin .scene { border-radius: 50%; }
+      .ringing .scene .screen { width: 74%; margin: 0; zoom: .86; }
+      .ringing .call .play-toggle { right: calc(50% - 1.375rem); bottom: .75rem; }
+      .ringing .wrap > ul { display: contents; }
+      .ringing .wrap > ul > li { z-index: 1; padding: 1.25rem 1.375rem; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--surface); box-shadow: var(--shadow); animation: land linear both; animation-timing-function: var(--ease-out); animation-timeline: --story; animation-range: contain calc(var(--i) * 27% + 6%) contain calc(var(--i) * 27% + 26%); }
+      .ringing .wrap > ul > li:nth-child(1) { grid-area: 1 / 3 / 2 / 4; margin: 1rem 0 0 -4rem; --x: 9rem; --y: -3rem; }
+      .ringing .wrap > ul > li:nth-child(2) { grid-area: 2 / 3 / 3 / 4; align-self: end; margin: 0 1.5rem 3rem -2.5rem; --x: 9rem; --y: 4rem; }
+      .ringing .wrap > ul > li:nth-child(3) { grid-area: 2 / 1 / 3 / 2; align-self: end; margin: 0 -4rem 1rem 0; --x: -9rem; --y: 4rem; }
+      .rings { position: absolute; inset: 0; display: block; }
+      .rings i { position: absolute; inset: 0; border: 1.5px solid var(--terracotta); border-radius: 50%; animation: ring-out linear both; animation-timeline: --story; animation-range: entry 70% contain 100%; animation-iteration-count: 4; }
+      .rings i:nth-child(2) { animation-range: contain 6% contain 106%; }
+      .rings i:nth-child(3) { animation-range: contain 14% contain 114%; }
+
+      .meeting { --long: 360svh; }
+      .meeting .wrap { display: grid; grid-template-rows: auto minmax(0, 1fr); height: calc(var(--room) - 4rem); }
+      .meet { display: grid; place-items: center; min-height: 0; }
+      .meet > .side { position: absolute; inset: 0 50% 0 0; display: block; overflow: clip; border-radius: var(--r-xl) 0 0 var(--r-xl); animation: from-side linear both, part linear forwards; animation-timing-function: var(--ease-out), var(--ease-in-out); animation-timeline: --story, --story; animation-range: entry 30% contain 24%, contain 48% contain 66%; --x: -46vw; --r: -5deg; --away: -14rem; }
+      .meet > .side + .side { inset: 0 0 0 50%; border-radius: 0 var(--r-xl) var(--r-xl) 0; --x: 46vw; --r: 5deg; --away: 14rem; }
+      /* Both halves show one photo, so it becomes whole when they meet. */
+      .side > img { width: 200% !important; max-width: none; object-fit: cover; }
+      .side + .side > img { left: -100% !important; }
+      .side > p { position: absolute; left: 2rem; right: 2rem; bottom: 2rem; display: grid; gap: .125rem; width: fit-content; max-width: 22rem; padding: 1rem 1.25rem; border-radius: 1.25rem 1.25rem 1.25rem .375rem; background: var(--surface); box-shadow: var(--shadow); font-size: 1.125rem; animation: say-it linear both; animation-timing-function: var(--ease-out); animation-timeline: --story; animation-range: contain 18% contain 28%; }
+      .side + .side > p { margin-left: auto; border-radius: 1.25rem 1.25rem .375rem 1.25rem; animation-range: contain 30% contain 40%; }
+      .side small { color: var(--maroon); }
+      .meet > .play { animation: become linear both; animation-timing-function: var(--ease-out); animation-timeline: --story; animation-range: contain 52% contain 74%; }
+
+      .places { --long: 400svh; --part: 33.33%; background: var(--bg-offwhite); }
+      .places .pin { background: var(--bg-espresso); animation: open-wide linear both; animation-timeline: --story; animation-range: entry 40% contain 6%; }
+      .place-photos, .place-photos > div { position: absolute; inset: 0; display: block; }
+      .place-photos > div { animation: wipe-up linear both; animation-timing-function: var(--ease-in-out); animation-timeline: --story; animation-range: contain calc(var(--i) * 33.33% - 8%) contain calc(var(--i) * 33.33% + 4%); }
+      .place-photos > div:first-child { animation: none; }
+      .place-photos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(28 19 14 / .9), rgb(28 19 14 / .72) 45%, rgb(28 19 14 / .3)); }
+      .place-photos img { object-fit: cover; }
+      .places .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-content: center; gap: .5rem 5rem; height: 100%; }
+      .places .shot { grid-area: 1 / 2 / 5 / 3; align-content: center; }
+      .places .pin .scene { height: auto; overflow: visible; background: none; }
+      .places .pin .scene > img { display: none; }
+      .places .scene .screen { width: 100%; max-width: 30rem; margin: 0; }
+      .places .play-toggle { right: -1rem; bottom: -1rem; }
+      .places .stop { grid-column: 1; padding: .875rem 0 .875rem 1.5rem; }
+      .places .stop h3 { margin: 0; }
+      .places .stop::before, .places .stop::after { inset: 0 auto 0 0; width: 2px; }
+      .places .stop::after { transform-origin: 50% 0; }
+
+      .voices { --long: 520svh; }
+      .voices .wrap { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; height: calc(var(--room) - 4rem); }
+      .voices .head h2 { font-size: clamp(1.5rem, 1rem + 1.2vw, 2rem); }
+      .voices .head .lead { font-size: 1rem; }
+      .voice-list { position: relative; display: block; width: 100%; max-width: none; }
+      .voice-list li { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.25rem; padding: 0; background: none; text-align: center; animation: take-turn linear both; animation-timeline: --story; animation-range: contain calc(var(--i) * 20%) contain calc(var(--i) * 20% + 20%); }
+      .voice-list li:first-child { animation-name: turn-ends; }
+      .voice-list li:last-child { animation-name: turn-starts; }
+      .voice-list li div { display: grid; gap: .75rem; }
+      .voice-list li div > p:nth-child(2) { max-width: 20em; font-size: clamp(2.25rem, 1rem + 3.6vw, 4.25rem); line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
+      .voice-list li div > p:nth-child(2) .african { font-weight: 400; }
+      .voice-list li div > p:last-child { font-size: 1.125rem; }
+      .voice-list .word { animation: light linear both; animation-timeline: --story; animation-range: contain calc(var(--i) * 20% + 3% + var(--n) * 11% / var(--words)) contain calc(var(--i) * 20% + 3% + (var(--n) + 1.4) * 11% / var(--words)); }
+      .spoken { position: relative; display: block; width: min(34rem, 100%); height: clamp(2.5rem, 8svh, 4rem); margin-inline: auto; }
+      .spoken .wave { position: absolute; inset: 0; height: 100%; }
+      .spoken .wave + .wave { animation: say-all linear both; animation-timeline: --story; animation-range: contain; animation-iteration-count: 5; }
+      .voices .cta-row { margin-top: 1.25rem; }
+
+      .shrinking { --long: 320svh; }
+      .shrinking .wrap { grid-template-rows: auto minmax(0, 1fr) auto; gap: 1rem; height: calc(var(--room) - 4rem); }
+      .shrink { min-height: 0; }
+      .shrink > * { grid-area: 1 / 1; }
+      .shrink > .big { display: block; width: min(64rem, 100%); animation: shrink linear both; animation-timing-function: var(--ease-in-out); animation-timeline: --story; animation-range: contain 6% contain 56%; }
+      .shrink .app-window { min-height: min(31rem, var(--room) - 14rem); }
+      .shrink > .big .play-toggle { display: none; }
+      .shrink > .small { zoom: min(1, calc((100svh - 18rem) / 37rem)); animation: fit linear both; animation-timing-function: var(--ease-in-out); animation-timeline: --story; animation-range: contain 30% contain 60%; }
+      .shrinking .wrap > ul > li { animation: pop linear both; animation-timeline: --story; animation-range: contain calc(var(--i) * 11% + 60%) contain calc(var(--i) * 11% + 68%); }
+
+      /* Less room: smaller words, so the picture keeps its space. */
+      @media (max-height: 50rem) {
+        .story .pin .head { gap: .5rem; }
+        .story .pin .head h2 { font-size: clamp(1.625rem, 1rem + 1.4vw, 2.125rem); }
+        .story .pin .head .lead { font-size: .9375rem; }
+        .story .pin .scene .screen { zoom: .78; margin-block: 1rem; }
+        .voice-list li .disc { display: none; }
+        .deck .wrap > ol > li { inset-block-start: calc(var(--i) * 2.5rem); }
+        .deck h3 { height: 2.5rem; }
+      }
+    }
+  }
+}
+
+@keyframes stray { to { translate: var(--to); } }
+@keyframes into-mark { to { opacity: 0; transform: translate(0, .75rem) scale(.3); } }
+@keyframes take-in { 70% { transform: scale(1); } 85% { transform: scale(1.14); } }
+@keyframes sideways { from { transform: translateX(var(--side)); } to { transform: translateX(calc(-1 * var(--side))); } }
+@keyframes go-round { from { --go: -24deg; } to { --go: 84deg; } }
+@keyframes come-near { from { opacity: .3; transform: scale(.8); } }
+@keyframes ink-in { to { background-position: 0 0; } }
+@keyframes deal { from { transform: translateY(calc(100svh - 8rem)); } }
+@keyframes step-back { to { scale: calc(1 - (3 - var(--i)) * .025); } }
+@keyframes go-right { to { transform: translateX(calc(100vw - 100%)); } }
+@keyframes playhead { to { transform: translateX(100%); } }
+@keyframes land { from { opacity: 0; transform: translate(var(--x), var(--y)) scale(.9); } }
+@keyframes ring-out { from { opacity: .9; transform: scale(.96); } to { opacity: 0; transform: scale(1.85); } }
+@keyframes from-side { from { transform: translateX(var(--x)) rotate(var(--r)); } to { transform: none; } }
+@keyframes part { to { opacity: 0; transform: translateX(var(--away)) scale(.9); } }
+@keyframes say-it { from { opacity: 0; transform: translateY(1.5rem) scale(.94); } }
+@keyframes become { from { opacity: 0; transform: translateY(3rem) scale(.86); } }
+@keyframes open-wide { from { clip-path: inset(6% 5% 0 round 2.25rem); } to { clip-path: inset(0 round 0); } }
+@keyframes wipe-up { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes take-turn { 0% { opacity: 0; transform: translateY(2.5rem); } 12%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-2.5rem); } }
+@keyframes turn-ends { 0%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-2.5rem); } }
+@keyframes turn-starts { 0% { opacity: 0; transform: translateY(2.5rem); } 12%, 100% { opacity: 1; transform: none; } }
+@keyframes say-all { 12% { clip-path: inset(0 100% 0 0); } 74%, 94% { clip-path: inset(0); } from, to { clip-path: inset(0 100% 0 0); } }
+@keyframes shrink { 70% { opacity: 1; } to { opacity: 0; transform: scale(.3); } }
+@keyframes fit { 0% { opacity: 0; transform: scale(1.3); } 60% { opacity: 1; } 100% { transform: none; } }

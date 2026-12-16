@@ -1,0 +1,208 @@
+/*
+ * Motion for the whole site, apart from product screens (screens.css) and the Mansa Agent story (agent.css). Small control feedback (press, hover, menus) stays beside each control.
+ * Curves, lengths and reasons: "Motion" in DESIGN.md. Loaded last, so it can build on everything above.
+ *
+ * Two ways to start:
+ *   1. Scroll position (`view()`): sections arriving, photos drifting. No JavaScript, so nothing is ever held back.
+ *   2. `data-play`: a part that plays once when first seen. components/Motion.tsx sets "wait", then "go". "load" plays at once.
+ */
+
+/* ---------- The sliding highlight behind tabs ---------- */
+[role="tablist"] { position: relative; }
+[data-ink] { --ink-fill: var(--surface); --ink-edge: var(--line); }
+.ink { position: absolute; top: 0; left: 0; pointer-events: none; background: var(--ink-edge); }
+.ink i { position: absolute; inset: 0; background: var(--ink-fill); }
+[role="tablist"]:not([data-ink]) .ink { display: none; }
+[data-ink] [role="tab"][aria-selected="true"] { background: none; border-color: transparent; }
+:is(.step-tabs, .number-list)[data-ink] { --ink-fill: var(--maroon); --ink-edge: var(--maroon); }
+.side-list[data-ink] { --ink-fill: var(--bg-cream); --ink-edge: var(--bg-cream); }
+@media (max-width: 68rem) { .icon-list[data-ink] { --ink-edge: var(--maroon); } }
+
+/* ---------- From page to page ---------- */
+.site-header { view-transition-name: site-header; }
+::view-transition { pointer-events: none; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 180ms; }
+::view-transition-old(.page) { animation: leave 180ms var(--ease-out) both; }
+
+/* ---------- Fades that are fine for everyone ---------- */
+.pair { animation: appear 300ms var(--ease-out); }
+
+@keyframes leave { to { opacity: 0; } }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ink, .ink i { transition: clip-path 260ms var(--ease-out); }
+  .ink[data-slide="false"], .ink[data-slide="false"] i { transition: none; }
+  /* Where every tab has its own fill, a highlight sliding behind them would vanish on the way. These change colour instead. */
+  :is(.step-tabs, .number-list) .ink, :is(.step-tabs, .number-list) .ink i { transition: none; }
+  @media (max-width: 68rem) { .icon-list .ink, .icon-list .ink i { transition: none; } }
+  @media (max-width: 47.9375rem) { .framed .ink, .framed .ink i { transition: none; } }
+
+  /* ---------- Opening lines ---------- */
+  .hero h1 .word { display: inline-block; animation: focus 900ms var(--ease-out) backwards; animation-delay: calc(sqrt(var(--n)) * 170ms); }
+  .hero-copy > .chip { animation: appear 600ms var(--ease-out) backwards; }
+  .hero-copy > .lead { animation: rise 700ms var(--ease-out) 260ms backwards; }
+  .hero-copy > .cta-row { animation: rise 700ms var(--ease-out) 340ms backwards; }
+  .hero-copy > .signal { animation: appear 900ms var(--ease-out) 480ms backwards; }
+  .demo { animation: rise-far 900ms var(--ease-out) 400ms backwards; }
+
+  :is(.hero-page .head, .article > header, .ai-hero > .wrap) > * { animation: rise 700ms var(--ease-out) backwards; }
+  :is(.hero-page .head, .article > header, .ai-hero > .wrap) > :nth-child(2) { animation-delay: 70ms; }
+  :is(.hero-page .head, .article > header, .ai-hero > .wrap) > :nth-child(3) { animation-delay: 120ms; }
+  :is(.hero-page .head, .article > header, .ai-hero > .wrap) > :nth-child(n + 4) { animation-delay: 160ms; }
+  .hero-page .wrap > .head ~ *, .article > .cover { animation: rise-far 900ms var(--ease-out) 200ms backwards; }
+
+  /* ---------- Voice ---------- */
+  .wave[data-live] > span { animation: speak 520ms ease-in-out infinite alternate; }
+  .wave[data-live] > :nth-child(2) { animation-duration: 680ms; animation-delay: -410ms; }
+  .wave[data-live] > :nth-child(3) { animation-duration: 450ms; animation-delay: -120ms; }
+  .wave[data-live] > :nth-child(4) { animation-duration: 760ms; animation-delay: -560ms; }
+  .wave[data-live="false"] > span, .final[data-play="wait"] .wave > span { animation-play-state: paused; }
+  /* Not tied to a pause button, so it stops by itself within five seconds. */
+  .final .wave[data-live] > span { animation-iteration-count: 6; }
+
+  .hero::before, .hero::after { animation: breathe 14s ease-in-out infinite alternate; animation-play-state: paused; }
+  .hero::after { animation-duration: 18s; animation-direction: alternate-reverse; }
+  .hero[data-running="true"]::before, .hero[data-running="true"]::after { animation-play-state: running; }
+
+  /* ---------- Parts that play once ---------- */
+  .b-switch[data-play="go"] .rows li { animation: turn 1100ms ease backwards; }
+  .b-switch[data-play="go"] .rows li:nth-child(1) { animation-delay: 300ms; }
+  .b-switch[data-play="go"] .rows li:nth-child(2) { animation-delay: 1100ms; }
+  .b-switch[data-play="go"] .rows li:nth-child(3) { animation-delay: 1900ms; }
+
+  .b-languages[data-play="wait"] .tag, [data-play="wait"] :is(.giant, .b-research dd, .stream .label.warm) { opacity: 0; }
+  .b-languages[data-play="go"] .tag { animation: pop 400ms var(--ease-out) backwards; }
+  .b-languages[data-play="go"] li:nth-child(2) { animation-delay: 60ms; }
+  .b-languages[data-play="go"] li:nth-child(3) { animation-delay: 115ms; }
+  .b-languages[data-play="go"] li:nth-child(4) { animation-delay: 165ms; }
+  .b-languages[data-play="go"] li:nth-child(5) { animation-delay: 210ms; }
+  .b-languages[data-play="go"] li:nth-child(6) { animation-delay: 250ms; }
+  .b-languages[data-play="go"] li:nth-child(n + 7) { animation-delay: 285ms; }
+  .b-languages[data-play="go"] .giant { animation: rise-far 900ms var(--ease-out) 200ms backwards; }
+
+  .b-quality[data-play="wait"] .stream li i { clip-path: inset(0 100% 0 0); }
+  .b-quality[data-play="go"] .stream li i { animation: draw 700ms var(--ease-in-out) backwards; }
+  .b-quality[data-play="go"] .stream li i + i { animation-delay: 180ms; }
+  .b-quality[data-play="go"] .stream li:nth-child(2) i { animation-delay: 380ms; }
+  .b-quality[data-play="go"] .stream li:nth-child(3) i { animation-delay: 700ms; }
+  .b-quality[data-play="go"] .stream li:nth-child(4) i { animation-delay: 980ms; }
+  .b-quality[data-play="go"] .stream .label.warm { animation: appear 400ms ease 1600ms backwards; }
+
+  .b-research[data-play="wait"] dd { opacity: 0; }
+  .b-research[data-play="go"] dd { animation: rise-far 800ms var(--ease-out) backwards; }
+  .b-research[data-play="go"] div:nth-child(2) > dd { animation-delay: 90ms; }
+  .b-research[data-play="go"] div:nth-child(3) > dd { animation-delay: 160ms; }
+
+  .panel[data-play="wait"] .bars i::before { clip-path: inset(100% 0 0); }
+  .panel[data-play="wait"] .bars b { opacity: 0; }
+  .panel[data-play="go"] .bars i::before { animation: grow 800ms var(--ease-out) backwards; animation-delay: calc(var(--n) * 55ms); }
+  .panel[data-play="go"] .bars i + i::before { animation-delay: calc(var(--n) * 55ms + 70ms); } /* Mansa leads */
+  .panel[data-play="go"] .bars b { animation: appear 300ms ease 600ms backwards; }
+
+  .ways[data-play="wait"] li::before { transform: scaleX(0); }
+  .ways[data-play="go"] li::before { transform-origin: 0 50%; animation: reach 260ms linear backwards; }
+  .ways[data-play="go"] li i { animation: lit 700ms ease backwards; }
+  .ways[data-play="go"] li:nth-child(2) :is(i, a), .ways[data-play="go"] li:nth-child(2)::before { --at: 1; }
+  .ways[data-play="go"] li:nth-child(3) :is(i, a), .ways[data-play="go"] li:nth-child(3)::before { --at: 2; }
+  .ways[data-play="go"] li:nth-child(4) :is(i, a), .ways[data-play="go"] li:nth-child(4)::before { --at: 3; }
+  .ways[data-play="go"] li:nth-child(5) :is(i, a), .ways[data-play="go"] li:nth-child(5)::before { --at: 4; }
+  .ways[data-play="go"] li:nth-child(6) :is(i, a), .ways[data-play="go"] li:nth-child(6)::before { --at: 5; }
+  .ways[data-play="go"] li i { animation-delay: calc(var(--at, 0) * 260ms); }
+  .ways[data-play="go"] li::before { animation-delay: calc((var(--at, 1) - 1) * 260ms); }
+
+  /* A story comes in from the side you asked for. */
+  .proof .swap { animation: enter-side 360ms var(--ease-out); }
+
+  /* ---------- Questions open to their own height ---------- */
+  .faq-list details { interpolate-size: allow-keywords; }
+  .faq-list details::details-content { block-size: 0; overflow: clip; transition: block-size 320ms var(--ease-out), content-visibility 320ms allow-discrete; }
+  .faq-list details[open]::details-content { block-size: auto; }
+
+  /* ---------- Tied to scrolling ---------- */
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    /* Sections arrive over the first 14rem of scrolling, then stay put. Keyboard focus shows them at once. */
+    :is(
+      .section > .wrap > :is(.eyebrow, h2, .under, .bar-head, .center-head, .api-bar, .head, .faq-list, .tab-panels, .example-intro),
+      .split-head > div, .bento > *, .wall > *, .proof > *, .built > *, .bench > *, .api > *, .contact > *, .industries > li,
+      .sec .grid > *, .sec .duo > *, .ruled > li, .numbered > li, .side-tabs > *, .stats > *, .big-quote figure, .logos .wrap > *, .photo-cards > li, .photo-cta .head
+    ):not(.hero-page *, .swap *) {
+      animation: arrive linear backwards; animation-timing-function: var(--ease-out);
+      animation-timeline: view(); animation-range: entry var(--lag, 0rem) entry calc(14rem + var(--lag, 0rem));
+      &:focus-within { animation: none; }
+    }
+    .final { animation: settle linear backwards; animation-timing-function: var(--ease-out); animation-timeline: view(); animation-range: entry 0% entry 24rem; &:focus-within { animation: none; } }
+    @media (min-width: 62.01rem) {
+      .grid[data-columns="2"] > :nth-child(2n), .grid[data-columns="3"] > :nth-child(3n + 2), .grid[data-columns="4"] > :nth-child(4n + 2), .b-switch, .proof > .r1, .duo > :nth-child(2), .side-tabs > :nth-child(2), .api > :nth-child(2), .contact > :nth-child(2), .industries > :nth-child(2) { --lag: 2.5rem; }
+      .grid[data-columns="3"] > :nth-child(3n), .grid[data-columns="4"] > :nth-child(4n + 3), .b-speech, .industries > :nth-child(3) { --lag: 4.5rem; }
+      .grid[data-columns="4"] > :nth-child(4n), .industries > :nth-child(n + 4) { --lag: 6rem; }
+    }
+
+    /* The paragraph on language mixing lights up as it's read. */
+    .lead.strong { view-timeline: --lead; }
+    .lead.strong .word { animation: light linear backwards; animation-timeline: --lead; animation-range: cover calc(8% + var(--n) * .55%) cover calc(14% + var(--n) * .55%); }
+
+    /*
+     * Parallax. Each section has layers at different depths: its title is far away and moves least, pictures are near and move most.
+     * `translate` is used here, so it adds to the `transform` of the parts arriving above.
+     */
+    :is(.section, .sec) > .wrap > :is(.eyebrow, h2, .under, .head, .bar-head, .center-head), .split-head > div:first-child { --depth: -1.25rem; }
+    .sec .duo > .scene, .side-tabs > :first-child, .tab-panels > .swap, .api > :nth-child(2), .proof > .result, .bento > .b-speech, .photo-cards > li:nth-child(2) { --depth: 2.25rem; }
+    .bento > .b-switch, .grid[data-columns="3"] > .media-card:nth-child(3n + 2), .photo-cards > li:nth-child(2n), .stats > :nth-child(2n) { --depth: 1.5rem; }
+    :is(.section, .sec) > .wrap > :is(.eyebrow, h2, .under, .head, .bar-head, .center-head), .split-head > div:first-child,
+    .sec .duo > .scene, .side-tabs > :first-child, .tab-panels > .swap, .api > :nth-child(2), .proof > .result, .bento > :is(.b-speech, .b-switch),
+    .grid[data-columns="3"] > .media-card:nth-child(3n + 2), .photo-cards > li:nth-child(2n), .stats > :nth-child(2n) {
+      animation: arrive linear backwards, depth linear both; animation-timing-function: var(--ease-out), linear;
+      animation-timeline: view(), view(); animation-range: entry var(--lag, 0rem) entry calc(14rem + var(--lag, 0rem)), cover 0% cover 100%;
+      &:focus-within { animation-name: none, depth; }
+    }
+    @media (max-width: 62rem) { :is(.section, .sec, .bento, .proof, .api, .side-tabs, .tab-panels, .grid, .photo-cards, .stats) > *, .sec .duo > .scene { --depth: .5rem; } }
+
+    /* Photos move behind their frames, and the screen in front moves the other way. */
+    :is(.scene, .photo-cta, .ai-hero, .trusted, .agent-end, .hero-page, .grass-cta, .cases-report, .film, .two-way > div) > img { scale: 1.16; animation: drift linear both; animation-timeline: view(); }
+    :is(.agent-hero, .hero-page.on-photo) > img { animation: drift-top linear both; animation-timeline: scroll(); animation-range: 0 110svh; }
+    :is(.scene, .film) .screen { animation: float linear both; animation-timeline: view(); }
+    .quote, .final { view-timeline: --card; }
+
+    /* The scene opens up as it comes in. */
+    .film { animation: open linear both; animation-timeline: view(); animation-range: entry 15% cover 45%; &:focus-within { animation: none; } }
+
+    /* The opening words sink behind the demo as you leave them. */
+    .hero-copy { animation: leave-slowly linear both; animation-timeline: scroll(); animation-range: 0 85svh; }
+
+    /* The sun comes up. */
+    .stage { view-timeline: --stage; }
+    .stage :is(.sun, .near, .far) { animation: sunrise linear backwards; animation-timing-function: var(--ease-out); animation-timeline: --stage; animation-range: entry 10% cover 58%; }
+    .stage .sun { --from: 230px; }
+    .stage .near { --from: 34px; }
+    .stage .far { --from: 70px; }
+
+    .big-words { animation: lift linear backwards; animation-timeline: view(); animation-range: entry 0% entry 95%; }
+    .site-header { animation: edge linear backwards; animation-timeline: scroll(); animation-range: 0 5rem; }
+  }
+}
+
+
+@keyframes focus { from { opacity: 0; filter: blur(10px); transform: translateY(.18em); } }
+@keyframes rise-far { from { opacity: 0; transform: translateY(28px); } }
+@keyframes say { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+@keyframes pop { from { opacity: 0; transform: scale(.92); } }
+@keyframes speak { from { transform: scaleY(.4); } }
+@keyframes breathe { from { transform: translate(-4%, 5%) scale(.94); } to { transform: translate(7%, -6%) scale(1.14); } }
+@keyframes turn { 25%, 60% { border-color: var(--maroon); background-color: var(--bg-cream-dark); } }
+@keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes grow { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes reach { from { transform: scaleX(0); } }
+@keyframes lit { 30% { background-color: var(--maroon); border-color: var(--maroon); color: var(--onbrand); } }
+@keyframes enter-side { from { opacity: 0; transform: translateX(calc(var(--way) * 24px)); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(32px); } }
+@keyframes settle { from { opacity: .3; transform: translateY(40px) scale(.965); } }
+@keyframes light { from { opacity: .28; } }
+@keyframes drift { from { transform: translateY(-6%); } to { transform: translateY(6%); } }
+@keyframes drift-top { to { transform: translateY(6%); } }
+@keyframes float { from { translate: 0 1rem; } to { translate: 0 -1rem; } }
+@keyframes depth { from { translate: 0 var(--depth); } to { translate: 0 calc(-1 * var(--depth)); } }
+@keyframes open { from { clip-path: inset(5% 8% round 3rem); } to { clip-path: inset(0 round 2rem); } }
+@keyframes leave-slowly { to { opacity: .2; transform: translateY(7rem); } }
+@keyframes sunrise { from { transform: translateY(var(--from)); } }
+@keyframes lift { from { transform: translateY(55%); } }
+@keyframes edge { from { border-color: transparent; } }

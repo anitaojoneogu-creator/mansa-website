@@ -1,0 +1,28 @@
+import { EMAIL } from '@/components/fields';
+import { MailForm } from '@/components/MailForm';
+import { Picture } from '@/components/Screen';
+import { Crumbs, metaOf } from '@/components/Sections';
+import { Shrinking } from '@/components/Stories';
+import { TextLink } from '@/components/ui';
+
+const text = 'A smaller, faster Mansa for phones, low bandwidth and quick everyday tasks.';
+export const metadata = metaOf({ title: 'Mansa Nano', description: `${text} Coming soon.` });
+
+export default function Page() {
+  return (
+    <>
+      <Crumbs items={[{ label: 'Products', href: '/products' }, { label: 'Mansa Nano', href: '' }]} />
+      <section className="nano on-photo" data-tone="dark">
+        <Picture name="band-dusk" sizes="100vw" first />
+        <div className="wrap">
+          <span className="tag-soft">Coming soon</span>
+          <h1>Mansa Nano</h1>
+          <p className="lead">{text} Join the list and we will tell you when it is ready.</p>
+          <MailForm bar id="nano" subject="Mansa Nano waiting list" fields={[EMAIL]} button="Notify me" />
+          <TextLink href="/products/mansa-ai">Back to Mansa AI</TextLink>
+        </div>
+      </section>
+      <Shrinking />
+    </>
+  );
+}

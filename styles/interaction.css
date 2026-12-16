@@ -1,0 +1,106 @@
+/*
+ * How things answer the pointer. One curve (--ease-out) and one length (--smooth) for the whole site, so it all feels the same.
+ * Loaded last. Colours for each control stay beside that control; this file holds what they share, and the cards.
+ */
+
+/* ---------- Controls: every change of state eases out ---------- */
+:where(a, button, summary, label, input, select, textarea, .icon, .bars, [role="tab"] *) {
+  transition-property: color, background-color, border-color, box-shadow, opacity, text-decoration-color;
+  transition-duration: var(--smooth);
+  transition-timing-function: var(--ease-out);
+}
+
+/* Underlines fade in, so they are always there, only clear. */
+:is(.foot-links a, .login, .crumbs a, .arrow-links a, .grid h3 a, .result-cards li a, .link-card :is(h2, h3), .row-link h3, .resource-cards li h3) {
+  text-decoration: underline 1px transparent; text-underline-offset: 4px; transition: text-decoration-color var(--smooth) var(--ease-out), color var(--smooth) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.foot-links a, .login, .crumbs a, .arrow-links a, .grid h3 a):hover, .result-cards li:hover a, .link-card:hover :is(h2, h3), .row-link:hover h3, .resource-cards li:hover h3 { text-decoration-color: currentColor; }
+}
+
+/* ---------- Cards: a small lift, a soft shadow and a clearer edge ---------- */
+/* A card belongs to one of these three lists, and nowhere else. */
+
+/* 1. These lift. */
+:is(
+  .grid[data-look="card"] > li, :is(.grid, .bento-grid) > .quote-card, .resource-cards > li, .link-card, .stats > div, .prompt-card, .proof > *, .bento > .card, .card:is(.partner, .highlights),
+  .plan-cards > li, .tiers > li, .proof-cards > *, .task-card, .plugin-card, .greetings li > div, .workshops > li, .wall li, .wall-columns li[data-made], .topics label, .social-cards a, .guide-rows .row-link, .mini, .prompt-link
+) {
+  --edge: var(--line-strong);
+  transition-property: transform, box-shadow, border-color, background-color, color, opacity; transition-duration: var(--smooth); transition-timing-function: var(--ease-out);
+  @media (hover: hover) and (pointer: fine) {
+    &:not(:has(:checked)):hover { border-color: var(--edge); box-shadow: var(--lifted); }
+    @media (prefers-reduced-motion: no-preference) {
+      position: relative;
+      &:hover { transform: translateY(-4px); }
+      &:is(a, label, :has(> :is(h2, h3) a)):active { transform: translateY(-1px); transition-duration: 160ms; }
+      /* The lifted card leaves a gap at its foot. This fills it, so a pointer resting there doesn't make the card jump up and down. */
+      &:hover::after { content: ""; position: absolute; inset: 100% 0 auto; height: 5px; }
+    }
+  }
+}
+
+/* 2. These clip a photo, so they grow from their bottom edge. */
+:is(.media-card, .result-cards > li, .photo-cards > li) {
+  --edge: var(--line-strong);
+  transition-property: transform, box-shadow, border-color, background-color, color, opacity; transition-duration: var(--smooth); transition-timing-function: var(--ease-out);
+  @media (hover: hover) and (pointer: fine) {
+    &:not(:has(:checked)):hover { border-color: var(--edge); box-shadow: var(--lifted); }
+    @media (prefers-reduced-motion: no-preference) { transform-origin: 50% 100%; &:hover { transform: scale(1.012); } }
+  }
+}
+
+/* 3. These hold something to read or use, so they stay put and only their edge answers. */
+:is(.bench > .panel, .facts > div, .readout > .cell, .chapters, .calls-list > li, .cases-report .report, .industries > li[data-open="false"]) {
+  --edge: var(--line-strong);
+  transition-property: border-color, background-color, color, opacity; transition-duration: var(--smooth); transition-timing-function: var(--ease-out);
+  @media (hover: hover) and (pointer: fine) { &:hover { border-color: var(--edge); } }
+}
+
+:is([data-tone="dark"] .grid > li, li[data-tone="dark"], .wall-columns li, .quote, .prompt-card, .bento-quote .quote-card) { --edge: rgb(251 248 242 / .32); }
+
+@media (hover: hover) and (pointer: fine) {
+  /* Cards without a fill of their own: the picture casts the shadow, not an invisible box. */
+  :is(.link-card:not(.side-card, .academy > li), .media-card:not([data-card="true"])):not(:has(:checked)):hover { box-shadow: none; & > :is(.scene, .poster) { box-shadow: var(--lifted); } }
+  :is(.link-card, .media-card) > :is(.scene, .poster) { transition: box-shadow var(--smooth) var(--ease-out); }
+  .calls-list > li:hover { background: var(--bg-cream-dark); }
+
+  /* Cards on dark can't cast a shadow, so they get lighter. */
+  [data-tone="dark"] .grid[data-look="card"] > li:hover { background: color-mix(in oklab, var(--bg-espresso-light), var(--onbrand) 5%); }
+
+  /* A photo in a card moves a little closer. */
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.link-card, .media-card, .photo-cards li, .duo, .lead-story) .scene > img { transition: transform 700ms var(--ease-out); }
+    :is(.link-card, .media-card, .photo-cards li):hover .scene > img, .duo > .scene:hover > img, .lead-story:hover .scene > img { transform: scale(1.04); }
+  }
+}
+
+/* ---------- Opening and closing ---------- */
+.film-window {
+  opacity: 0; transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), overlay 160ms allow-discrete, display 160ms allow-discrete;
+  &::backdrop { opacity: 0; transition: opacity 160ms var(--ease-out), overlay 160ms allow-discrete, display 160ms allow-discrete; }
+  &[open], &[open]::backdrop { opacity: 1; transition-duration: 320ms; }
+  @media (prefers-reduced-motion: no-preference) { transform: scale(.97); &[open] { transform: none; } }
+}
+@starting-style {
+  .film-window[open], .film-window[open]::backdrop { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) { .film-window[open] { transform: scale(.97); } }
+}
+
+/* What joins a list after filtering fades in. components/Filter.tsx sets data-used on the first choice, so nothing fades while the page loads. */
+.filter[data-used] .filter-results > ul > li { transition-property: transform, box-shadow, border-color, background-color, opacity; transition-duration: var(--smooth); transition-timing-function: var(--ease-out); @starting-style { opacity: 0; } }
+
+/* Messages under a form. */
+:is(.error, .sent):not(:empty) { animation: appear var(--smooth) var(--ease-out); }
+
+/* The menu on a phone opens to its own height. From the keyboard it opens at once. */
+@media (max-width: 70rem) and (prefers-reduced-motion: no-preference) {
+  .mega:not([data-instant="true"]) {
+    interpolate-size: allow-keywords; overflow: clip; transform: none; transition: height 320ms var(--ease-out), opacity 320ms var(--ease-out), display 320ms allow-discrete;
+    &[data-open="true"] { height: auto; @starting-style { height: 0; opacity: 0; } }
+    &[data-open="false"] { height: 0; opacity: 0; transition-duration: 200ms; }
+  }
+}
+
+/* A link to a place on the same page glides there. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

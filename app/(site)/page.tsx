@@ -1,0 +1,31 @@
+import { Benchmarks } from '@/components/Benchmarks';
+import { BuiltWith } from '@/components/BuiltWith';
+import { Contact } from '@/components/Contact';
+import { CustomerProof, CustomerWall } from '@/components/Customers';
+import { Hero } from '@/components/Hero';
+import { Industries } from '@/components/Industries';
+import { LanguageMixing } from '@/components/LanguageMixing';
+import { ApiSection, EveryWay, FinalCta } from '@/components/Platform';
+import { Play } from '@/components/Play';
+import { Screen, secondsOf } from '@/components/Screen';
+import { SeeItInAction } from '@/components/SeeItInAction';
+import { SCREENS } from '@/content/screens';
+
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <SeeItInAction />
+      <LanguageMixing />
+      <CustomerWall />
+      <CustomerProof />
+      <BuiltWith />
+      <Benchmarks />
+      <Industries screens={['order', 'healthcare', 'balance', 'government', 'education'].map((name) => <div key={name} className="phone"><Play seconds={secondsOf(SCREENS[name], true)}><Screen {...SCREENS[name]} quick /></Play></div>)} />
+      <ApiSection />
+      <EveryWay />
+      <FinalCta />
+      <Contact />
+    </>
+  );
+}

@@ -1,0 +1,175 @@
+/* The Mansa Agent page. Markup: components/Agent.tsx. The scroll story is at the end; without it, everything below is a plain page. */
+
+/* ---------- Opening: the app rises out of the landscape ---------- */
+.agent-hero { position: relative; isolation: isolate; overflow: clip; padding-top: clamp(4rem, 2rem + 6vw, 7rem); background: var(--bg-espresso); }
+.agent-hero > img { z-index: -2; object-fit: cover; }
+.agent-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(28 19 14 / .78), rgb(28 19 14 / .5) 50%, rgb(28 19 14 / .2)); }
+.agent-hero::after { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 9rem; background: var(--bg-offwhite); }
+.agent-hero h1 { font-size: clamp(2.75rem, 1rem + 6vw, 5.75rem); line-height: 1.06; }
+.agent-hero h1 span { display: block; color: var(--gold); }
+.agent-hero .head { max-width: none; margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+.agent-hero .lead { max-width: 34rem; color: var(--on-dark-muted); }
+.agent-window .framed { margin-bottom: 1.25rem; background: var(--bg-espresso-light); }
+.agent-window .app-window { min-height: 36.5rem; border: .5rem solid rgb(251 248 242 / .28); border-radius: 1.75rem; background-clip: padding-box; }
+.agent-window .swap { position: relative; }
+.agent-window .play-toggle, .steps-pin .play-toggle { right: 1.5rem; bottom: 1.5rem; border: 1px solid var(--line); }
+.steps-pin .play-toggle { bottom: -1.375rem; } /* on the edge, clear of the message box */
+
+/* ---------- What it unifies, and the tools that plug in ---------- */
+.orbit { overflow-x: clip; } /* words circle past the edge */
+.orbit-pin { display: grid; justify-items: center; gap: 2.5rem; padding-block: var(--section); text-align: center; }
+.orbit-ring { display: none; }
+.orbit-head h2 { font-size: var(--text-h2-lg); }
+.orbit-head .lead { max-width: 30rem; margin: .75rem auto 0; }
+.orbit-words { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: 44rem; }
+.orbit-words li { padding: .4375rem 1rem; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: .875rem; white-space: nowrap; }
+.orbit-join { display: grid; justify-items: center; width: min(32.5rem, 100%); }
+.orbit-tools { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; }
+.orbit-tools li { display: grid; justify-items: center; gap: .5rem; font-size: .8125rem; line-height: 1.3; }
+.orbit-tools i { display: grid; place-items: center; width: clamp(3.25rem, 14vw, 5rem); aspect-ratio: 1; border-radius: 1.375rem; background: var(--tint-grey); box-shadow: var(--shadow); font-size: clamp(1.375rem, 5vw, 1.875rem); }
+[data-tint="blue"] i { background: var(--tint-blue); color: var(--tint-blue-ink); }
+[data-tint="purple"] i { background: var(--tint-purple); color: var(--tint-purple-ink); }
+[data-tint="pink"] i { background: var(--tint-pink); color: var(--tint-pink-ink); }
+[data-tint="teal"] i { background: var(--tint-teal); color: var(--tint-teal-ink); }
+.orbit-join > svg { width: 100%; margin-top: .75rem; overflow: visible; }
+.orbit-join > svg path { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 1; }
+.agent-mark { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 1.25rem; background: var(--maroon-dark); color: var(--app-sand); }
+.orbit-end h3 { font-size: 1.5rem; font-weight: 300; }
+.orbit-end p { max-width: 28rem; margin: .375rem auto .5rem; font-weight: 300; color: var(--ink-muted); }
+
+/* ---------- Three things it does ---------- */
+.rail ol { position: relative; display: grid; gap: clamp(3rem, 2rem + 5vw, 6rem); padding: 0; list-style: none; }
+.rail ol::before, .rail ol::after { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; border-radius: 2px; background: var(--line); }
+.rail ol::after { background: var(--maroon); transform-origin: 50% 0; transform: scaleY(0); }
+.rail li { display: grid; grid-template-columns: minmax(0, 1fr) 6rem minmax(0, 1fr); align-items: center; }
+.rail li > * { grid-row: 1; }
+.rail li .scene { grid-column: 3; --ratio: 1 / 1; border-radius: var(--r-lg); }
+.rail li:nth-child(2n) .scene { grid-column: 1; }
+.rail li:nth-child(2n) .rail-text { grid-column: 3; }
+.rail-dot { z-index: 1; grid-column: 2; justify-self: center; width: .875rem; height: .875rem; border-radius: 50%; background: var(--maroon); box-shadow: 0 0 0 .5rem var(--bg-offwhite); }
+.rail h3 { font-size: var(--text-h3); font-weight: 300; line-height: 1.25; letter-spacing: -.015em; }
+.rail h3 + p { margin-block: .75rem 1rem; font-weight: 300; color: var(--ink-muted); }
+
+/* ---------- How it works ---------- */
+.agent-steps { position: relative; background: radial-gradient(50rem 30rem at 88% 10%, var(--ember), transparent), var(--bg-espresso); }
+.step-marks { display: none; }
+.steps-pin { padding-block: var(--section); }
+.agent-steps ol { display: grid; gap: 3rem; padding: 0; list-style: none; }
+.step-text h3 { margin-block: .5rem; font-size: var(--text-h3); font-weight: 300; line-height: 1.25; }
+.step-text h3 + p { max-width: 24rem; font-weight: 300; color: var(--on-dark-muted); }
+.step-shot { position: relative; margin-top: 1.5rem; }
+.step-shot .app-window { border-color: transparent; }
+
+/* ---------- Finished work ---------- */
+.agent-wall { overflow: clip; background: var(--bg-espresso); }
+.agent-steps + .agent-wall { margin-top: -1px; }
+.agent-wall .lead { color: var(--on-dark-muted); }
+.wall-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; width: var(--wide); margin-inline: auto; }
+.wall-columns ul { display: grid; align-content: start; gap: 1.25rem; }
+.wall-columns ul > li[data-made] { padding: 1.25rem; border: 1px solid var(--line-dark); border-radius: var(--r-lg); background: var(--bg-espresso-light); }
+[data-made] > div { height: 24rem; overflow: clip; border-radius: 1.5rem 1.5rem 0 0; mask: linear-gradient(black 78%, transparent); }
+.wall-columns .screen { box-shadow: none; }
+.wall-columns h3 { margin-top: 1rem; font-size: 1.0625rem; }
+.wall-columns h3 + p { font-size: .875rem; color: var(--on-dark-muted); }
+
+/* ---------- Closing ---------- */
+.agent-end { position: relative; isolation: isolate; display: grid; align-items: center; min-height: min(56rem, 100svh); padding-block: 8rem; overflow: clip; background: var(--bg-espresso); }
+.agent-end > img { z-index: -2; object-fit: cover; }
+.agent-end::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--bg-espresso), rgb(28 19 14 / .55) 45%, rgb(28 19 14 / .62)); }
+.agent-end .head { margin-bottom: 0; }
+.agent-end h2 { font-size: var(--text-h2-lg); }
+.agent-end .lead { color: var(--onbrand); }
+.agent-orb { display: grid; place-items: center; width: 9rem; height: 9rem; margin-bottom: 1.5rem; border: 1px solid rgb(251 248 242 / .5); border-radius: 50%; background: radial-gradient(circle at 32% 24%, rgb(251 248 242 / .55), rgb(251 248 242 / .06) 46%, rgb(232 177 92 / .28)); box-shadow: inset 0 -1rem 2rem rgb(232 177 92 / .28), 0 2rem 4rem -1rem rgb(12 7 4 / .6); }
+.agent-orb .mark { width: 3.5rem; }
+
+@media (max-width: 62rem) {
+  .wall-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wall-columns ul:last-child { grid-column: 1 / -1; grid-template-columns: subgrid; }
+  .step-shot .app-window, .agent-window .app-window { min-height: 0; }
+  .rail ol::before, .rail ol::after { left: .4375rem; }
+  .rail li { grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1.25rem 0; align-items: start; }
+  .rail li > *, .rail li .scene, .rail li:nth-child(2n) .scene, .rail li:nth-child(2n) .rail-text { grid-row: auto; grid-column: 2; }
+  .rail li > .rail-dot { grid-row: 1; grid-column: 1; justify-self: start; margin-top: .625rem; }
+  .rail li > .rail-text { grid-row: 1; }
+  .rail li .scene { --ratio: 4 / 3; }
+}
+@media (max-width: 47.9375rem) {
+  .agent-hero::after { height: 5rem; }
+  .rail li .scene { --ratio: 1 / 1; }
+  .agent-window .play-toggle { bottom: -1.375rem; }
+  .agent-window .app-window { border-width: .25rem; border-radius: 1.5rem; }
+  .agent-window .framed { background: none; }
+  .wall-columns { grid-template-columns: minmax(0, 1fr); }
+  .wall-columns ul:last-child { grid-template-columns: minmax(0, 1fr); }
+  [data-made] > div { height: 19rem; }
+}
+
+/* ---------- Told by scrolling ---------- */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    .agent-window { animation: lift-window linear both; animation-timeline: scroll(); animation-range: 0 60svh; }
+    .agent-hero > .head { animation: sink linear both; animation-timeline: scroll(); animation-range: 0 70svh; }
+
+    /* The line reaches whatever is at the middle of the window. */
+    .rail ol { view-timeline: --rail; }
+    .rail ol::after { animation: fill linear both; animation-timeline: --rail; animation-range: entry 50vh exit 50vh; }
+    .rail-dot { animation: dot linear both; animation-timeline: view(); animation-range: cover 47% cover 51%; }
+
+    .agent-wall { view-timeline: --wall; }
+    .wall-columns ul { --from: 5rem; --to: -5rem; animation: column linear both; animation-timeline: --wall; }
+    @media (min-width: 62.01rem) {
+      .wall-columns ul:nth-child(2) { --from: 14rem; --to: -8rem; }
+      .wall-columns ul:nth-child(3) { --from: 1rem; --to: -11rem; }
+    }
+
+    .agent-end { view-timeline: --end; }
+    .agent-orb { animation: descend linear both; animation-timeline: --end; animation-range: entry 10% cover 55%; }
+
+    @media (min-width: 62.01rem) and (min-height: 40rem) {
+      .orbit { height: 340svh; view-timeline: --orbit; }
+      .orbit-pin { position: sticky; top: 4.4375rem; align-content: center; gap: 1.5rem; height: calc(100svh - 4.4375rem); padding: 0; }
+      .orbit-ring { display: block; position: absolute; left: 50%; top: 50%; width: 84rem; height: 68svh; translate: -50% -50%; border: 1px solid var(--line); border-radius: 50%; mask: linear-gradient(90deg, transparent, black 25% 75%, transparent); animation: orbit-show linear both; animation-timeline: --orbit; animation-range: entry 40% contain 50%; }
+      .orbit-ring + .orbit-ring { width: 60rem; height: 46svh; }
+      .orbit-head { animation: from-middle linear both; animation-timing-function: var(--ease-in-out); animation-timeline: --orbit; animation-range: contain 28% contain 52%; }
+      .orbit-words { position: absolute; inset: 0; display: block; max-width: none; }
+      .orbit-words li { position: absolute; offset-path: ellipse(42rem 34svh at 50% 50%); offset-rotate: 0deg; animation: orbit linear both, orbit-show linear both; animation-timeline: --orbit, --orbit; animation-range: entry 0% contain 52%, entry 50% contain 48%; }
+      .orbit-words li:nth-child(2n) { offset-path: ellipse(30rem 23svh at 50% 50%); }
+      .orbit-tools li { animation: gather linear both; animation-timing-function: var(--ease-in-out); animation-timeline: --orbit; animation-range: contain calc(32% + var(--i) * 2%) contain calc(54% + var(--i) * 2%); }
+      .orbit-tools li:nth-child(1) { --x: -22rem; --y: -13rem; }
+      .orbit-tools li:nth-child(2) { --x: -15rem; --y: 13rem; }
+      .orbit-tools li:nth-child(3) { --x: 1rem; --y: 16rem; }
+      .orbit-tools li:nth-child(4) { --x: 16rem; --y: -15rem; }
+      .orbit-tools li:nth-child(5) { --x: 24rem; --y: 9rem; }
+      .orbit-join > svg path { animation: draw-line linear both; animation-timeline: --orbit; animation-range: contain 62% contain 74%; }
+      .agent-mark { animation: pop linear both; animation-timeline: --orbit; animation-range: contain 71% contain 77%; }
+      .orbit-end { animation: rise-far linear both; animation-timeline: --orbit; animation-range: contain 76% contain 86%; &:focus-within { animation: none; } }
+
+      .agent-steps { height: 330svh; view-timeline: --steps; }
+      .step-marks { display: grid; position: absolute; inset: 0; pointer-events: none; }
+      .steps-pin { position: sticky; top: 4.4375rem; display: grid; align-items: center; height: calc(100svh - 4.4375rem); padding: 0; }
+      .agent-steps .head { margin-bottom: 2.5rem; }
+      .agent-steps ol { position: relative; gap: 0; min-height: 31rem; align-content: center; }
+      .step-text { position: relative; width: 33%; padding: 1.25rem 0 1.25rem 1.75rem; opacity: .6; transition: opacity 300ms var(--ease-out); }
+      .agent-steps li[data-on] .step-text { opacity: 1; }
+      .step-text::before, .step-text::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--line-dark); }
+      .step-text::after { background: var(--gold); transform-origin: 50% 0; animation: fill linear both; animation-timeline: --steps; animation-range: contain calc(var(--i, 0) * 33.3%) contain calc(var(--i, 0) * 33.3% + 33.3%); }
+      .agent-steps li:nth-child(2) { --i: 1; }
+      .agent-steps li:nth-child(3) { --i: 2; }
+      .step-shot { position: absolute; inset: 0 0 0 38%; display: grid; align-items: center; margin: 0; visibility: hidden; }
+      .agent-steps li[data-on] .step-shot { visibility: visible; animation: rise-far 500ms var(--ease-out); }
+      .step-shot .app-window { min-height: 31rem; grid-template-columns: 11.5rem minmax(0, 1fr); }
+    }
+  }
+}
+
+@keyframes lift-window { from { transform: translateY(0); } to { transform: translateY(-4rem); } }
+@keyframes sink { to { opacity: 0; transform: translateY(9rem); } }
+@keyframes fill { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes dot { from { background-color: var(--line-strong); transform: scale(.6); } }
+@keyframes column { from { transform: translateY(var(--from)); } to { transform: translateY(var(--to)); } }
+@keyframes descend { from { transform: translateY(-12rem) rotate(-14deg); } }
+@keyframes orbit { from { offset-distance: calc(var(--i) * 12.5%); } to { offset-distance: calc(var(--i) * 12.5% + 24%); } }
+@keyframes orbit-show { 0% { opacity: 0; } 22%, 76% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes from-middle { from { transform: translateY(calc(50svh - 16rem)); } }
+@keyframes gather { 0% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.5); } 30% { opacity: 1; } 100% { transform: none; } }
+@keyframes draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
