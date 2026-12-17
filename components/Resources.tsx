@@ -56,7 +56,7 @@ export function Blog() {
 
 /* ---------- Community ---------- */
 
-const HANDLES: Record<string, string> = { X: '@mymansaai', TikTok: '@mymansaai', YouTube: '@MansaAI' };
+const HANDLES: Record<string, string> = { X: '@mymansaai', Instagram: '@mymansaai', LinkedIn: 'African Languages Lab', TikTok: '@mymansaai', YouTube: '@MansaAI' };
 
 export function FollowCards() {
   return (

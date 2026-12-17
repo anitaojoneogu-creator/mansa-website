@@ -100,9 +100,11 @@ export const FOOTER: { title: string; groups: { title?: string; links: NavLink[]
   { title: 'Company', groups: [{ links: [link('African Languages Lab', LINKS.lab), link('Careers', LINKS.careers), link('Contact us', '/#contact'), link('Pricing', '/pricing'), link('Privacy', LINKS.privacy), link('Terms', LINKS.terms)] }] },
 ];
 
-// The design also shows LinkedIn and Instagram. Add them here once there are profile links for them.
+// Mansa's own accounts, as linked from mymansa.ai (17 Dec 2026). Mansa posts on LinkedIn from the African Languages Lab page.
 export const SOCIAL = [
   { name: 'X', icon: 'x', href: 'https://x.com/mymansaai' },
+  { name: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/mymansaai/' },
+  { name: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/african-languages-lab' },
   { name: 'TikTok', icon: 'tiktok', href: 'https://www.tiktok.com/@mymansaai' },
   { name: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/@MansaAI' },
 ] as const;
