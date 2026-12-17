@@ -192,20 +192,16 @@ The real app sets the look. Copy it from the pictures on mymansa.ai's product pa
 
 ## The film
 
-- The hero plays a silent 41 second portrait cut of the film's five conversations. The burned-in captions are cropped out, because the panel would cut them in half; the right side shows the words instead, as real text. *Mansa asked for the film here; the cut is Proposed*
-- "Watch with sound" opens the whole film, 1 minute 25 seconds, uncropped.
+- The hero plays the five conversations straight from the full film (33.1 to 76.75 seconds, jumping 66.79 to 69.67), silent, at full resolution, with the film's own captions. The panel shows the left of the frame, where the people and captions are. Times are in `FILM` in `content/film.ts`. *Mansa: the earlier cropped cut lost the captions and looked blurry (17 Dec 2026)*
+- "Watch with sound" opens the whole film, 1 minute 25 seconds. It is the same file, so it is already loading.
 
 | File in `public/video` | Size | Who gets it |
 | --- | --- | --- |
-| `mansa-film-hero-av1.mp4` | 13.5 MB, 1056 × 1272 | The hero on most computers |
-| `mansa-film-hero.mp4` | 23 MB, 1056 × 1272 | The hero where AV1 isn't supported |
-| `mansa-film-hero-small.mp4` | 11 MB, 704 × 848 | The hero on phones |
-| `mansa-film.mp4` | 65 MB, 1920 × 1080 | The whole film. This is the original file |
-| `mansa-film-light.mp4` | 28.5 MB, 1920 × 1080 | The whole film on phones and for people who save data |
+| `mansa-film.mp4` | 65 MB, 1920 × 1080 | The hero and the whole film. This is the original file |
+| `mansa-film-light.mp4` | 28.5 MB, 1920 × 1080 | Both on phones, and the whole film for people who save data |
 
-- The cut is 1056 wide because the panel is up to 620px wide and most screens show two dots for each pixel. It is lightly sharpened. The original is 1080p, so a tight crop can't show more detail than that.
-- If the film is edited, make the cut again from the original, never from another copy, and update the times in `content/film.ts`.
-- Nothing downloads until the hero is on screen, and nothing plays by itself for people who save data or turn off motion.
+- Nothing downloads until the hero is on screen, and nothing plays by itself for people who save data or turn off motion. The browser fetches only the part it plays.
+- If the film is edited, update the times in `content/film.ts`.
 
 ## Photos
 

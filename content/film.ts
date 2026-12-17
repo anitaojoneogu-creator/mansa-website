@@ -1,4 +1,4 @@
-// The Mansa film. The hero plays a silent portrait cut of five conversations, cropped so the burned-in captions are out of it. How it was made: "The film" in DESIGN.md.
+// The Mansa film. The hero plays the five conversations from the full film, silent, with the film's own captions, at full resolution. How it works: "The film" in DESIGN.md.
 // Every phrase below is what the film's own screens show. A native speaker should check them before launch.
 
 import { file } from './site';
@@ -7,16 +7,17 @@ export const FILM = {
   title: 'Breaking language barriers', time: '1:25', spoken: '1 minute 25 seconds',
   // The browser takes the first one it can play.
   cut: [
-    { src: file('/video/mansa-film-hero-small.mp4'), media: '(max-width: 48rem)' },
-    { src: file('/video/mansa-film-hero-av1.mp4'), type: 'video/mp4; codecs="av01.0.08M.08"' },
-    { src: file('/video/mansa-film-hero.mp4'), type: 'video/mp4; codecs="avc1.640028"' },
+    { src: file('/video/mansa-film-light.mp4'), media: '(max-width: 48rem)' },
+    { src: file('/video/mansa-film.mp4') },
   ],
+  // Where the conversations are in the full film, in seconds. The hero plays from `start` to `end` and jumps over `skip`, then starts again.
+  start: 33.1, end: 76.75, skip: [66.79, 69.67] as const,
   still: file('/img/film-hero.webp'),
   full: file('/video/mansa-film.mp4'), light: file('/video/mansa-film-light.mp4'), poster: file('/img/film-poster.webp'),
 };
 
 export type Line = { who: string; text: string; lang?: string };
-/** `from`: the second the conversation starts in the cut. `reply`: the second Mansa answers. */
+/** `from`: the second the conversation starts, counted from `FILM.start` with the skipped part left out. `reply`: the second Mansa answers. */
 export type Conversation = { from: number; reply: number; people: string; languages: [string, string]; facts: [string, string, string, string]; said: Line[]; heard: Line };
 
 export const CONVERSATIONS: Conversation[] = [

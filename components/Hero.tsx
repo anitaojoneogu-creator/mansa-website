@@ -12,6 +12,9 @@ import { panelProps, Tabs } from './Tabs';
 import { ButtonLink, Chip, Icon, Phrase, Wave, Words } from './ui';
 
 const FACTS = ['Language signal', 'Speech event', 'Model behavior', 'Next action'];
+/** A second of the full film, counted from FILM.start with the skipped part left out, which is how the conversations are timed. */
+const LENGTH = FILM.end - FILM.start - (FILM.skip[1] - FILM.skip[0]);
+const cutTime = (t: number) => Math.max(0, t - FILM.start - (t >= FILM.skip[1] ? FILM.skip[1] - FILM.skip[0] : 0));
 
 /** The film plays on the left. Under "Mansa Interpret", the right side follows it: who speaks, what they said and what Mansa answers. */
 export function Hero() {
@@ -23,6 +26,25 @@ export function Hero() {
   const [watching, setWatching] = useState(false); // the whole film is open
   const [running, setRunning] = useState(false);
   const playing = wanted ?? !calm;
+
+  // Keep the film inside the conversations: start at FILM.start, jump the skipped part, and go round again at FILM.end.
+  useEffect(() => {
+    const video = film.current!;
+    const [gapFrom, gapTo] = FILM.skip;
+    let frame = 0;
+    const keep = () => {
+      const t = video.currentTime;
+      if (t < FILM.start - 0.25 || t >= FILM.end) video.currentTime = FILM.start;
+      else if (t >= gapFrom && t < gapTo) video.currentTime = gapTo;
+      if (!('requestVideoFrameCallback' in video)) return;
+      if (frame) video.cancelVideoFrameCallback(frame); // one watcher, even if the film loads twice
+      frame = video.requestVideoFrameCallback(keep);
+    };
+    const fallback = () => { if (!('requestVideoFrameCallback' in video)) keep(); }; // older browsers check four times a second
+    video.addEventListener('loadedmetadata', keep);
+    video.addEventListener('timeupdate', fallback);
+    return () => { video.removeEventListener('loadedmetadata', keep); video.removeEventListener('timeupdate', fallback); if (frame) video.cancelVideoFrameCallback(frame); };
+  }, []);
 
   useEffect(() => {
     const video = film.current!;
@@ -78,8 +100,8 @@ export function Hero() {
           <div className="demo-body">
             <div className="photo">
               <Image src={FILM.still} alt="" fill sizes="(max-width: 68rem) 100vw, 620px" quality={90} preload />
-              <video ref={film} width={1056} height={1272} muted loop playsInline preload="none" tabIndex={-1} aria-hidden="true" data-on={time !== undefined || undefined}
-                onPlaying={() => setRunning(true)} onPause={() => setRunning(false)} onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}>
+              <video ref={film} width={1920} height={1080} muted playsInline preload="none" tabIndex={-1} aria-hidden="true" data-on={time !== undefined || undefined}
+                onPlaying={() => setRunning(true)} onPause={() => setRunning(false)} onTimeUpdate={(e) => setTime(cutTime(e.currentTarget.currentTime))}>
                 {FILM.cut.map((source) => <source key={source.src} {...source} />)}
               </video>
               <FilmButton onOpen={setWatching} />
@@ -92,7 +114,7 @@ export function Hero() {
               <dl className="facts">
                 {FACTS.map((fact, i) => <div key={fact}><dt className="label">{fact}</dt><dd>{facts[i]}</dd></div>)}
               </dl>
-              <div className="cell wave-cell"><Wave bars={68} progress={time === undefined ? 0.4 : time / (film.current?.duration || 1)} live={running} /></div>
+              <div className="cell wave-cell"><Wave bars={68} progress={time === undefined ? 0.4 : time / LENGTH} live={running} /></div>
               <div className="cell transcript">
                 <p className="transcript-top"><span className="label">Transcript</span><span className="label warm">Detected</span></p>
                 <ul>
