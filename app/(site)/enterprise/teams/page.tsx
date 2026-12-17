@@ -1,9 +1,10 @@
 import { PlansBand } from '@/components/EnterpriseParts';
-import { metaOf, PageView } from '@/components/Sections';
+import { PageView } from '@/components/Sections';
 import { TEAMS } from '@/content/pages/enterprise';
+import { metaOf, Schema } from '@/components/seo';
 
-export const metadata = metaOf(TEAMS);
+export const metadata = metaOf('/enterprise/teams');
 
 export default function Page() {
-  return <PageView page={TEAMS} custom={{ plans: <PlansBand /> }} />;
+  return <><Schema path="/enterprise/teams" /><PageView page={TEAMS} custom={{ plans: <PlansBand /> }} /></>;
 }

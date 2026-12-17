@@ -1,10 +1,11 @@
 import { Bento, InterpretHero } from '@/components/ProductParts';
-import { metaOf, PageView } from '@/components/Sections';
+import { PageView } from '@/components/Sections';
 import { Meeting, Places } from '@/components/Stories';
 import { INTERPRET } from '@/content/pages/products';
+import { metaOf, Schema } from '@/components/seo';
 
-export const metadata = metaOf(INTERPRET);
+export const metadata = metaOf('/products/interpret');
 
 export default function Page() {
-  return <PageView page={INTERPRET} custom={{ hero: <InterpretHero />, window: <Meeting />, places: <Places />, bento: <Bento /> }} />;
+  return <><Schema path="/products/interpret" /><PageView page={INTERPRET} custom={{ hero: <InterpretHero />, window: <Meeting />, places: <Places />, bento: <Bento /> }} /></>;
 }

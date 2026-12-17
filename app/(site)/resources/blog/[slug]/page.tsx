@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { ArticleView } from '@/components/Article';
-import { metaOf } from '@/components/Sections';
 import { shelf } from '@/content/articles';
+import { metaOf, Schema } from '@/components/seo';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => shelf('blog').map(({ slug }) => ({ slug }));
@@ -12,11 +12,9 @@ const find = async ({ params }: Props) => {
   return shelf('blog').find((a) => a.slug === slug) ?? notFound();
 };
 
-export async function generateMetadata(props: Props) {
-  const page = await find(props);
-  return metaOf({ title: page.title, description: page.lead });
-}
+const pathOf = async ({ params }: Props) => `/resources/blog/${(await params).slug}`;
+export const generateMetadata = async (props: Props) => metaOf(await pathOf(props));
 
 export default async function Page(props: Props) {
-  return <ArticleView article={await find(props)} />;
+  return <><Schema path={await pathOf(props)} /><ArticleView article={await find(props)} /></>;
 }

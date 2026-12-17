@@ -1,9 +1,10 @@
 import { Gallery } from '@/components/Resources';
-import { metaOf, PageView } from '@/components/Sections';
+import { PageView } from '@/components/Sections';
 import { USES } from '@/content/pages/resources';
+import { metaOf, Schema } from '@/components/seo';
 
-export const metadata = metaOf(USES);
+export const metadata = metaOf('/resources/use-cases');
 
 export default function Page() {
-  return <PageView page={USES} custom={{ gallery: <Gallery /> }} />;
+  return <><Schema path="/resources/use-cases" /><PageView page={USES} custom={{ gallery: <Gallery /> }} /></>;
 }

@@ -29,6 +29,13 @@ Then open http://localhost:3000.
 
 Read [DESIGN.md](DESIGN.md) before changing how anything looks or moves.
 
+## Search and sharing
+
+- **Titles and descriptions** for search results are in `content/seo.ts`. A page not listed there uses its own title and summary.
+- **A new page** needs one line in `ENTRIES` in `components/seo.tsx`, plus `metaOf('<path>')` and `<Schema path="<path>" />` in its `page.tsx`. The build stops with a clear error if the line is missing.
+- That list also makes the sitemap (`/sitemap.xml`), each page's address for search engines, its structured data, and the picture shown when it's shared (`/og/<page>/card.jpg`, drawn at build time from the page's title and photo).
+- Pages that aren't built yet are left out of search. The preview is left out entirely.
+
 ## Before you push
 
 ```sh

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
-import { metaOf } from '@/components/Sections';
 import { UseCaseView } from '@/components/UseCase';
 import { USE_CASES } from '@/content/use-cases';
+import { metaOf, Schema } from '@/components/seo';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => USE_CASES.map(({ slug }) => ({ slug }));
@@ -12,11 +12,9 @@ const find = async ({ params }: Props) => {
   return USE_CASES.find((u) => u.slug === slug) ?? notFound();
 };
 
-export async function generateMetadata(props: Props) {
-  const page = await find(props);
-  return metaOf({ title: `${page.name} with Mansa`, description: page.lead });
-}
+const pathOf = async ({ params }: Props) => `/use-cases/${(await params).slug}`;
+export const generateMetadata = async (props: Props) => metaOf(await pathOf(props));
 
 export default async function Page(props: Props) {
-  return <UseCaseView useCase={await find(props)} />;
+  return <><Schema path={await pathOf(props)} /><UseCaseView useCase={await find(props)} /></>;
 }

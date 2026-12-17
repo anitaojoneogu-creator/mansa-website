@@ -1,9 +1,10 @@
 import { Compare, Tiers } from '@/components/Pricing';
-import { metaOf, PageView } from '@/components/Sections';
+import { PageView } from '@/components/Sections';
 import { INDIVIDUAL } from '@/content/pages/pricing';
+import { metaOf, Schema } from '@/components/seo';
 
-export const metadata = metaOf(INDIVIDUAL);
+export const metadata = metaOf('/pricing');
 
 export default function Page() {
-  return <PageView page={INDIVIDUAL} custom={{ tiers: <Tiers />, compare: <Compare /> }} />;
+  return <><Schema path="/pricing" /><PageView page={INDIVIDUAL} custom={{ tiers: <Tiers />, compare: <Compare /> }} /></>;
 }

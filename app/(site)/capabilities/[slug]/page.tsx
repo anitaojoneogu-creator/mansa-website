@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
-import { ExampleView, Head, metaOf, PageView } from '@/components/Sections';
+import { ExampleView, Head, PageView } from '@/components/Sections';
 import { TabPanels } from '@/components/TabPanels';
 import { CAPABILITIES, DEPTHS } from '@/content/pages/capabilities';
+import { metaOf, Schema } from '@/components/seo';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => Object.keys(CAPABILITIES).map((slug) => ({ slug }));
@@ -9,7 +10,8 @@ export const generateStaticParams = () => Object.keys(CAPABILITIES).map((slug) =
 type Props = { params: Promise<{ slug: string }> };
 const find = async ({ params }: Props) => CAPABILITIES[(await params).slug] ?? notFound();
 
-export const generateMetadata = async (props: Props) => metaOf(await find(props));
+const pathOf = async ({ params }: Props) => `/capabilities/${(await params).slug}`;
+export const generateMetadata = async (props: Props) => metaOf(await pathOf(props));
 
 /** The same question asked three ways, on the Answer modes page. */
 const depth = (
@@ -22,5 +24,5 @@ const depth = (
 );
 
 export default async function Page(props: Props) {
-  return <PageView page={await find(props)} custom={{ depth }} />;
+  return <><Schema path={await pathOf(props)} /><PageView page={await find(props)} custom={{ depth }} /></>;
 }

@@ -1,9 +1,10 @@
 import { AllVideos, TutorialsTop } from '@/components/Resources';
-import { metaOf, PageView } from '@/components/Sections';
+import { PageView } from '@/components/Sections';
 import { TUTORIALS } from '@/content/pages/resources';
+import { metaOf, Schema } from '@/components/seo';
 
-export const metadata = metaOf(TUTORIALS);
+export const metadata = metaOf('/resources/tutorials');
 
 export default function Page() {
-  return <PageView page={TUTORIALS} custom={{ top: <TutorialsTop />, videos: <AllVideos /> }} />;
+  return <><Schema path="/resources/tutorials" /><PageView page={TUTORIALS} custom={{ top: <TutorialsTop />, videos: <AllVideos /> }} /></>;
 }

@@ -1,9 +1,10 @@
 import { Voices, Work } from '@/components/ProductParts';
-import { metaOf, PageView } from '@/components/Sections';
+import { PageView } from '@/components/Sections';
 import { OVERVIEW } from '@/content/pages/products';
+import { metaOf, Schema } from '@/components/seo';
 
-export const metadata = metaOf(OVERVIEW);
+export const metadata = metaOf('/products');
 
 export default function Page() {
-  return <PageView page={OVERVIEW} custom={{ work: <Work />, voices: <Voices /> }} />;
+  return <><Schema path="/products" /><PageView page={OVERVIEW} custom={{ work: <Work />, voices: <Voices /> }} /></>;
 }

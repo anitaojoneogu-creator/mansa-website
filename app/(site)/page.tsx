@@ -10,10 +10,14 @@ import { Play } from '@/components/Play';
 import { Screen, secondsOf } from '@/components/Screen';
 import { SeeItInAction } from '@/components/SeeItInAction';
 import { SCREENS } from '@/content/screens';
+import { metaOf, Schema } from '@/components/seo';
+
+export const metadata = metaOf('/');
 
 export default function Home() {
   return (
     <>
+      <Schema path="/" />
       <Hero />
       <SeeItInAction />
       <LanguageMixing />

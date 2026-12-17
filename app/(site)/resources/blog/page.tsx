@@ -1,9 +1,10 @@
 import { Blog } from '@/components/Resources';
-import { metaOf, PageView } from '@/components/Sections';
+import { PageView } from '@/components/Sections';
 import { BLOG } from '@/content/pages/resources';
+import { metaOf, Schema } from '@/components/seo';
 
-export const metadata = metaOf(BLOG);
+export const metadata = metaOf('/resources/blog');
 
 export default function Page() {
-  return <PageView page={BLOG} custom={{ blog: <Blog /> }} />;
+  return <><Schema path="/resources/blog" /><PageView page={BLOG} custom={{ blog: <Blog /> }} /></>;
 }

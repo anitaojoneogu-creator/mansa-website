@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { Fragment, type ReactNode } from 'react';
 import type { Action, Example, Item, Page, Question, Section } from '@/content/types';
 import { CUSTOMERS, STORIES } from '@/content/unverified';
@@ -341,7 +340,3 @@ export function PageView({ page, custom = {} }: { page: Page; custom?: Record<st
   );
 }
 
-export const metaOf = ({ title, description }: { title: string; description: string }): Metadata => ({
-  title, description,
-  openGraph: { title, description, type: 'website' },
-});

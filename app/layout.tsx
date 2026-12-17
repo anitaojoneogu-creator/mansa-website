@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import { cardOf, SITE } from '@/components/seo';
 import { BASE, LANGUAGE_COUNT } from '@/content/site';
 import './globals.css';
 
@@ -36,15 +37,14 @@ const monoAccents = localFont({
   declarations: [{ prop: 'unicode-range', value: 'U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+1EA0-1EF9, U+20AB' }],
 });
 
+// What every page starts from. Each page sets its own title, description, address and sharing picture: see components/seo.tsx.
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.mymansa.ai'),
+  metadataBase: new URL(SITE),
   title: { default: 'Mansa | The AI built for Africa', template: '%s | Mansa' },
   description: `AI that understands, translates and speaks ${LANGUAGE_COUNT} African languages and accents. Built by African Languages Lab.`,
-  openGraph: {
-    title: 'Mansa | The AI built for Africa',
-    description: `AI that understands, translates and speaks ${LANGUAGE_COUNT} African languages and accents.`,
-    type: 'website',
-  },
+  applicationName: 'Mansa',
+  openGraph: { siteName: 'Mansa', locale: 'en_US', type: 'website', images: [{ url: cardOf('/'), width: 1200, height: 630 }] },
+  twitter: { card: 'summary_large_image', site: '@mymansaai' },
   ...(BASE && { robots: { index: false, follow: false } }), // the preview stays out of search engines
   other: { 'text-scale': 'scale' },
 };

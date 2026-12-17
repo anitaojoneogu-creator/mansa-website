@@ -1,9 +1,10 @@
 import { CallsHero } from '@/components/ProductParts';
-import { metaOf, PageView } from '@/components/Sections';
+import { PageView } from '@/components/Sections';
 import { VOICE_AGENTS } from '@/content/pages/products';
+import { metaOf, Schema } from '@/components/seo';
 
-export const metadata = metaOf(VOICE_AGENTS);
+export const metadata = metaOf('/products/voice-agents');
 
 export default function Page() {
-  return <PageView page={VOICE_AGENTS} custom={{ hero: <CallsHero /> }} />;
+  return <><Schema path="/products/voice-agents" /><PageView page={VOICE_AGENTS} custom={{ hero: <CallsHero /> }} /></>;
 }

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
-import { metaOf } from '@/components/Sections';
 import { VideoView } from '@/components/Videos';
 import { VIDEOS } from '@/content/videos';
+import { metaOf, Schema } from '@/components/seo';
 
 const TUTORIALS = VIDEOS.filter((v) => v.shelf === 'tutorials');
 
@@ -14,11 +14,9 @@ const find = async ({ params }: Props) => {
   return TUTORIALS.find((v) => v.slug === slug) ?? notFound();
 };
 
-export async function generateMetadata(props: Props) {
-  const page = await find(props);
-  return metaOf({ title: page.title, description: page.about });
-}
+const pathOf = async ({ params }: Props) => `/resources/tutorials/${(await params).slug}`;
+export const generateMetadata = async (props: Props) => metaOf(await pathOf(props));
 
 export default async function Page(props: Props) {
-  return <VideoView video={await find(props)} />;
+  return <><Schema path={await pathOf(props)} /><VideoView video={await find(props)} /></>;
 }

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
-import { metaOf } from '@/components/Sections';
 import { StoryView } from '@/components/Story';
 import { STORY_PAGES } from '@/content/stories';
+import { metaOf, Schema } from '@/components/seo';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => STORY_PAGES.map(({ slug }) => ({ slug }));
@@ -12,11 +12,9 @@ const find = async ({ params }: Props) => {
   return STORY_PAGES.find((s) => s.slug === slug) ?? notFound();
 };
 
-export async function generateMetadata(props: Props) {
-  const page = await find(props);
-  return metaOf({ title: page.title, description: page.about });
-}
+const pathOf = async ({ params }: Props) => `/enterprise/customers/${(await params).slug}`;
+export const generateMetadata = async (props: Props) => metaOf(await pathOf(props));
 
 export default async function Page(props: Props) {
-  return <StoryView story={await find(props)} />;
+  return <><Schema path={await pathOf(props)} /><StoryView story={await find(props)} /></>;
 }

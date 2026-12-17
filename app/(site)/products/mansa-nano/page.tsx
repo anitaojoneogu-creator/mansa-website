@@ -1,16 +1,18 @@
 import { EMAIL } from '@/components/fields';
 import { MailForm } from '@/components/MailForm';
 import { Picture } from '@/components/Screen';
-import { Crumbs, metaOf } from '@/components/Sections';
+import { Crumbs } from '@/components/Sections';
 import { Shrinking } from '@/components/Stories';
 import { TextLink } from '@/components/ui';
+import { metaOf, Schema } from '@/components/seo';
 
 const text = 'A smaller, faster Mansa for phones, low bandwidth and quick everyday tasks.';
-export const metadata = metaOf({ title: 'Mansa Nano', description: `${text} Coming soon.` });
+export const metadata = metaOf('/products/mansa-nano');
 
 export default function Page() {
   return (
     <>
+      <Schema path="/products/mansa-nano" />
       <Crumbs items={[{ label: 'Products', href: '/products' }, { label: 'Mansa Nano', href: '' }]} />
       <section className="nano on-photo" data-tone="dark">
         <Picture name="photo-lantern" sizes="100vw" first />

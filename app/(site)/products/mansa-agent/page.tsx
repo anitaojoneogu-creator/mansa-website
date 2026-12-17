@@ -1,9 +1,10 @@
 import { AgentEnd, AgentHero, AgentOrbit, AgentRail, AgentSteps, AgentWall } from '@/components/Agent';
-import { metaOf, PageView } from '@/components/Sections';
+import { PageView } from '@/components/Sections';
 import { MANSA_AGENT } from '@/content/pages/products';
+import { metaOf, Schema } from '@/components/seo';
 
-export const metadata = metaOf(MANSA_AGENT);
+export const metadata = metaOf('/products/mansa-agent');
 
 export default function Page() {
-  return <PageView page={MANSA_AGENT} custom={{ hero: <AgentHero />, orbit: <AgentOrbit />, rail: <AgentRail />, steps: <AgentSteps />, wall: <AgentWall />, end: <AgentEnd /> }} />;
+  return <><Schema path="/products/mansa-agent" /><PageView page={MANSA_AGENT} custom={{ hero: <AgentHero />, orbit: <AgentOrbit />, rail: <AgentRail />, steps: <AgentSteps />, wall: <AgentWall />, end: <AgentEnd /> }} /></>;
 }

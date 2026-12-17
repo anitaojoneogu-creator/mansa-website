@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { IndustryView } from '@/components/Industry';
-import { metaOf } from '@/components/Sections';
 import { INDUSTRIES } from '@/content/industries';
+import { metaOf, Schema } from '@/components/seo';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => INDUSTRIES.map(({ slug }) => ({ slug }));
@@ -12,11 +12,9 @@ const find = async ({ params }: Props) => {
   return INDUSTRIES.find((i) => i.slug === slug) ?? notFound();
 };
 
-export async function generateMetadata(props: Props) {
-  const page = await find(props);
-  return metaOf({ title: `Mansa for ${page.short}`, description: page.lead });
-}
+const pathOf = async ({ params }: Props) => `/industries/${(await params).slug}`;
+export const generateMetadata = async (props: Props) => metaOf(await pathOf(props));
 
 export default async function Page(props: Props) {
-  return <IndustryView industry={await find(props)} />;
+  return <><Schema path={await pathOf(props)} /><IndustryView industry={await find(props)} /></>;
 }

@@ -1,17 +1,19 @@
 import { Filter } from '@/components/Filter';
-import { Crumbs, metaOf, PhotoCta } from '@/components/Sections';
+import { Crumbs, PhotoCta } from '@/components/Sections';
 import { Gathering } from '@/components/Stories';
 import { ButtonLink, Icon, TextLink } from '@/components/ui';
 import { type Plugin, PLUGIN_TOPICS, PLUGINS } from '@/content/pages/products';
 import { LINKS } from '@/content/site';
+import { metaOf, Schema } from '@/components/seo';
 
 const text = 'Bring the tools and sources you already use into every Mansa conversation.';
 const group = (p: Plugin) => (p.soon ? 'Coming soon' : p.kind === 'Plugin' ? 'Featured plugins' : 'Connectors for Mansa Agent');
-export const metadata = metaOf({ title: 'Plugins and connectors', description: text });
+export const metadata = metaOf('/products/plugins');
 
 export default function Page() {
   return (
     <>
+      <Schema path="/products/plugins" />
       <div className="plugins-top">
         <Crumbs items={[{ label: 'Products', href: '/products' }, { label: 'Plugins', href: '' }]} />
         <section className="hero-page">
