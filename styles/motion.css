@@ -66,7 +66,7 @@
   .b-switch[data-play="go"] .rows li:nth-child(2) { animation-delay: 1100ms; }
   .b-switch[data-play="go"] .rows li:nth-child(3) { animation-delay: 1900ms; }
 
-  .b-languages[data-play="wait"] .tag, [data-play="wait"] .stream .label.warm { opacity: 0; }
+  .b-languages[data-play="wait"] .tag, [data-play="wait"] :is(.giant, .b-research dd, .stream .label.warm) { opacity: 0; }
   .b-languages[data-play="go"] .tag { animation: pop 400ms var(--ease-out) backwards; }
   .b-languages[data-play="go"] li:nth-child(2) { animation-delay: 60ms; }
   .b-languages[data-play="go"] li:nth-child(3) { animation-delay: 115ms; }
@@ -74,6 +74,8 @@
   .b-languages[data-play="go"] li:nth-child(5) { animation-delay: 210ms; }
   .b-languages[data-play="go"] li:nth-child(6) { animation-delay: 250ms; }
   .b-languages[data-play="go"] li:nth-child(n + 7) { animation-delay: 285ms; }
+
+  .b-languages[data-play="go"] .giant { animation: rise-far 900ms var(--ease-out) 200ms backwards; }
 
   .b-quality[data-play="wait"] .stream li i { clip-path: inset(0 100% 0 0); }
   .b-quality[data-play="go"] .stream li i { animation: draw 700ms var(--ease-in-out) backwards; }
@@ -107,7 +109,7 @@
     /* Sections arrive over the first 14rem of scrolling, then stay put. Keyboard focus shows them at once. */
     :is(
       .section > .wrap > :is(.eyebrow, h2, .under, .bar-head, .center-head, .framed, .api-bar, .head, .faq-list, .tab-panels, .example-intro),
-      .statement > :is(.eyebrow, h2), .photo-tiles > *, .b-research > *, .wall > *, .proof > *, .built > *, .bench > *, .api > *, .contact > *, .industries > li,
+      .split-head > div, .bento > *, .wall > *, .proof > *, .built > *, .bench > *, .api > *, .contact > *, .industries > li,
       .sec .grid > *, .sec .duo > *, .ruled > li, .numbered > li, .side-tabs > *, .stats > *, .big-quote figure, .logos .wrap > *, .photo-cards > li, .photo-cta .head
     ):not(.hero-page *, .swap *) {
       animation: arrive linear backwards; animation-timing-function: var(--ease-out);
@@ -115,8 +117,8 @@
       &:focus-within { animation: none; }
     }
     @media (min-width: 62.01rem) {
-      .grid[data-columns="2"] > :nth-child(2n), .grid[data-columns="3"] > :nth-child(3n + 2), .grid[data-columns="4"] > :nth-child(4n + 2), .photo-tiles > :nth-child(2n), .proof > .r1, .duo > :nth-child(2), .side-tabs > :nth-child(2), .api > :nth-child(2), .contact > :nth-child(2), .industries > :nth-child(2) { --lag: 2.5rem; }
-      .grid[data-columns="3"] > :nth-child(3n), .grid[data-columns="4"] > :nth-child(4n + 3), .industries > :nth-child(3) { --lag: 4.5rem; }
+      .grid[data-columns="2"] > :nth-child(2n), .grid[data-columns="3"] > :nth-child(3n + 2), .grid[data-columns="4"] > :nth-child(4n + 2), .b-switch, .proof > .r1, .duo > :nth-child(2), .side-tabs > :nth-child(2), .api > :nth-child(2), .contact > :nth-child(2), .industries > :nth-child(2) { --lag: 2.5rem; }
+      .grid[data-columns="3"] > :nth-child(3n), .grid[data-columns="4"] > :nth-child(4n + 3), .b-speech, .industries > :nth-child(3) { --lag: 4.5rem; }
       .grid[data-columns="4"] > :nth-child(4n), .industries > :nth-child(n + 4) { --lag: 6rem; }
     }
 
@@ -128,20 +130,20 @@
      * Parallax. Each section has layers at different depths: its title is far away and moves least, pictures are near and move most.
      * `translate` is used here, so it adds to the `transform` of the parts arriving above.
      */
-    :is(.section, .sec) > .wrap > :is(.eyebrow, h2, .under, .head, .bar-head, .center-head), .statement > :is(.eyebrow, h2) { --depth: -1.25rem; }
-    .sec .duo > .scene, .side-tabs > :first-child, .tab-panels > .swap, .api > :nth-child(2), .proof > .result, .photo-cards > li:nth-child(2) { --depth: 2.25rem; }
-    .photo-tiles > :nth-child(2n), .grid[data-columns="3"] > .media-card:nth-child(3n + 2), .photo-cards > li:nth-child(2n), .stats > :nth-child(2n) { --depth: 1.5rem; }
-    :is(.section, .sec) > .wrap > :is(.eyebrow, h2, .under, .head, .bar-head, .center-head), .statement > :is(.eyebrow, h2),
-    .sec .duo > .scene, .side-tabs > :first-child, .tab-panels > .swap, .api > :nth-child(2), .proof > .result, .photo-tiles > :nth-child(2n),
+    :is(.section, .sec) > .wrap > :is(.eyebrow, h2, .under, .head, .bar-head, .center-head), .split-head > div:first-child { --depth: -1.25rem; }
+    .sec .duo > .scene, .side-tabs > :first-child, .tab-panels > .swap, .api > :nth-child(2), .proof > .result, .bento > .b-speech, .photo-cards > li:nth-child(2) { --depth: 2.25rem; }
+    .bento > .b-switch, .grid[data-columns="3"] > .media-card:nth-child(3n + 2), .photo-cards > li:nth-child(2n), .stats > :nth-child(2n) { --depth: 1.5rem; }
+    :is(.section, .sec) > .wrap > :is(.eyebrow, h2, .under, .head, .bar-head, .center-head), .split-head > div:first-child,
+    .sec .duo > .scene, .side-tabs > :first-child, .tab-panels > .swap, .api > :nth-child(2), .proof > .result, .bento > :is(.b-speech, .b-switch),
     .grid[data-columns="3"] > .media-card:nth-child(3n + 2), .photo-cards > li:nth-child(2n), .stats > :nth-child(2n) {
       animation: arrive linear backwards, depth linear both; animation-timing-function: var(--ease-out), linear;
       animation-timeline: view(), view(); animation-range: entry var(--lag, 0rem) entry calc(14rem + var(--lag, 0rem)), cover 0% cover 100%;
       &:focus-within { animation-name: none, depth; }
     }
-    @media (max-width: 62rem) { :is(.section, .sec, .photo-tiles, .proof, .api, .side-tabs, .tab-panels, .grid, .photo-cards, .stats) > *, .sec .duo > .scene { --depth: .5rem; } }
+    @media (max-width: 62rem) { :is(.section, .sec, .bento, .proof, .api, .side-tabs, .tab-panels, .grid, .photo-cards, .stats) > *, .sec .duo > .scene { --depth: .5rem; } }
 
     /* Photos move behind their frames, and the screen in front moves the other way. */
-    :is(.scene, .photo-cta, .ai-hero, .trusted, .agent-end, .hero-page, .grass-cta, .cases-report, .film, .two-way > div, .photo-tile, .quote, .stage, .industries > li) > img { scale: 1.14; animation: drift linear both; animation-timeline: view(); }
+    :is(.scene, .photo-cta, .ai-hero, .trusted, .agent-end, .hero-page, .grass-cta, .cases-report, .film, .two-way > div, .quote, .stage, .industries > li) > img { scale: 1.14; animation: drift linear both; animation-timeline: view(); }
     :is(.agent-hero, .hero-page.on-photo, .hero-back) > img { animation: drift-top linear both; animation-timeline: scroll(); animation-range: 0 110svh; }
     :is(.scene, .film) .screen { animation: float linear both; animation-timeline: view(); }
 

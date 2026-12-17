@@ -27,6 +27,10 @@
   --panel-olive: #e3dec4;
   --ember: rgb(122 60 26 / .75);
 
+  /* Soft glows, always behind content */
+  --glow-gold: rgb(232 177 92 / .28);
+  --glow-rose: rgb(194 87 31 / .14);
+
   /* Code windows and status labels */
   --window-red: #e0674c;
   --window-green: #7fb069;

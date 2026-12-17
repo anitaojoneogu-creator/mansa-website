@@ -82,47 +82,46 @@
 .track i { display: block; height: 100%; background: var(--gold); transform-origin: 0 50%; transition: transform 100ms linear; }
 
 /* ---------- Language mixing ---------- */
-/* One thought, read slowly. Each word lights up as it passes (motion.css). */
-.statement { display: grid; justify-items: center; max-width: 62rem; margin-inline: auto; text-align: center; }
-.statement .lead { margin-top: 2rem; font-size: clamp(1.25rem, 1rem + 1.25vw, 1.875rem); line-height: 1.5; letter-spacing: -.01em; color: var(--ink); }
+/* This section keeps its first look, which the Mansa team preferred: dotted labels, not mono. */
+.mixing .eyebrow { display: flex; align-items: center; gap: .5rem; font-family: inherit; font-size: .75rem; line-height: 1.4; font-weight: 600; letter-spacing: .12em; color: var(--ink-muted); }
+.mixing .eyebrow::before { content: ""; width: .4375rem; height: .4375rem; flex: none; border-radius: 50%; background: var(--terracotta); }
+.mixing .eyebrow + :is(h2, h3) { margin-top: .875rem; }
 
-.photo-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: clamp(3rem, 1.5rem + 5vw, 5.5rem); }
-.photo-tile { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 33rem; padding: 2rem; border-radius: var(--r-lg); overflow: clip; background: var(--bg-espresso); color: var(--onbrand); }
-.photo-tile > img { z-index: -2; object-fit: cover; }
-.b-speech > img { object-position: 34% 50%; }
-.b-quality > img { object-position: 20% 50%; }
-.photo-tile::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgb(28 19 14 / .06) 25%, rgb(28 19 14 / .9) 68%); }
-.photo-tile .mono { color: var(--gold); }
-.photo-tile h3 { margin-top: .75rem; font-size: var(--text-h3); font-weight: 300; line-height: 1.25; letter-spacing: -.015em; }
-.tile-show { flex: 1; display: grid; place-items: center; padding-bottom: 1.5rem; }
-.tile-words { max-width: 30rem; }
-.tile-words > p:last-child { margin-top: .5rem; font-weight: 300; }
-.photo-tile :focus-visible { outline-color: var(--gold); }
-.float-panel { width: min(100%, 23rem); border-radius: 1.25rem; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
-.b-languages .tags { justify-content: center; max-width: 25rem; }
-.b-languages .tag { min-height: 2.75rem; padding-inline: 1.125rem; border-color: transparent; background: rgb(251 248 242 / .93); color: var(--ink); font-size: 1rem; }
-.b-languages .tag.on { background: var(--maroon); color: var(--onbrand); }
-.rows { padding: .625rem; }
-.rows li { display: flex; align-items: center; justify-content: space-between; min-height: 3.25rem; padding: 0 .875rem; border: 1px solid transparent; border-radius: var(--r-sm); }
-.rows li + li { margin-top: .25rem; }
-.mini { display: flex; align-items: center; gap: .875rem; padding: 1rem 1.125rem; transition: box-shadow var(--smooth) var(--ease-out); }
+.split-head { display: grid; grid-template-columns: 39.5rem 1fr; gap: 1.75rem; }
+.lead.strong { color: var(--ink); padding-top: 1.625rem; }
+.lead.strong > span:not(.word) { color: var(--ink-muted); }
+.bento { display: grid; grid-template-columns: 390fr 385fr 385fr; grid-template-rows: auto auto; gap: 1.25rem; margin-top: clamp(2.5rem, 1rem + 5vw, 5.5rem); }
+.bento .card { position: relative; display: flex; flex-direction: column; padding: 1.75rem 1.6875rem; }
+.bento h3 { font-size: var(--text-h3); font-weight: 300; line-height: 1.27; letter-spacing: -.01em; }
+.bento .card > p:not(.label, .giant, .eyebrow), .b-quality > div > p:not(.eyebrow), .b-research p:not(.eyebrow) { margin-top: .5rem; font-size: .9063rem; font-weight: 300; color: var(--ink-muted); }
+.b-languages { grid-row: span 2; background: radial-gradient(21rem 20rem at 30% 96%, var(--glow-gold), transparent), var(--surface); }
+.b-languages .tags { margin-top: 1rem; }
+.giant { margin-top: auto; padding-top: 4rem; font-size: 9rem; font-weight: 200; line-height: 1; letter-spacing: -.03em; color: var(--terracotta); }
+.b-switch { background: radial-gradient(18rem 16rem at 100% 8%, var(--glow-rose), transparent), var(--surface); }
+.rows { display: grid; gap: .5rem; margin-top: auto; padding-top: 2.5rem; }
+.rows li { display: flex; align-items: center; justify-content: space-between; min-height: 2.625rem; padding: 0 .8125rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg-offwhite); font-size: .875rem; }
+.b-speech { background: radial-gradient(18rem 14rem at 0 100%, var(--glow-gold), transparent), var(--surface); }
+.mini { display: flex; align-items: center; gap: .75rem; margin-top: auto; padding: .9375rem .8125rem; border: 1px solid var(--line); border-radius: 1.125rem; background: var(--surface); font-size: .875rem; transition: border-color var(--smooth) var(--ease-out); }
 .mini :is(.label, strong) { display: block; }
+.mini .label { font-size: .6875rem; }
 .mini > .icon { margin-left: auto; font-size: 1.125rem; color: var(--maroon); transition: transform var(--smooth) var(--ease-out); }
-.stream { display: flex; flex-direction: column; gap: 1.125rem; padding: 1rem 1.25rem 1.25rem; }
+.bento .b-quality { grid-column: span 2; display: grid; grid-template-columns: 1fr 25rem; gap: 1.75rem; min-height: 21.25rem; background: radial-gradient(24rem 12rem at 0 100%, rgb(194 87 31 / .07), transparent), var(--surface); }
+.stream { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: .75rem 1.1875rem 1.125rem; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-offwhite); }
 .stream > p { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-.stream ul { display: grid; gap: 1.125rem; }
+.stream ul { display: grid; gap: 1.375rem; }
 .stream li { position: relative; display: grid; gap: .5rem; padding-left: 1.25rem; }
 .stream li::before { content: ""; position: absolute; left: 0; top: 0; width: .5rem; height: .5rem; border-radius: 50%; background: var(--maroon); }
 .stream li:nth-child(2)::before { background: var(--terracotta); }
 .stream li:nth-child(3)::before { background: var(--gold); }
 .stream i { height: .5rem; border-radius: 4px; background: var(--bg-cream-dark); }
-.b-research { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); align-items: end; gap: 3rem; margin-top: clamp(3.5rem, 2rem + 4vw, 5.5rem); }
-.b-research h3 { margin-top: .75rem; font-size: var(--text-h3); font-weight: 300; line-height: 1.25; letter-spacing: -.015em; }
-.b-research p:last-child { margin-top: .5rem; font-weight: 300; color: var(--ink-muted); }
-.b-research dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2rem; }
-.b-research dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .5rem; }
-.b-research dt { font-weight: 300; color: var(--ink-muted); }
-.b-research dd { font-size: clamp(3rem, 1.5rem + 4.5vw, 5.5rem); line-height: 1; font-weight: 200; letter-spacing: -.045em; color: var(--maroon); }
+.b-research { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 42.5rem; align-items: center; gap: 2rem; padding: 2.5rem 0 2.5rem 2.5rem; border-radius: var(--r-lg); color: var(--onbrand); background: radial-gradient(34rem 16rem at 100% 0, rgb(232 177 92 / .26), transparent), radial-gradient(30rem 16rem at 0 100%, rgb(194 87 31 / .42), transparent), var(--maroon); }
+.b-research .eyebrow, .b-research p:not(.eyebrow) { color: rgb(251 248 242 / .84); }
+.b-research .eyebrow::before { background: var(--gold); }
+.b-research h3 { font-size: 2.125rem; }
+.b-research dl { display: grid; grid-template-columns: repeat(3, 1fr); }
+.b-research dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .375rem; min-height: 8.75rem; padding: .5rem .75rem 0 1.8125rem; border-left: 1px solid rgb(251 248 242 / .25); }
+.b-research dt { font-size: .8125rem; font-weight: 300; }
+.b-research dd { font-size: 3.875rem; line-height: 1.1; font-weight: 200; letter-spacing: -.03em; }
 
 /* ---------- Customers ---------- */
 .wall { text-align: center; }
@@ -290,6 +289,7 @@ thead th { font-weight: 600; }
 
 /* ---------- Hover ---------- */
 @media (hover: hover) and (pointer: fine) {
+  .mini:hover { border-color: var(--line-strong); }
   .mini:hover > .icon, .more:hover .icon { transform: translateX(3px); }
   .ways a:hover { color: var(--maroon); }
   .topics label:hover { border-color: var(--line-strong); }

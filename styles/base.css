@@ -27,7 +27,7 @@ h3 { font-size: 1rem; font-weight: 400; }
 strong { font-weight: 600; }
 small { font-size: .8125rem; }
 :focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
-:is(.film, .quote, .industries) :focus-visible { outline-color: var(--gold); }
+:is(.film, .quote, .industries, .b-research) :focus-visible { outline-color: var(--gold); }
 ::selection { background: var(--maroon); color: var(--onbrand); }
 
 /* 0.534 is the x-height of Sora, so both fonts look the same size. Montserrat runs lighter, hence 500. */

@@ -36,9 +36,10 @@ The newest export wins over this file. When they disagree, follow the export and
 | `--onbrand` | `#fbf8f2` | Text on maroon, espresso and green |
 | `--on-dark-muted` | off-white at 72% | Supporting text on dark |
 | `--gold` | `#e8b15c` | Labels and focus rings on dark backgrounds |
-| `--terracotta` | `#c2571f` | Charts |
+| `--terracotta` | `#c2571f` | Charts, very large numbers, the dot in Language mixing labels |
 | `--clay` | `#8b2e15` | Small warm labels on light backgrounds |
 | `--line` / `--line-strong` | `#e6ddcc` / `#b5aa9c` | Card borders / input borders |
+| `--glow-gold`, `--glow-rose` | see tokens | Soft glows in the Language mixing cards |
 | `--app-*`, `--tint-*` | see tokens | Product screens only. They copy the real app, so don't use them on the page around it |
 
 - **Never write a hex value outside `styles/tokens.css`.** Why: one edit there has to change the whole site. Checked by `npm run check:design`. *Proposed*
@@ -96,7 +97,7 @@ It used to look unlike the rest of the site: small bordered cards on cream, draw
 
 - **The hero is a wide photo.** The title sits on the sky, and the product panel rests on the photo's lower edge. The film stays in the left half of that panel.
 - **Light and dark take turns:** photo, paper, cream, paper, dark, cream, paper, dark, cream, photo, paper. Never two dark sections in a row.
-- **Large photo tiles, two across,** hold a working piece of the product with the words below it. `.photo-tile` in `home.css`.
+- **Language mixing keeps its first look:** cream cards, the giant 74+ and the maroon research band, with dotted labels. The Mansa team preferred it to photo tiles (17 Dec 2026). It is the one place the dotted label stays.
 - **A phone stands in a real place.** "Built with Mansa" changes its photo with the product.
 - **The product names are one large list.** The name in the middle of the screen is lit and the others wait, as in "What we do" on Perplexity's homepage.
 - We borrow the way they lay things out. Never their typeface, pictures or colours.
