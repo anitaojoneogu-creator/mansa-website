@@ -125,9 +125,9 @@
   .number-list [role="tab"] { padding-inline: 1rem; }
   .metric { margin-top: 1rem; }
   .icon-list { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; margin-inline: calc(-1 * var(--gutter)); padding: .25rem var(--gutter) 1rem; }
-  .icon-list [role="tab"] { min-height: 3.25rem; padding: .25rem 1.125rem .25rem .375rem; gap: .25rem; border-radius: 99px; }
-  .icon-list strong { font-size: 1rem; }
-  .icon-list small { display: none; }
+  .icon-list [role="tab"] { min-height: 3.5rem; padding: .375rem 1rem .375rem .5rem; gap: .75rem; border-color: var(--line); background: var(--surface); }
+  .icon-list [aria-selected="true"] { border-color: var(--maroon); }
+  .icon-list [aria-selected="true"]::before, .icon-list small { display: none; }
   .industries { flex-direction: column; width: auto; height: auto; margin-inline: 0; gap: .75rem; }
   .industries li { flex: none; min-height: 4.75rem; }
   .industries li[data-open="true"] { min-height: 33.75rem; }

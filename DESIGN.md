@@ -40,6 +40,7 @@ The newest export wins over this file. When they disagree, follow the export and
 | `--clay` | `#8b2e15` | Small warm labels on light backgrounds |
 | `--line` / `--line-strong` | `#e6ddcc` / `#b5aa9c` | Card borders / input borders |
 | `--glow-gold`, `--glow-rose` | see tokens | Soft glows in the Language mixing cards |
+| `--sky`, `--sun`, `--hill`, `--hill-dark` | see tokens | The drawn scene in Built with Mansa only |
 | `--app-*`, `--tint-*` | see tokens | Product screens only. They copy the real app, so don't use them on the page around it |
 
 - **Never write a hex value outside `styles/tokens.css`.** Why: one edit there has to change the whole site. Checked by `npm run check:design`. *Proposed*
@@ -93,12 +94,11 @@ The newest export wins over this file. When they disagree, follow the export and
 
 ## Homepage
 
-It used to look unlike the rest of the site: small bordered cards on cream, drawn hills, half of its text at 14px or less. It now uses what works on the inner pages and on Perplexity's site. The words and their order stayed. *Mansa*
+It used to look unlike the rest of the site: small bordered cards on cream, drawn hills, half of its text at 14px or less. It now uses what works on the inner pages and on Perplexity's site, apart from the two sections below that kept their first look. The words and their order stayed. *Mansa*
 
 - **The hero is a wide photo.** The title sits on the sky, and the product panel rests on the photo's lower edge. The film stays in the left half of that panel.
-- **Light and dark take turns:** photo, paper, cream, paper, dark, cream, paper, dark, cream, photo, paper. Never two dark sections in a row.
-- **Language mixing keeps its first look:** cream cards, the giant 74+ and the maroon research band, with dotted labels. The Mansa team preferred it to photo tiles (17 Dec 2026). It is the one place the dotted label stays.
-- **A phone stands in a real place.** "Built with Mansa" changes its photo with the product.
+- **Light and dark take turns.** Never two dark sections in a row.
+- **Language mixing and Built with Mansa keep their first look.** Language mixing: cream cards, the giant 74+ and the maroon research band. Built with Mansa: light product tabs, and the phone in front of drawn hills where the sun comes up as you scroll. Both keep the dotted label, the only places it stays. The Mansa team preferred them to the photo versions (17 Dec 2026). Ask before restyling either.
 - **The product names are one large list.** The name in the middle of the screen is lit and the others wait, as in "What we do" on Perplexity's homepage.
 - We borrow the way they lay things out. Never their typeface, pictures or colours.
 

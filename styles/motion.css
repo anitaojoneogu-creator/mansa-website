@@ -16,7 +16,7 @@
 [data-ink] [role="tab"][aria-selected="true"] { background: none; border-color: transparent; }
 .number-list[data-ink] { --ink-fill: var(--maroon); --ink-edge: var(--maroon); }
 .side-list[data-ink] { --ink-fill: var(--bg-cream); --ink-edge: var(--bg-cream); }
-.icon-list[data-ink] { --ink-fill: rgb(251 248 242 / .1); --ink-edge: transparent; }
+@media (max-width: 68rem) { .icon-list[data-ink] { --ink-edge: var(--maroon); } }
 
 /* ---------- From page to page ---------- */
 .site-header { view-transition-name: site-header; }
@@ -143,7 +143,7 @@
     @media (max-width: 62rem) { :is(.section, .sec, .bento, .proof, .api, .side-tabs, .tab-panels, .grid, .photo-cards, .stats) > *, .sec .duo > .scene { --depth: .5rem; } }
 
     /* Photos move behind their frames, and the screen in front moves the other way. */
-    :is(.scene, .photo-cta, .ai-hero, .trusted, .agent-end, .hero-page, .grass-cta, .cases-report, .film, .two-way > div, .quote, .stage, .industries > li) > img { scale: 1.14; animation: drift linear both; animation-timeline: view(); }
+    :is(.scene, .photo-cta, .ai-hero, .trusted, .agent-end, .hero-page, .grass-cta, .cases-report, .film, .two-way > div, .quote, .industries > li) > img { scale: 1.14; animation: drift linear both; animation-timeline: view(); }
     :is(.agent-hero, .hero-page.on-photo, .hero-back) > img { animation: drift-top linear both; animation-timeline: scroll(); animation-range: 0 110svh; }
     :is(.scene, .film) .screen { animation: float linear both; animation-timeline: view(); }
 
@@ -152,6 +152,13 @@
 
     /* The opening words sink behind the demo as you leave them. */
     .hero-copy { animation: leave-slowly linear both; animation-timeline: scroll(); animation-range: 0 85svh; }
+
+    /* The sun comes up. */
+    .stage { view-timeline: --stage; }
+    .stage :is(.sun, .near, .far) { animation: sunrise linear backwards; animation-timing-function: var(--ease-out); animation-timeline: --stage; animation-range: entry 10% cover 58%; }
+    .stage .sun { --from: 230px; }
+    .stage .near { --from: 34px; }
+    .stage .far { --from: 70px; }
 
     /* The name in the middle of the screen is the one being read. */
     .ways li { animation: spot linear both; animation-timeline: view(); animation-range: cover 10% cover 90%; &:focus-within { animation: none; } }
@@ -174,6 +181,7 @@
 @keyframes enter-side { from { opacity: 0; transform: translateX(calc(var(--way) * 24px)); } }
 @keyframes arrive { from { opacity: 0; transform: translateY(32px); } }
 @keyframes reach { from { transform: scaleX(0); } }
+@keyframes sunrise { from { transform: translateY(var(--from)); } }
 @keyframes spot { 0%, 22%, 78%, 100% { opacity: .22; } 40%, 60% { opacity: 1; } }
 @keyframes light { from { opacity: .28; } }
 @keyframes drift { from { transform: translateY(-6%); } to { transform: translateY(6%); } }

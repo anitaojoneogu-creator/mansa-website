@@ -47,13 +47,14 @@
 .pill-tabs [aria-selected="true"] { background: var(--surface); border-color: var(--line); color: var(--maroon); text-shadow: 0 0 .5px currentColor; }
 .number-list [role="tab"][aria-selected="true"] { background: var(--maroon); border-color: var(--maroon); color: var(--onbrand); }
 .number-list [aria-selected="true"] 
-.icon-list { display: grid; align-content: start; }
-.icon-list [role="tab"] { display: flex; align-items: center; gap: 1.125rem; min-height: 5.25rem; padding: .875rem 1.125rem; border-radius: 1.25rem; }
+.icon-list { display: grid; gap: .5rem; align-content: start; }
+.icon-list [role="tab"] { display: flex; align-items: center; gap: 1rem; min-height: 5rem; padding: .75rem 1.125rem; border-radius: 1.25rem; border: 1px solid transparent; }
 .icon-list :is(strong, small) { display: block; }
-.icon-list strong { font-size: 1.25rem; font-weight: 300; }
-.icon-list small { margin-top: .125rem; font-size: .9375rem; font-weight: 300; line-height: 1.4; color: var(--on-dark-muted); }
-.icon-list .icon-tile { background: none; color: var(--gold); font-size: 1.5rem; }
-.icon-list [aria-selected="true"] { background: rgb(251 248 242 / .1); }
+.icon-list strong { font-weight: 400; }
+.icon-list small { font-weight: 300; line-height: 1.4; color: var(--ink-muted); margin-top: .0625rem; }
+.icon-list [aria-selected="true"] { background: var(--surface); border-color: var(--line); box-shadow: 0 12px 28px -16px rgb(36 23 15 / .3); }
+.icon-list [aria-selected="true"]::before { content: ""; position: absolute; left: -1px; top: 27%; height: 46%; border-left: 4px solid var(--maroon); border-radius: 4px; }
+.icon-list [aria-selected="true"] .icon-tile { background: var(--maroon); color: var(--onbrand); }
 
 .number-list { display: grid; gap: .625rem; }
 .number-list [role="tab"] { display: grid; gap: .125rem; min-height: 5.25rem; align-content: center; padding: .75rem 1.375rem; border-radius: 1.25rem; border: 1px solid var(--line); background: var(--surface); }
@@ -70,5 +71,6 @@
   .round:hover { background: var(--surface); }
   .pill-tabs [aria-selected="false"]:hover { color: var(--ink); background: var(--bg-cream); }
   .number-list [aria-selected="false"]:hover { border-color: var(--line-strong); }
-  .icon-list [aria-selected="false"]:hover { background: rgb(251 248 242 / .05); }
+  .icon-list [aria-selected="false"]:hover { background: var(--bg-cream); }
+  .icon-list [aria-selected="false"]:hover .icon-tile { background: var(--bg-cream-dark); }
 }
