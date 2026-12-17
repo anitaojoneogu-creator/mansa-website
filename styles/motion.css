@@ -27,6 +27,21 @@
 ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 180ms; }
 ::view-transition-old(.page) { animation: leave 180ms var(--ease-out) both; }
 
+/* ---------- Logos that scroll past ---------- */
+/* Without motion the copies go and the logos wrap, still. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-window { mask-image: none; }
+  .marquee-track { width: auto; }
+  .marquee .logo-list { flex-wrap: wrap; padding: 0; }
+  .marquee .logo-list[aria-hidden], .marquee > .round { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track { animation: marquee 40s linear infinite; }
+  .marquee[data-paused="true"] .marquee-track { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) { .marquee-window:hover .marquee-track { animation-play-state: paused; } }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
 /* ---------- Fades that are fine for everyone ---------- */
 .pair { animation: appear 300ms var(--ease-out); }
 

@@ -7,18 +7,36 @@ import { CUSTOMER_COUNT, LOGOS, STORIES } from '@/content/unverified';
 import { Picture } from './Screen';
 import { Eyebrow, Icon } from './ui';
 
-/** The logos of organizations that use Mansa. Each logo is drawn at the same height. */
-export function LogoList({ count }: { count?: number }) {
+/** The logos of organizations that use Mansa. Each logo is drawn at the same height. A copy for the marquee is hidden from screen readers. */
+export function LogoList({ count, copy }: { count?: number; copy?: boolean }) {
   return (
-    <ul className="logo-list" aria-label="Customers and partners">
+    <ul className="logo-list" {...(copy ? { 'aria-hidden': true } : { 'aria-label': 'Customers and partners' })}>
       {LOGOS.slice(0, count).map((l) => (
         <li key={l.name}>
           {/* A plain img: small logos, some SVG, shown as they are. */}
-          <img src={file(l.src)} alt={l.label ? '' : l.name} width={l.width} height={l.height} loading="lazy" data-icon={l.label || undefined} />
+          <img src={file(l.src)} alt={l.label || copy ? '' : l.name} width={l.width} height={l.height} loading="lazy" data-icon={l.label || undefined} />
           {l.label && <span>{l.name}</span>}
         </li>
       ))}
     </ul>
+  );
+}
+
+/**
+ * The logos scroll past in a loop. Four copies make two identical halves, so moving by half joins up without a jump, even on a wide screen.
+ * Hovering pauses it, and so does the button, which touch screens need. With reduced motion the logos stand still (motion.css).
+ */
+export function LogoMarquee() {
+  const [paused, setPaused] = useState(false);
+  return (
+    <div className="marquee" data-paused={paused}>
+      <div className="marquee-window">
+        <div className="marquee-track">
+          <LogoList /><LogoList copy /><LogoList copy /><LogoList copy />
+        </div>
+      </div>
+      <button type="button" className="round line" aria-label={paused ? 'Play the logos' : 'Pause the logos'} onClick={() => setPaused(!paused)}><Icon name={paused ? 'play' : 'pause'} /></button>
+    </div>
   );
 }
 
@@ -27,7 +45,7 @@ export function CustomerWall() {
     <section className="section alt" aria-labelledby="wall-title">
       <div className="wrap wall">
         <h2 id="wall-title"><b>{CUSTOMER_COUNT}</b> organizations across Africa trust Mansa</h2>
-        <LogoList />
+        <LogoMarquee />
       </div>
     </section>
   );

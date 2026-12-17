@@ -1,7 +1,7 @@
 import { Benchmarks } from '@/components/Benchmarks';
 import { BuiltWith } from '@/components/BuiltWith';
 import { Contact } from '@/components/Contact';
-import { CustomerProof, CustomerWall } from '@/components/Customers';
+import { CustomerWall } from '@/components/Customers';
 import { Hero } from '@/components/Hero';
 import { Industries } from '@/components/Industries';
 import { LanguageMixing } from '@/components/LanguageMixing';
@@ -21,7 +21,7 @@ export default function Home() {
       {/* "See Mansa in the real world" (components/SeeItInAction.tsx) is hidden for now. */}
       <LanguageMixing />
       <CustomerWall />
-      <CustomerProof />
+      {/* "Built for real-world results" (CustomerProof in components/Customers.tsx) is hidden for now. */}
       <BuiltWith />
       <Benchmarks />
       <Industries screens={['order', 'healthcare', 'balance', 'government', 'education'].map((name) => <div key={name} className="phone"><Play seconds={secondsOf(SCREENS[name], true)}><Screen {...SCREENS[name]} quick /></Play></div>)} />
