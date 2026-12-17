@@ -33,7 +33,7 @@ export function Stage({ id, name, steps, tone = 'paper', children }: StageProps)
   );
 }
 
-/** The four big lines on the Mansa AI page. Scrolling opens the next one; pressing one opens it too. */
+/** The four big lines on the Mansa Chat page. Scrolling opens the next one; pressing one opens it too. */
 export function Fluent({ label, items }: { label: string; items: readonly (readonly [title: string, text: string])[] }) {
   const [at, marks] = useStep();
   const list = useRef<HTMLDivElement>(null);

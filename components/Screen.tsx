@@ -14,8 +14,8 @@ import { Icon, type IconName, Phrase } from './ui';
 const typing = (text = '') => Math.min(1.4, 0.4 + text.length * 0.02);
 const reading = (text = '') => Math.min(1.8, 0.5 + text.length * 0.012);
 
-/** Is this a chat with Mansa AI or Mansa Agent? Then it has a message box, and replies have no bubble. */
-const isChat = (title: string, blocks: Block[]) => /^Mansa (AI|Agent)/.test(title) || blocks.some((b) => b.kind === 'bubble' && b.side === 'out' && !b.label);
+/** Is this a chat with Mansa Chat or Mansa Agent? Then it has a message box, and replies have no bubble. */
+const isChat = (title: string, blocks: Block[]) => /^Mansa (Chat|Agent)/.test(title) || blocks.some((b) => b.kind === 'bubble' && b.side === 'out' && !b.label);
 
 type Cue = { at: number; for: number; then?: number[] };
 
@@ -198,7 +198,7 @@ export function Blocks({ title = '', blocks, quick }: { title?: string; blocks: 
       {chat && (
         <div className="composer">
           <Icon name="plus" />
-          <p><span>{title.startsWith('Mansa AI') ? 'Ask Mansa' : 'Ask your agent'}</span>{blocks.map((b, i) => b.kind === 'bubble' && b.side === 'out' && <span key={i} className="typed" aria-hidden="true" style={styleOf(list[i], pace)}><Phrase lang={b.lang}>{b.text}</Phrase></span>)}</p>
+          <p><span>{title.startsWith('Mansa Chat') ? 'Ask Mansa' : 'Ask your agent'}</span>{blocks.map((b, i) => b.kind === 'bubble' && b.side === 'out' && <span key={i} className="typed" aria-hidden="true" style={styleOf(list[i], pace)}><Phrase lang={b.lang}>{b.text}</Phrase></span>)}</p>
           <Icon name="mic" />
           <i className="app-dark"><Icon name="up" /></i>
         </div>
@@ -207,9 +207,9 @@ export function Blocks({ title = '', blocks, quick }: { title?: string; blocks: 
   );
 }
 
-/** One screen of the app. Mansa AI shows the reply mode in its title bar; the others show their name. */
+/** One screen of the app. Mansa Chat shows the reply mode in its title bar; the others show their name. */
 export function Screen({ title, badge, live, look, blocks, quick }: ScreenData & { quick?: boolean }) {
-  const mode = title === 'Mansa AI' && badge;
+  const mode = title === 'Mansa Chat' && badge;
   return (
     <div className="screen" data-look={look}>
       <div className="screen-top">

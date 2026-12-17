@@ -16,8 +16,8 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   // Products
   '/products': { title: 'African language AI: chat, translate, transcribe' },
   '/products/mansa-ai': {
-    title: 'Mansa AI: chat assistant for African languages',
-    description: 'Chat in your language with Mansa AI. Ask in Yoruba, Hausa, Swahili or Pidgin, then translate, transcribe and listen, all in one conversation.',
+    title: 'Mansa Chat: AI chat assistant for African languages',
+    description: 'Chat in your language with Mansa Chat. Ask in Yoruba, Hausa, Swahili or Pidgin, then translate, transcribe and listen, all in one conversation.',
   },
   '/products/mansa-agent': {
     title: 'Mansa Agent: an AI agent that works in your language',
@@ -32,7 +32,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     title: 'Mansa Transcribe: speech to text for African languages',
     description: `Upload audio and get clear, readable text in seconds, in ${LANGS} and accents, including recordings where people switch languages.`,
   },
-  '/products/text-to-speech': { title: 'Mansa Text to Speech: natural African voices' },
+  '/products/text-to-speech': { title: 'Mansa TTS: text to speech in natural African voices' },
   '/products/voice-agents': {
     title: 'Mansa Voice Agents: AI phone agents in local languages',
     description: 'AI phone agents that speak your customers’ languages, day and night. They reply in the caller’s language, handle routine calls and hand off to a person.',
@@ -61,7 +61,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   },
   '/enterprise/contact-sales': {
     title: 'Contact sales',
-    description: 'Tell us how you want to use Mansa and we will help you choose the right setup, from Mansa for Teams and Enterprise to Voice Agents and the API.',
+    description: 'Tell us how you want to use Mansa and we will help you choose the right setup, from Mansa for Teams and Enterprise to Mansa Voice Agents and the API.',
   },
   '/pricing': { title: 'Mansa pricing: free and paid plans' },
   '/pricing/enterprise': { title: 'Mansa pricing for Teams and Enterprise' },
@@ -130,11 +130,11 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     description: 'Ask in one language, read the answer in another. How Reply in Auto works in Mansa, and how to choose the language Mansa answers in.',
   },
   '/resources/blog/five-ways-clinics-use-mansa': {
-    description: 'Five ways health teams use Mansa Interpret and Transcribe to talk with patients in their own language, from the bedside to consultation notes.',
+    description: 'Five ways health teams use Mansa Interpret and Mansa Transcribe to talk with patients in their own language, from the bedside to consultation notes.',
   },
   '/resources/guides/mansa-api': {
     title: 'Building with the Mansa API: a developer guide',
-    description: 'The Mansa API gives you Chat, Translate, Transcribe and Text to Speech endpoints. Make your first request, pick an endpoint and go to production.',
+    description: 'The Mansa API gives you Chat, Translate, Transcribe and TTS endpoints. Make your first request, pick an endpoint and go to production.',
   },
   '/resources/guides/transcribing-recordings': {
     description: 'Turn interviews and field recordings in African languages into text you can read, search and share. Get consent, upload, clean up and translate.',
@@ -148,7 +148,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   '/enterprise/customers/nile-learning': { title: 'How Nile Learning gives students homework help in Swahili' },
   '/resources/events/building-with-the-mansa-api': { title: 'Building with the Mansa API: workshop recording' },
   '/resources/events/getting-started-with-mansa': {
-    description: 'A live, hands-on introduction to Mansa: set up an account, try Mansa AI in your language, translate a document and make a voice note.',
+    description: 'A live, hands-on introduction to Mansa: set up an account, try Mansa Chat in your language, translate a document and make a voice note.',
   },
   '/resources/events/reply-in-auto': {
     description: 'A short video on how Mansa picks the reply language when you mix languages, and how to choose the language it answers in.',

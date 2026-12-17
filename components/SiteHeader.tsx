@@ -1,6 +1,6 @@
 'use client';
 
-import { type MouseEvent, useEffect, useRef, useState } from 'react';
+import { Fragment, type MouseEvent, useEffect, useRef, useState } from 'react';
 import { DARK_HEADER, LINKS, MENUS, NAV_LINKS } from '@/content/site';
 import { usePath } from '@/hooks/usePath';
 import { ButtonLink, Go, Icon, Logo } from './ui';
@@ -70,7 +70,8 @@ export function SiteHeader() {
 
         <nav className="nav" id="nav" aria-label="Main" data-open={navOpen} onClick={(e) => { if ((e.target as Element).closest('a')) closeAll(); }}>
           {MENUS.map((menu) => (
-            <div className="nav-item" key={menu.label}>
+            <Fragment key={menu.label}>
+            <div className="nav-item">
               <button className="nav-trigger" type="button" aria-expanded={open === menu.label} aria-controls={`menu-${menu.label}`} onClick={onTrigger(menu.label)}
                 onPointerEnter={(e) => { if (e.pointerType === 'mouse' && open && open !== menu.label && !navOpen) { setInstant(true); show(menu.label, e.currentTarget); } }}>
                 {menu.label} <Icon name="down" />
@@ -89,8 +90,9 @@ export function SiteHeader() {
                 <div className="mega-foot"><strong>{menu.note}</strong>{menu.actions.map((a) => <ButtonLink key={a.label} href={a.href} variant="outline" size="sm">{a.label}</ButtonLink>)}</div>
               </div>
             </div>
+            {NAV_LINKS.filter((l) => l.after === menu.label).map((l) => <div className="nav-item" key={l.label}><Go className="nav-trigger" href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</Go></div>)}
+            </Fragment>
           ))}
-          {NAV_LINKS.map((l) => <div className="nav-item" key={l.label}><Go className="nav-trigger" href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</Go></div>)}
           <div className="nav-extra"><ButtonLink href={LINKS.app} variant="outline">Log in</ButtonLink><ButtonLink href={LINKS.sales} variant="outline">Contact sales</ButtonLink></div>
         </nav>
 

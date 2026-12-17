@@ -45,7 +45,7 @@ export function LanguageMixing() {
           <article className="card b-speech">
             <Eyebrow>03 · Speech</Eyebrow>
             <h3>Speaks back, out loud</h3>
-            <p>Text to Speech and Interpret reply in the listener’s own language.</p>
+            <p>Mansa TTS and Mansa Interpret reply in the listener’s own language.</p>
             <Go className="mini" href="/products/text-to-speech"><i className="disc"><Icon name="speaker" /></i><span><span className="label">Text to speech</span><strong>African voice generation</strong></span><Icon name="arrow" /></Go>
           </article>
 

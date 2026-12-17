@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { file } from '@/content/site';
-import { appTitle, FILMS } from '@/content/products';
+import { FILMS } from '@/content/products';
 import { usePlayer } from '@/hooks/usePlayer';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { Screen, secondsOf } from './Screen';
@@ -19,7 +19,7 @@ export function SeeItInAction() {
   const box = useRef<HTMLDivElement>(null);
   const product = FILMS.find((p) => p.id === id)!;
   const { film } = product;
-  const screen = { title: appTitle(product), badge: product.badge, live: product.live, blocks: product.screen };
+  const screen = { title: product.name, badge: product.badge, live: product.live, blocks: product.screen };
   const length = Math.round(secondsOf(screen) + 2.5) * 1000; // time to read the answer
   const { elapsed, playing, running, setPlaying, seek, idle } = usePlayer(box, length, () => {
     setTurn((t) => t + 1);

@@ -13,7 +13,7 @@ export const PRICING_TABS: [name: string, href: string][] = [['Individual', '/pr
 
 export type Tier = { icon: IconName; name: string; about: string; price: string; action: string; lead?: string; points: string[]; best?: boolean };
 export const TIERS: Tier[] = [
-  { icon: 'chat', name: 'Free', about: 'Forever free', price: '$0', action: 'Get started', points: ['Mansa Chat', 'Mansa Tools: Translate, Transcribe and Text to Speech', 'Monthly credits for Chat and Tools', 'Pay as you go when credits run out'] },
+  { icon: 'chat', name: 'Free', about: 'Forever free', price: '$0', action: 'Get started', points: ['Mansa Chat', 'Mansa Tools: Translate, Transcribe and TTS', 'Monthly credits for Chat and Tools', 'Pay as you go when credits run out'] },
   { icon: 'spark', name: 'Plus', about: 'For everyday productivity', price: '$12', action: 'Get Plus', lead: 'Everything in Free, plus:', points: ['More monthly credits than Free', 'Mansa Agent for quick answers and actions', 'More included Mansa Tools usage', '3 active automations', '1 GB agent workspace'] },
   { icon: 'star', name: 'Pro', about: 'For power users and teams', price: '$35', action: 'Get Pro', lead: 'Everything in Plus, plus:', points: ['More monthly credits than Plus', 'Mansa Agent with deep research', 'Even more included Tools usage', 'Delegation', '15 active automations', '3 GB agent workspace'], best: true },
   { icon: 'layers', name: 'Max', about: 'For heavy, high-volume use', price: '$100', action: 'Get Max', lead: 'Everything in Pro, plus:', points: ['More monthly credits than Pro', 'Highest included Tools usage', '50 active automations', '8 GB agent workspace', 'Highest usage limits on Chat and Agent'] },
@@ -25,7 +25,7 @@ export const COMPARE: { group: string; rows: [name: string, ...values: (string |
     group: 'Features and capabilities',
     rows: [
       ['Mansa Chat', true, true, true, true],
-      ['Mansa Tools: Translate, Transcribe and Text to Speech', true, true, true, true],
+      ['Mansa Tools: Translate, Transcribe and TTS', true, true, true, true],
       ['Mansa Agent', false, 'Quick answers', 'Deep research', 'Deep research'],
       ['Delegation', false, false, true, true],
       ['Active automations', false, '3', '15', '50'],
@@ -47,10 +47,10 @@ export const INDIVIDUAL: Page = {
   sections: [
     { kind: 'custom', name: 'tiers' },
     {
-      kind: 'split', id: 'credits', tone: 'cream', label: 'Mansa Credits', title: 'One balance for everything you do', text: 'Every plan includes monthly credits for Chat, Agent and the Mansa Tools. When they run out, you can keep going and pay as you go.',
+      kind: 'split', id: 'credits', tone: 'cream', label: 'Mansa Credits', title: 'One balance for everything you do', text: 'Every plan includes monthly credits for Mansa Chat, Mansa Agent and the Mansa Tools. When they run out, you can keep going and pay as you go.',
       items: [
         { title: 'Included every month', text: 'Your plan adds credits at the start of each billing cycle.' },
-        { title: 'Shared across products', text: 'Use credits for Chat, Agent, Translate, Transcribe and Speech.' },
+        { title: 'Shared across products', text: 'Use credits for Mansa Chat, Mansa Agent, Mansa Translate, Mansa Transcribe and Mansa TTS.' },
         { title: 'Pay as you go', text: 'Top up when you need more, at the rates on the API tab.' },
       ],
     },
@@ -62,7 +62,7 @@ export const INDIVIDUAL: Page = {
         ['What happens when I run out of monthly credits?', 'You can pay as you go from a topped-up balance, move to a larger plan, or wait for next month’s credits.'],
         ['Can I change my plan at any time?', 'Yes. You can move up or down from your account settings.'],
         ['Do you offer custom pricing for large teams?', 'Yes. Teams start from $35 per person, and Enterprise has custom pricing. Contact sales to talk it through.'],
-        ['Is Translate, Transcribe and Speech usage included in my plan?', 'Each plan includes some Tools usage, and larger plans include more. Beyond that, these tools are paid from your Mansa Credits.'],
+        ['Is Mansa Translate, Mansa Transcribe and Mansa TTS usage included in my plan?', 'Each plan includes some Tools usage, and larger plans include more. Beyond that, these tools are paid from your Mansa Credits.'],
         ['Do unused credits roll over?', 'Monthly credits are added at the start of each billing cycle and are meant to be used in that cycle. Your account shows what you have left and when it renews.'],
         ['How is API usage billed versus my plan credits?', 'Your plan covers the Mansa app. API usage is billed separately, by usage, from your Mansa Credits balance.'],
       ],
@@ -73,9 +73,9 @@ export const INDIVIDUAL: Page = {
 
 export const TOKENS: [name: string, price: string][] = [['Input', '$0.40'], ['Output', '$1.60'], ['Cached input', '$0.10']];
 export const RATES: [name: string, about: string, price: string, unit: string][] = [
-  ['Translate', 'Text, documents and batches', '$1.50', 'per 1M characters'],
-  ['Transcribe', 'Speech to text', '$0.006', 'per audio minute'],
-  ['Text to Speech', 'Natural speech', '$12.00', 'per 1M characters'],
+  ['Mansa Translate', 'Text, documents and batches', '$1.50', 'per 1M characters'],
+  ['Mansa Transcribe', 'Speech to text', '$0.006', 'per audio minute'],
+  ['Mansa TTS', 'Natural speech', '$12.00', 'per 1M characters'],
   ['Web search', 'Search from your app', '$5.00', 'per 1,000 searches'],
   ['Web fetch', 'Read web pages', '$1.00', 'per 1,000 requests'],
 ];
@@ -102,7 +102,7 @@ export const API_PRICING: Page = {
 };
 
 export const ORGANIZATIONS: Plan[] = [
-  { name: 'Teams', about: 'For teams that work across languages', price: 'From $35 / person', action: { label: 'Get Teams', href: LINKS.sales }, points: ['Pro or Max for each person who needs it', 'Mansa Agent with deep research and delegation', 'Translate, Transcribe and Text to Speech paid from Mansa Credits', 'Help choosing the right plan for your team'] },
+  { name: 'Teams', about: 'For teams that work across languages', price: 'From $35 / person', action: { label: 'Get Teams', href: LINKS.sales }, points: ['Pro or Max for each person who needs it', 'Mansa Agent with deep research and delegation', 'Mansa Translate, Mansa Transcribe and Mansa TTS paid from Mansa Credits', 'Help choosing the right plan for your team'] },
   { name: 'Enterprise', about: 'For organizations at scale', price: 'Custom pricing', action: SALES, points: ['Onboarding support', 'Custom rate limits and invoicing', 'Dedicated language work', 'Help with deployment'], dark: true },
 ];
 

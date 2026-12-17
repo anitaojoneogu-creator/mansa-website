@@ -4,7 +4,7 @@ import type { Example, Page } from '../types';
 // The four capability pages. The Figma has the FAQ questions but not the answers. CONFIRM the answers about plans and privacy before launch.
 
 const ALL = `${LANGUAGE_COUNT} African languages and accents`;
-const TRY = { label: 'Try Mansa AI', href: LINKS.app };
+const TRY = { label: 'Try Mansa Chat', href: LINKS.app };
 const crumbs = (name: string) => [{ label: 'Products', href: '/products' }, { label: 'Capabilities', href: '' }, { label: name, href: '' }];
 
 export const DEPTHS: (Example & { name: string })[] = [
@@ -17,7 +17,7 @@ export const CAPABILITIES: Record<string, Page> = {
   'answer-modes': {
     title: 'Answer modes', description: 'Get a quick reply, a balanced answer or a thorough one. Switch modes any time in the same chat.', crumbs: crumbs('Answer modes'),
     sections: [
-      { kind: 'hero', big: true, label: 'Answer modes', title: 'Choose how Mansa answers', text: 'Get a quick reply, a balanced answer or a thorough one. Switch modes any time in the same chat.', actions: [{ label: 'Try answer modes', href: LINKS.app }], media: { screen: 'budget-balanced', photo: 'orb' } },
+      { kind: 'hero', big: true, label: 'Answer modes', title: 'Choose how Mansa answers', text: 'Get a quick reply, a balanced answer or a thorough one. Switch modes any time in the same chat.', actions: [{ label: 'Try answer modes', href: LINKS.app }], media: { screen: 'budget-balanced', photo: 'savanna' } },
       { kind: 'custom', name: 'depth' },
       {
         kind: 'list', icon: 'spark', center: true, title: 'How it works',
@@ -52,11 +52,11 @@ export const CAPABILITIES: Record<string, Page> = {
     ],
   },
   'file-and-image-upload': {
-    title: 'File and image upload', description: 'Attach a document, a photo or a spreadsheet in Mansa AI or Mansa Agent and ask about it in your language.', crumbs: crumbs('File and image upload'),
+    title: 'File and image upload', description: 'Attach a document, a photo or a spreadsheet in Mansa Chat or Mansa Agent and ask about it in your language.', crumbs: crumbs('File and image upload'),
     sections: [
-      { kind: 'hero', big: true, label: 'File and image upload', title: 'Bring your files into the conversation', text: 'Attach a document, a photo or a spreadsheet in Mansa AI or Mansa Agent and ask about it in your language. Summaries, translations and answers come back in the language you choose.', actions: [TRY, { label: 'See examples', href: '#examples' }], media: { screen: 'contract', photo: 'lantern' } },
+      { kind: 'hero', big: true, label: 'File and image upload', title: 'Bring your files into the conversation', text: 'Attach a document, a photo or a spreadsheet in Mansa Chat or Mansa Agent and ask about it in your language. Summaries, translations and answers come back in the language you choose.', actions: [TRY, { label: 'See examples', href: '#examples' }], media: { screen: 'contract', photo: 'meadow' } },
       {
-        kind: 'features', label: 'What you can bring', title: 'Documents, sheets and photos, in one chat', text: 'Works in Mansa AI and Mansa Agent. Documents, spreadsheets and images up to 50 MB per file.', columns: 4, look: 'rule',
+        kind: 'features', label: 'What you can bring', title: 'Documents, sheets and photos, in one chat', text: 'Works in Mansa Chat and Mansa Agent. Documents, spreadsheets and images up to 50 MB per file.', columns: 4, look: 'rule',
         items: [
           { icon: 'file', title: 'Documents', text: 'Letters, contracts, reports and forms. Ask for a summary, a translation or the key dates.' },
           { icon: 'sheet', title: 'Spreadsheets', text: 'Price lists, budgets and records. Ask what changed, what stands out or what to do next.' },
@@ -67,7 +67,7 @@ export const CAPABILITIES: Record<string, Page> = {
       {
         kind: 'split', tone: 'cream', title: 'How it works',
         items: [
-          { title: 'Attach', text: 'Add a file or photo up to 50 MB in Mansa AI or Mansa Agent, from your phone or computer.' },
+          { title: 'Attach', text: 'Add a file or photo up to 50 MB in Mansa Chat or Mansa Agent, from your phone or computer.' },
           { title: 'Ask in your language', text: 'Write or speak your question in any language you use, or mix two.' },
           { title: 'Pick the reply language', text: 'Reply in Auto answers in your language, or choose one for everyone reading.' },
           { title: 'Keep working', text: 'Translate the result, turn it into a voice note, or hand the task to Mansa Agent.' },

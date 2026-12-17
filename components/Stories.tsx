@@ -31,7 +31,7 @@ function Passing({ section }: Told) {
   );
 }
 
-/** Mansa AI: each kind of work lands on top of the last, like one long conversation. */
+/** Mansa Chat: each kind of work lands on top of the last, like one long conversation. */
 function Deck({ section }: Told) {
   const { items, kind: _, ...head } = section as Extract<Section, { kind: 'tabs' }>;
   return (
@@ -46,7 +46,7 @@ function Deck({ section }: Told) {
   );
 }
 
-/** Translate: from left to right, the way a translation goes. */
+/** Mansa Translate: from left to right, the way a translation goes. */
 function Journey({ section }: Told) {
   const { items, kind: _, ...head } = section as Extract<Section, { kind: 'media' }>;
   return (
@@ -60,7 +60,7 @@ function Journey({ section }: Told) {
   );
 }
 
-/** Transcribe: scrolling plays the recording, and each kind of recording lights up as the sound reaches it. */
+/** Mansa Transcribe: scrolling plays the recording, and each kind of recording lights up as the sound reaches it. */
 function Listening({ section }: Told) {
   const { items, media, kind: _, ...head } = section as Extract<Section, { kind: 'split' }>;
   return (
@@ -76,7 +76,7 @@ function Listening({ section }: Told) {
   );
 }
 
-/** Transcribe: the recording moves along a line, one stop at a time. */
+/** Mansa Transcribe: the recording moves along a line, one stop at a time. */
 function Stops({ section }: Told) {
   const { items, kind: _, tone, id, ...head } = section as Extract<Section, { kind: 'tabs' }>;
   return (
@@ -89,7 +89,7 @@ function Stops({ section }: Told) {
   );
 }
 
-/** Voice Agents: the phone rings, and the controls you keep land around the call. */
+/** Mansa Voice Agents: the phone rings, and the controls you keep land around the call. */
 function Ringing({ section }: Told) {
   const { items, media, kind: _, ...head } = section as Extract<Section, { kind: 'split' }>;
   return (
@@ -114,7 +114,7 @@ export function StoryView({ name, section }: { name: StoryName; section: Section
 
 /* ---------- Drawn by their own page ---------- */
 
-/** Interpret: two people on two sides come together, and become one screen. */
+/** Mansa Interpret: two people on two sides come together, and become one screen. */
 export function Meeting() {
   const { top, bottom } = SCREENS.interpret.blocks[0] as Extract<(typeof SCREENS)[string]['blocks'][number], { kind: 'cards' }>;
   return (
@@ -133,20 +133,20 @@ export function Meeting() {
   );
 }
 
-/** Interpret: the whole window becomes the place, and the place changes as you scroll. */
+/** Mansa Interpret: the whole window becomes the place, and the place changes as you scroll. */
 export function Places() {
   return (
     <Stage name="places" steps={PLACES.length} tone="dark">
       <div className="place-photos" aria-hidden="true">{PLACES.map((p, i) => <div key={p.title} style={place(i)}><Picture name={`photo-${p.photo}`} sizes="100vw" /></div>)}</div>
       <div className="wrap">
-        <div className="head"><span className="tag-soft">Built for real places</span><h2>Made for loud, busy, real places.</h2><p className="lead">Interpret keeps up with background noise, people talking over each other and quick changes of speaker.</p></div>
+        <div className="head"><span className="tag-soft">Built for real places</span><h2>Made for loud, busy, real places.</h2><p className="lead">Mansa Interpret keeps up with background noise, people talking over each other and quick changes of speaker.</p></div>
         <ol>{PLACES.map((p, i) => <li key={p.title} style={place(i)}><div className="stop"><h3>{p.title}</h3><p>{p.text}</p></div><div className="shot"><Scene screen={p.screen} photo={p.photo} /></div></li>)}</ol>
       </div>
     </Stage>
   );
 }
 
-/** Text to Speech: five voices take turns, and each word lights up as it's said. */
+/** Mansa TTS: five voices take turns, and each word lights up as it's said. */
 export function Samples() {
   return (
     <section className="section sec story voices" data-tone="cream">
@@ -154,7 +154,7 @@ export function Samples() {
         <div className="wrap">
           <div className="head" data-center="true">
             <h2>Clear, natural speech in African accents and dialects</h2>
-            <p className="lead">Mansa Text to Speech is trained on African languages, so names, tones and everyday phrases sound the way they should.</p>
+            <p className="lead">Mansa TTS is trained on African languages, so names, tones and everyday phrases sound the way they should.</p>
           </div>
           <ul className="voice-list">
             {VOICES.map((v, i) => (

@@ -16,7 +16,7 @@ import { ButtonLink, Go, Icon, TextLink } from './ui';
 export function OverviewHero() {
   return (
     <section className="hero-page on-photo reach-hero" data-tone="dark">
-      <Picture name="photo-orb" sizes="100vw" first />
+      <Picture name="photo-savanna" sizes="100vw" first />
       <div className="wrap">
         <h1>AI for every language</h1>
         <p className="lead">Understand. Build. Work in your language.</p>
@@ -46,7 +46,7 @@ export function PlansBand() {
     <section className="section sec" data-tone="paper">
       <div className="wrap">
         <div className="band" data-tone="dark">
-          <div><h2>Plans for every team</h2><p>Start with Pro or Max for the people who need Mansa Agent, and pay for Translate, Transcribe and Text to Speech from Mansa Credits. Talk to us about custom pricing for large teams.</p></div>
+          <div><h2>Plans for every team</h2><p>Start with Pro or Max for the people who need Mansa Agent, and pay for Mansa Translate, Mansa Transcribe and Mansa TTS from Mansa Credits. Talk to us about custom pricing for large teams.</p></div>
           <div className="cta-row"><ButtonLink href="/pricing/enterprise" variant="light">See pricing</ButtonLink><ButtonLink href={LINKS.sales} variant="quiet">Contact sales</ButtonLink></div>
         </div>
       </div>
@@ -84,7 +84,7 @@ export function EnterpriseHero() {
       <div className="wrap">
         <p className="mono">Mansa for Enterprise</p>
         <h1>Work in every language you serve</h1>
-        <p className="lead">Give every team Mansa AI, Agent, Interpret and Voice Agents, with the controls, privacy and support an enterprise needs.</p>
+        <p className="lead">Give every team Mansa Chat, Mansa Agent, Mansa Interpret and Mansa Voice Agents, with the controls, privacy and support an enterprise needs.</p>
         <div className="cta-row"><ButtonLink href={LINKS.sales}>Get Enterprise plan</ButtonLink><ButtonLink href="/enterprise/teams" variant="ghost">See Mansa for Teams</ButtonLink></div>
       </div>
     </section>

@@ -3,15 +3,15 @@ import type { Block } from './types';
 
 export type Product = {
   id: string;
-  name: string; // used inside product screens
-  short: string; // used in tabs and lists
+  name: string; // the product's full name, used everywhere there is room
+  short: string; // only for tight UI: the pill tabs and the app's side menu
   icon: IconName;
   href: string;
   cta: string;
   line: string; // "Built with Mansa"
   api?: string; // "Platform highlights"
   step?: string; // "Every way to work"
-  badge?: string; // a small line under the app's title bar. Mansa AI shows it as the reply mode
+  badge?: string; // a small line under the app's title bar. Mansa Chat shows it as the reply mode
   live?: boolean;
   screen: Block[];
   phone?: Block[]; // only when the phone shows something different from the screen
@@ -27,14 +27,14 @@ export type Product = {
 // The words come from the Figma product pages. A native speaker should check every phrase before launch.
 export const PRODUCTS: Product[] = [
   {
-    id: 'ai', name: 'Mansa AI', short: 'Mansa AI', icon: 'chat', href: '/products/mansa-ai', cta: 'Try Mansa AI',
+    id: 'ai', name: 'Mansa Chat', short: 'Chat', icon: 'chat', href: '/products/mansa-ai', cta: 'Try Mansa Chat',
     line: 'Ask, write and learn in African languages.',
     api: 'Ask, write and reason in African languages.',
     step: 'Answers, writing and learning in your language.',
     badge: 'Reply in Auto',
     screen: [
       { kind: 'bubble', side: 'out', text: 'Abeg, explain wetin inflation mean for my small shop.', lang: 'pcm' },
-      { kind: 'bubble', side: 'in', label: 'Mansa AI · Pidgin', text: 'Inflation mean say prices dey go up over time. For your shop, e mean say you go need more money to buy the same stock, so check your prices every month.', lang: 'pcm' },
+      { kind: 'bubble', side: 'in', label: 'Mansa Chat · Pidgin', text: 'Inflation mean say prices dey go up over time. For your shop, e mean say you go need more money to buy the same stock, so check your prices every month.', lang: 'pcm' },
     ],
     phone: [
       { kind: 'bubble', side: 'out', text: 'Báwo ni mo ṣe lè kọ lẹ́tà ìkíni?', lang: 'yo' },
@@ -54,7 +54,7 @@ export const PRODUCTS: Product[] = [
     },
   },
   {
-    id: 'agent', name: 'Mansa Agent', short: 'Mansa Agent', icon: 'bot', href: '/products/mansa-agent', cta: 'Try Mansa Agent',
+    id: 'agent', name: 'Mansa Agent', short: 'Agent', icon: 'bot', href: '/products/mansa-agent', cta: 'Try Mansa Agent',
     line: 'Research, email, calendar and automations.',
     badge: 'Running',
     screen: [
@@ -65,7 +65,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    id: 'interpret', name: 'Mansa Interpret', short: 'Interpret', icon: 'mic', href: '/products/interpret', cta: 'Try Interpret',
+    id: 'interpret', name: 'Mansa Interpret', short: 'Interpret', icon: 'mic', href: '/products/interpret', cta: 'Try Mansa Interpret',
     line: 'Two people, two languages, out loud.',
     api: 'Real-time, out-loud interpretation between two people.',
     step: 'Talk across languages, out loud.',
@@ -78,7 +78,7 @@ export const PRODUCTS: Product[] = [
     film: { image: '/img/photo-portrait.webp', place: 'Kano, Nigeria', title: 'Language mixing', text: 'One conversation moving naturally between Hausa and English.' },
   },
   {
-    id: 'translate', name: 'Mansa Translate', short: 'Translate', icon: 'translate', href: '/products/translate', cta: 'Try Translate',
+    id: 'translate', name: 'Mansa Translate', short: 'Translate', icon: 'translate', href: '/products/translate', cta: 'Try Mansa Translate',
     line: 'Meaning, tone and context carried across.',
     api: 'Context-aware translation between African languages and English.',
     step: 'Meaning and tone carried across.',
@@ -101,7 +101,7 @@ export const PRODUCTS: Product[] = [
     },
   },
   {
-    id: 'transcribe', name: 'Mansa Transcribe', short: 'Transcribe', icon: 'wave', href: '/products/transcribe', cta: 'Try Transcribe',
+    id: 'transcribe', name: 'Mansa Transcribe', short: 'Transcribe', icon: 'wave', href: '/products/transcribe', cta: 'Try Mansa Transcribe',
     line: 'Recordings and live speech turned into text.',
     api: 'Accurate text from recordings and live speech.',
     step: 'Speech turned into searchable text.',
@@ -129,7 +129,7 @@ export const PRODUCTS: Product[] = [
     },
   },
   {
-    id: 'speech', name: 'Mansa Text to Speech', short: 'Text to Speech', icon: 'speaker', href: '/products/text-to-speech', cta: 'Try Text to Speech',
+    id: 'speech', name: 'Mansa TTS', short: 'TTS', icon: 'speaker', href: '/products/text-to-speech', cta: 'Try Mansa TTS',
     line: 'Natural voices in the listener’s language.',
     api: 'Natural voices that speak the listener’s language.',
     step: 'Words read aloud in local voices.',
@@ -138,7 +138,7 @@ export const PRODUCTS: Product[] = [
       top: { label: 'Text', language: 'Yoruba', text: 'Ẹ káàárọ̀! Ẹ kú àbọ̀ sí ìpàdé wa lónìí. A ó bẹ̀rẹ̀ ní agogo mẹ́wàá ààrọ̀.', lang: 'yo', note: 'Good morning! Welcome to today’s meeting. We will start at ten o’clock.' },
       bottom: { label: 'Audio', audio: '0:08' },
     }],
-    film: { image: '/img/photo-lantern.webp', place: 'Lagos, Nigeria', title: 'Read aloud, naturally', text: 'A meeting notice in Yoruba, in a Lagos accent.' },
+    film: { image: '/img/photo-meadow.webp', place: 'Lagos, Nigeria', title: 'Read aloud, naturally', text: 'A meeting notice in Yoruba, in a Lagos accent.' },
     demo: {
       status: 'Generating a voice', signal: ['Text', 'Yoruba'],
       facts: ['Yoruba text', 'Typed message', 'Keeps the tone marks', 'Save it as a voice note'],
@@ -150,7 +150,7 @@ export const PRODUCTS: Product[] = [
     },
   },
   {
-    id: 'voice', name: 'Mansa Voice Agents', short: 'Voice Agents', icon: 'globe', href: '/products/voice-agents', cta: 'Try Voice Agents',
+    id: 'voice', name: 'Mansa Voice Agents', short: 'Voice Agents', icon: 'globe', href: '/products/voice-agents', cta: 'Try Mansa Voice Agents',
     line: 'Phone and voice assistants that answer in local languages.',
     api: 'Phone and voice assistants that answer in local languages.',
     step: 'Calls answered in the caller’s language.',
@@ -172,9 +172,6 @@ export const PRODUCTS: Product[] = [
     },
   },
 ];
-
-/** What the app writes in its title bar. */
-export const appTitle = ({ id, name, short }: Product) => ({ translate: short, transcribe: short, speech: 'Mansa TTS' })[id] ?? name;
 
 const pick = (ids: string[]) => ids.map((id) => PRODUCTS.find((p) => p.id === id)!);
 type With<K extends keyof Product> = Product & Required<Pick<Product, K>>;

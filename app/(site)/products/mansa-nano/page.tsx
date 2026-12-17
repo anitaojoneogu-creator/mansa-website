@@ -15,13 +15,13 @@ export default function Page() {
       <Schema path="/products/mansa-nano" />
       <Crumbs items={[{ label: 'Products', href: '/products' }, { label: 'Mansa Nano', href: '' }]} />
       <section className="nano on-photo" data-tone="dark">
-        <Picture name="photo-lantern" sizes="100vw" first />
+        <Picture name="photo-meadow" sizes="100vw" first />
         <div className="wrap">
           <span className="tag-soft">Coming soon</span>
           <h1>Mansa Nano</h1>
           <p className="lead">{text} Join the list and we will tell you when it is ready.</p>
           <MailForm bar id="nano" subject="Mansa Nano waiting list" fields={[EMAIL]} button="Notify me" />
-          <TextLink href="/products/mansa-ai">Back to Mansa AI</TextLink>
+          <TextLink href="/products/mansa-ai">Back to Mansa Chat</TextLink>
         </div>
       </section>
       <Shrinking />

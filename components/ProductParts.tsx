@@ -22,8 +22,8 @@ import { VideoCard } from './Videos';
 // Parts that only one product page uses. The words are in content/pages/products.ts. Mansa Agent has its own file, Agent.tsx.
 
 const FACE: ScreenData = { title: 'Mansa Interpret', blocks: [{ kind: 'face', top: { language: 'Swahili', text: 'Ninaweza kukusaidia kupata dawa hii?', lang: 'sw' }, bottom: { language: 'English', text: 'Can I help you find this medicine?' } }] };
-const ORDER: ScreenData = { title: 'Translate', blocks: [{ kind: 'cards', top: { label: 'From', language: 'English', text: 'Your order has been shipped and will arrive on Friday.' }, bottom: { label: 'To', language: 'Yoruba', text: 'A ti fi ẹrù yín ránṣẹ́, yóò sì dé ní ọjọ́ Ẹtì.', lang: 'yo' } }, { kind: 'tags', items: ['Listen', 'Copy', 'Export'] }] };
-const CHAT: ScreenData = { title: 'Mansa AI', blocks: PRODUCTS.find((p) => p.id === 'ai')!.phone! };
+const ORDER: ScreenData = { title: 'Mansa Translate', blocks: [{ kind: 'cards', top: { label: 'From', language: 'English', text: 'Your order has been shipped and will arrive on Friday.' }, bottom: { label: 'To', language: 'Yoruba', text: 'A ti fi ẹrù yín ránṣẹ́, yóò sì dé ní ọjọ́ Ẹtì.', lang: 'yo' } }, { kind: 'tags', items: ['Listen', 'Copy', 'Export'] }] };
+const CHAT: ScreenData = { title: 'Mansa Chat', blocks: PRODUCTS.find((p) => p.id === 'ai')!.phone! };
 const CALL: ScreenData = { title: 'Call', blocks: [
   { kind: 'bubble', side: 'in', label: 'Caller', text: 'Ina so in san inda odata take.', lang: 'ha', note: 'I want to know where my order is.' },
   { kind: 'bubble', side: 'out', label: 'Agent', text: 'Odarku tana hanya, za ta isa gobe da safe.', lang: 'ha', note: 'Your order is on the way and will arrive tomorrow morning.' },
@@ -69,7 +69,7 @@ export function Voices() {
   );
 }
 
-/* ---------- Mansa AI ---------- */
+/* ---------- Mansa Chat ---------- */
 
 export function AiHero() {
   return (
@@ -78,7 +78,7 @@ export function AiHero() {
       <div className="wrap">
         <h1>AI for every African language</h1>
         <p className="lead">Chat in your language. Translate, transcribe and listen, all in one conversation.</p>
-        <a className="prompt-link" href={LINKS.app}><span className="sr-only">Try Mansa AI. For example: </span>{AI.prompt}<i><Icon name="arrow" /></i></a>
+        <a className="prompt-link" href={LINKS.app}><span className="sr-only">Try Mansa Chat. For example: </span>{AI.prompt}<i><Icon name="arrow" /></i></a>
         <div className="floating">
           <div className="adrift" aria-hidden="true">{(['hands', 'night', 'market'] as const).map((photo) => <div key={photo}><Picture name={`photo-${photo}`} sizes="20rem" /></div>)}</div>
           <div className="ai-window"><PlayWindow data={CHAT} at={0} first /></div>
@@ -128,7 +128,7 @@ export function Trusted() {
   );
 }
 
-/* ---------- Interpret ---------- */
+/* ---------- Mansa Interpret ---------- */
 
 export function InterpretHero() {
   return (
@@ -164,7 +164,7 @@ export function Bento() {
   );
 }
 
-/* ---------- Translate ---------- */
+/* ---------- Mansa Translate ---------- */
 
 export function TranslateHero() {
   return (
@@ -216,17 +216,17 @@ export function GrassCta() {
   );
 }
 
-/* ---------- Text to Speech ---------- */
+/* ---------- Mansa TTS ---------- */
 
 export function SpeechHero() {
   return (
     <section className="hero-page speech-hero">
       <div className="wrap">
         <div className="head" data-center="true">
-          <p className="mono">Mansa Text to Speech</p>
+          <p className="mono">Mansa TTS</p>
           <h1 className="h1-page">Natural text to speech, built for Africa</h1>
           <p className="lead">Turn written text into clear, natural speech with African accents and dialects, in {LANGUAGE_COUNT} African languages and accents.</p>
-          <div className="cta-row"><ButtonLink href={LINKS.app}>Try Text to Speech</ButtonLink><ButtonLink href={LINKS.docs} variant="ghost">Explore the API</ButtonLink></div>
+          <div className="cta-row"><ButtonLink href={LINKS.app}>Try Mansa TTS</ButtonLink><ButtonLink href={LINKS.docs} variant="ghost">Explore the API</ButtonLink></div>
         </div>
         <div className="speech-window"><PlayWindow data={SCREENS.speech} at={5} first /></div>
       </div>
@@ -265,7 +265,7 @@ export function Updates() {
   );
 }
 
-/* ---------- Voice Agents ---------- */
+/* ---------- Mansa Voice Agents ---------- */
 
 export function CallsHero() {
   return (

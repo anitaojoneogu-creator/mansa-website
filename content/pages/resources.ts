@@ -44,7 +44,7 @@ export const GUIDES: Page = {
 export const LEADERBOARD: Page = {
   title: 'Leaderboard', description: 'How Mansa compares on African languages, on public benchmarks for translation, speech recognition and text to speech.', crumbs: crumbs('Leaderboard'),
   sections: [
-    { kind: 'hero', photo: 'lantern', label: 'Leaderboard', title: 'How Mansa compares on African languages', text: 'Results on public benchmarks for translation, speech recognition and text to speech, tested the same way for every model.', actions: [{ label: 'See the results', href: '#results' }, { label: 'How we test', href: '#method' }], note: 'Last updated · December 2026' },
+    { kind: 'hero', photo: 'meadow', label: 'Leaderboard', title: 'How Mansa compares on African languages', text: 'Results on public benchmarks for translation, speech recognition and text to speech, tested the same way for every model.', actions: [{ label: 'See the results', href: '#results' }, { label: 'How we test', href: '#method' }], note: 'Last updated · December 2026' },
     { kind: 'custom', name: 'ranking' },
     { kind: 'custom', name: 'benchmarks' },
     {
@@ -85,7 +85,7 @@ export const SUPPORTED: Page = {
       kind: 'faq',
       items: [
         ['Which languages does Mansa support?', `${ALL}, from Amharic and Hausa to Wolof, Yoruba and Zulu. Search the list above to find yours.`],
-        ['Do all products support the same languages?', 'No. Most languages work in Translate, Transcribe and Text to Speech, and some work in one or two of them. The icons beside each language show which.'],
+        ['Do all products support the same languages?', 'No. Most languages work in Mansa Translate, Mansa Transcribe and Mansa TTS, and some work in one or two of them. The icons beside each language show which.'],
         ['Can I mix two languages in one message?', 'Yes. Mansa follows messages that move between languages, like Pidgin and English or Swahili and Sheng, without you choosing one first.'],
         ['Which accents does Mansa understand?', 'Mansa is built on recordings of people speaking in everyday places across the continent, including English spoken with African accents. If it struggles with yours, please tell us.'],
         ['How do I request a new language?', 'Write to us through the contact page with the language and where it is spoken. New languages are added as research and data grow.'],

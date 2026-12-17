@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { appTitle, PRODUCTS } from '@/content/products';
+import { PRODUCTS } from '@/content/products';
 import { LANGUAGE_COUNT, LINKS } from '@/content/site';
 import { Play } from './Play';
 import { Screen, secondsOf } from './Screen';
@@ -21,7 +21,7 @@ export function Hills() {
 export function BuiltWith() {
   const [id, setId] = useState('ai');
   const product = PRODUCTS.find((p) => p.id === id)!;
-  const screen = { title: appTitle(product), badge: product.badge, live: product.live, blocks: product.phone ?? product.screen };
+  const screen = { title: product.name, badge: product.badge, live: product.live, blocks: product.phone ?? product.screen };
   return (
     <section className="section" id="products" aria-labelledby="products-title">
       <div className="wrap">
@@ -31,7 +31,7 @@ export function BuiltWith() {
         </div>
         <div className="built">
           <Tabs label="Mansa products" name="built" className="icon-list" items={PRODUCTS} value={id} onChange={setId} vertical
-            render={(p) => <><i className="icon-tile"><Icon name={p.icon} /></i><span><strong>{p.short}</strong><small>{p.line}</small></span></>} />
+            render={(p) => <><i className="icon-tile"><Icon name={p.icon} /></i><span><strong>{p.name}</strong><small>{p.line}</small></span></>} />
           <div className="stage" {...panelProps('built', id)}>
             <Hills />
             <p className="stat"><b>{LANGUAGE_COUNT}</b>African languages and accents</p>

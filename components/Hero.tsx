@@ -13,7 +13,7 @@ import { ButtonLink, Chip, Icon, Phrase, Wave, Words } from './ui';
 
 const FACTS = ['Language signal', 'Speech event', 'Model behavior', 'Next action'];
 
-/** The film plays on the left. Under "Interpret", the right side follows it: who speaks, what they said and what Mansa answers. */
+/** The film plays on the left. Under "Mansa Interpret", the right side follows it: who speaks, what they said and what Mansa answers. */
 export function Hero() {
   const calm = useReducedMotion();
   const film = useRef<HTMLVideoElement>(null);

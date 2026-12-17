@@ -29,10 +29,10 @@ export const VIDEOS: Video[] = [
     more: ['setting-up-an-automation', 'connecting-email-and-calendar', 'your-first-chat'],
   },
   {
-    shelf: 'tutorials', slug: 'your-first-chat', topic: 'Getting started', title: 'Your first chat in Mansa AI', time: '2:14', photo: 'market', screen: 'ai',
-    about: 'Start your first conversation in Mansa AI, ask in your own language and get an answer you can use.',
+    shelf: 'tutorials', slug: 'your-first-chat', topic: 'Getting started', title: 'Your first chat in Mansa Chat', time: '2:14', photo: 'market', screen: 'ai',
+    about: 'Start your first conversation in Mansa Chat, ask in your own language and get an answer you can use.',
     learn: ['Where to type or speak your question', 'How to mix two languages in one message', 'How to copy, share or continue an answer'],
-    chapters: [['Opening Mansa AI', '0:00'], ['Asking in your language', '0:30'], ['Mixing languages', '1:15'], ['Sharing the answer', '1:50']],
+    chapters: [['Opening Mansa Chat', '0:00'], ['Asking in your language', '0:30'], ['Mixing languages', '1:15'], ['Sharing the answer', '1:50']],
     more: ['choosing-your-reply-language', 'translating-a-document', 'recording-a-voice-note'],
   },
   {
@@ -50,7 +50,7 @@ export const VIDEOS: Video[] = [
     more: ['transcribing-an-interview', 'choosing-your-reply-language', 'using-the-mansa-api'],
   },
   {
-    shelf: 'tutorials', slug: 'recording-a-voice-note', topic: 'Getting started', title: 'Recording a voice note', time: '1:47', photo: 'lantern', screen: 'speech',
+    shelf: 'tutorials', slug: 'recording-a-voice-note', topic: 'Getting started', title: 'Recording a voice note', time: '1:47', photo: 'meadow', screen: 'speech',
     about: 'Turn a written message into a natural voice note in an African language or accent.',
     learn: ['How to type or paste your message', 'How to choose a language and accent', 'How to download and share the audio'],
     chapters: [['Writing the message', '0:00'], ['Choosing a voice', '0:35'], ['Downloading the note', '1:15']],
@@ -59,7 +59,7 @@ export const VIDEOS: Video[] = [
   {
     shelf: 'tutorials', slug: 'transcribing-an-interview', topic: 'Advanced workflows', title: 'Transcribing an interview', time: '3:05', photo: 'grass', screen: 'transcribe',
     about: 'Upload a recorded interview and turn it into clean text you can read, translate and share.',
-    learn: ['How to upload audio and check the transcript', 'How Mansa handles speakers who mix languages', 'How to send the transcript to Translate'],
+    learn: ['How to upload audio and check the transcript', 'How Mansa handles speakers who mix languages', 'How to send the transcript to Mansa Translate'],
     chapters: [['Uploading audio', '0:00'], ['Reviewing the text', '0:50'], ['Fixing names and terms', '1:55'], ['Translating the transcript', '2:30']],
     more: ['translating-a-document', 'setting-up-an-automation', 'using-the-mansa-api'],
   },
@@ -71,7 +71,7 @@ export const VIDEOS: Video[] = [
     more: ['what-is-mansa-agent', 'connecting-email-and-calendar', 'choosing-a-plan'],
   },
   {
-    shelf: 'tutorials', slug: 'connecting-email-and-calendar', topic: 'Advanced workflows', title: 'Connecting email and calendar', time: '2:48', photo: 'orb', screen: 'tools',
+    shelf: 'tutorials', slug: 'connecting-email-and-calendar', topic: 'Advanced workflows', title: 'Connecting email and calendar', time: '2:48', photo: 'savanna', screen: 'tools',
     about: 'Connect your email and calendar so Mansa Agent can read, draft and schedule for you.',
     learn: ['How to connect email and calendar', 'What Mansa Agent can and cannot do without approval', 'How to disconnect a tool'],
     chapters: [['Opening agent settings', '0:00'], ['Connecting email', '0:40'], ['Connecting calendar', '1:25'], ['Approving actions', '2:10']],
@@ -80,7 +80,7 @@ export const VIDEOS: Video[] = [
   {
     shelf: 'tutorials', slug: 'choosing-a-plan', topic: 'Admin and teams', title: 'Choosing a plan for your team', time: '2:10', photo: 'night', screen: 'team-week',
     about: 'See which Mansa plan fits each person on your team and how credits work.',
-    learn: ['What Free, Plus, Pro and Max include', 'How Mansa Credits pay for Translate, Transcribe and Speech', 'When to talk to sales about custom pricing'],
+    learn: ['What Free, Plus, Pro and Max include', 'How Mansa Credits pay for Mansa Translate, Mansa Transcribe and Mansa TTS', 'When to talk to sales about custom pricing'],
     chapters: [['The four plans', '0:00'], ['How credits work', '0:55'], ['Custom pricing', '1:40']],
     more: ['setting-up-an-automation', 'connecting-email-and-calendar', 'using-the-mansa-api'],
   },
@@ -101,7 +101,7 @@ export const VIDEOS: Video[] = [
   },
   {
     shelf: 'events', slug: 'teaching-with-mansa', topic: 'Recording', title: 'Teaching with Mansa', time: '52:30', host: 'Neema Mollel, Nile Learning', photo: 'seeds', screen: 'swahili',
-    about: 'How Nile Learning uses Mansa AI and Text to Speech to give students homework help in Swahili and English.',
+    about: 'How Nile Learning uses Mansa Chat and Mansa TTS to give students homework help in Swahili and English.',
     learn: ['How to set the right reading level', 'How to create practice questions', 'How to turn lessons into audio'],
     chapters: [['Introductions', '00:00'], ['Homework help in Swahili', '08:10'], ['Audio lessons', '27:45'], ['Questions and answers', '44:00']],
     more: ['getting-started-with-mansa', 'mansa-agent-for-small-businesses', 'mansa-for-customer-support'],
@@ -109,12 +109,12 @@ export const VIDEOS: Video[] = [
   {
     shelf: 'events', slug: 'building-with-the-mansa-api', topic: 'Recording', title: 'Building with the Mansa API', time: '41:05', host: 'Femi Adebayo, Mansa', photo: 'night', screen: 'code',
     about: 'A walkthrough of the Mansa API, from your first request to choosing endpoints and watching usage.',
-    learn: ['How to make your first Chat request', 'When to use the Translate, Transcribe and Text to Speech endpoints', 'How billing in Mansa Credits works'],
+    learn: ['How to make your first Chat request', 'When to use the Translate, Transcribe and TTS endpoints', 'How billing in Mansa Credits works'],
     chapters: [['Getting a key', '00:00'], ['First request', '07:20'], ['Choosing endpoints', '19:50'], ['Usage and limits', '33:10']],
     more: ['getting-started-with-mansa', 'mansa-agent-for-small-businesses', 'mansa-for-customer-support'],
   },
   {
-    shelf: 'events', slug: 'voice-notes-in-two-minutes', topic: 'Short session', title: 'Voice notes in two minutes', time: '2:05', host: 'Mansa team', photo: 'lantern', screen: 'speech',
+    shelf: 'events', slug: 'voice-notes-in-two-minutes', topic: 'Short session', title: 'Voice notes in two minutes', time: '2:05', host: 'Mansa team', photo: 'meadow', screen: 'speech',
     about: 'Write a message, pick a language and accent, and share it as a voice note.',
     learn: ['How to make and share a voice note'],
     chapters: [['Writing', '0:00'], ['Choosing a voice', '0:50'], ['Sharing', '1:30']],
@@ -143,9 +143,9 @@ export type Workshop = { slug: string; title: string; starts: string; minutes: n
 export const WORKSHOPS: Workshop[] = [
   {
     slug: 'getting-started-with-mansa', title: 'Getting started with Mansa', starts: '2027-01-15T14:00+01:00', minutes: 60, photo: 'grass', screen: 'ai',
-    about: 'A live, hands-on introduction to Mansa for anyone new to the platform. We’ll set up an account together, try Mansa AI in your language, translate a document and make a voice note, with time for your questions at the end.',
+    about: 'A live, hands-on introduction to Mansa for anyone new to the platform. We’ll set up an account together, try Mansa Chat in your language, translate a document and make a voice note, with time for your questions at the end.',
     learn: ['How to ask questions in your language and choose the reply language', 'How to translate documents and keep their layout', 'How to turn text into a voice note', 'Where Mansa Agent fits in your day'],
-    agenda: [['2:00 PM', 'Welcome and quick tour'], ['2:10 PM', 'Your first chat in Mansa AI'], ['2:25 PM', 'Translating a document'], ['2:40 PM', 'Voice notes with Text to Speech'], ['2:50 PM', 'Questions and answers']],
+    agenda: [['2:00 PM', 'Welcome and quick tour'], ['2:10 PM', 'Your first chat in Mansa Chat'], ['2:25 PM', 'Translating a document'], ['2:40 PM', 'Voice notes with Mansa TTS'], ['2:50 PM', 'Questions and answers']],
     speakers: [['Ama Owusu', 'Customer Success Lead, Mansa'], ['Chidi Nwosu', 'Product Specialist, Mansa']],
     more: ['mansa-agent-for-small-businesses', 'mansa-for-customer-support', 'teaching-with-mansa'],
   },

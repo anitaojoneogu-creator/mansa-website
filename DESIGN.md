@@ -89,7 +89,7 @@ The newest export wins over this file. When they disagree, follow the export and
   1. Most cards lift 4px, with a soft shadow (`--lifted`) and a clearer edge.
   2. Cards that clip a photo grow by 1.2% from their bottom edge.
   3. Panels you read or use only get a clearer edge.
-- Only things that float get `--shadow`: the hero demo, an open menu, product screens, phones, the contact form and the greeting cards on the Mansa AI page. *Figma*
+- Only things that float get `--shadow`: the hero demo, an open menu, product screens, phones, the contact form and the greeting cards on the Mansa Chat page. *Figma*
 - **Don't put a box inside a box.** Inside a card or panel, separate things with a line or with space. *Mansa*
 
 ## Homepage
@@ -180,8 +180,8 @@ The real app sets the look. Copy it from the pictures on mymansa.ai's product pa
 | Block | What it is in the app |
 | --- | --- |
 | `bubble` | Chat. Messages from the person are dark bubbles; Mansa's answers are plain text under "Thoughts", with the row of tools |
-| `cards` | Two cards, one above the other: Translate, Transcribe, Text to Speech, Interpret. `next` adds a second turn |
-| `face` | Interpret between two people. The far half is upside down, for the person opposite |
+| `cards` | Two cards, one above the other: Mansa Translate, Mansa Transcribe, Mansa TTS, Mansa Interpret. `next` adds a second turn |
+| `face` | Mansa Interpret between two people. The far half is upside down, for the person opposite |
 | `check`, `task`, `table`, `file`, `tags` | Work that Mansa Agent does and shows |
 
 - **A screen works out its own timing** from the length of its words, in `cues()` and `secondsOf()` in `Screen.tsx`. Never type a duration into a page.
@@ -215,10 +215,10 @@ The photos came in `mansa-site-images` (412 exports, 16 Dec 2026). The site uses
 - **Heroes and closing bands use the photo the pack gives that page.** *Figma*
 - **Words on a photo need shade behind them.** `sections.css` adds it to heroes and closing bands. Use `--onbrand` for small text there, not `--on-dark-muted`. Check 4.5:1 against the brightest part of the photo. *Skill*
 - `photo-portrait` is a still from the film at 2.8 seconds, because the pack only has it with words on top. `photo-evening` stands in for a photo that the pack only has with a card on it.
-- `photo-orb` and `photo-lantern` are cropped from the originals so the glass ball and the glowing globe aren't in them (17 Dec 2026). The photos were made again then with light sharpening at quality 86, and the site asks for quality 90.
+- **No glass balls.** `photo-savanna` and `photo-meadow` are cropped from the pack's orb and lantern photos so the glass ball and the glowing globe aren't in them, and the marbles photo is out of use (17 Dec 2026). They have new names so browsers can't show a saved copy of the old ones. The photos were made again then with light sharpening at quality 86, and the site asks for quality 90.
 - **Most pack photos hold about 1,300 to 1,440 pixels of real detail**, though the files are 2,880 wide: they were enlarged before export. On a sharp laptop screen a full-width photo is stretched about twice over, and no setting fixes that. Ask the team for the original, full-size photos.
 - **A photo is never stretched past its own size.** Files are 2560px wide (evening 2880, dusk 2080), so they stay sharp on laptops that show 1.5 dots for each pixel. Always make them again from the originals in the pack, never from the files here.
-- **`pottery`, `gourds`, `hands` and `marbles` are for small cards only.** The pack has them at 776px, so they blur in a hero, a cover, a video still or a wide tab. Ask for larger ones.
+- **`pottery`, `gourds` and `hands` are for small cards only.** The pack has them at 776px, so they blur in a hero, a cover, a video still or a wide tab. Ask for larger ones.
 - **No blurred photos, not even as decoration,** and don't use `grass` as a main picture: its background is out of focus. Why: people read both as a mistake. *Mansa*
 
 ## Motion
@@ -259,13 +259,13 @@ Every product page has a story of its own. It comes from what the product does, 
 | Page | Story |
 | --- | --- |
 | Products | Six jobs pass a title that stays still |
-| Mansa AI | Greetings float around the app, languages orbit the title, four lines fill with ink, then screens are dealt like cards |
+| Mansa Chat | Greetings float around the app, languages orbit the title, four lines fill with ink, then screens are dealt like cards |
 | Mansa Agent | Tools gather, a line runs down, three steps change |
-| Interpret | Two people come together and become one screen, then three places change behind it |
-| Translate | Screens travel sideways, from text to API |
-| Transcribe | A recording plays across the page as its uses light up, then four steps |
-| Text to Speech | Five voices take turns, word by word |
-| Voice Agents | A call rings out, and the controls land around it |
+| Mansa Interpret | Two people come together and become one screen, then three places change behind it |
+| Mansa Translate | Screens travel sideways, from text to API |
+| Mansa Transcribe | A recording plays across the page as its uses light up, then four steps |
+| Mansa TTS | Five voices take turns, word by word |
+| Mansa Voice Agents | A call rings out, and the controls land around it |
 | Plugins | Tools gather into Mansa |
 | Mansa Nano | A desktop app shrinks into a phone |
 
@@ -273,7 +273,7 @@ Every product page has a story of its own. It comes from what the product does, 
 - **One or two pinned sections on a page, at most.** Why: each one makes the page longer to get through.
 - **Pinned sections are for product pages.** Articles, pricing and support pages are for reading.
 - **Style only direct children, as in `.deck .wrap > ol > li`.** Why: product screens have lists of their own inside, and a loose selector breaks them.
-- **The orbit on the Mansa AI page** follows Perplexity's homepage: a faint ellipse, glass tiles that are larger at the front, and photos further away. Each tile shows a letter or word that gives its language away.
+- **The orbit on the Mansa Chat page** follows Perplexity's homepage: a faint ellipse, glass tiles that are larger at the front, and photos further away. Each tile shows a letter or word that gives its language away.
 
 ### Rules
 
@@ -292,6 +292,11 @@ Every product page has a story of its own. It comes from what the product does, 
 - Short, plain sentences in sentence case. Say what Mansa does, not how advanced it is. *Proposed*
 - Buttons start with a verb: "Try Mansa", "Read the API docs". *Figma*
 - A button only promises what happens. Don't write "Play with sound" until there is sound. *Proposed*
+- **Product names:** Mansa Chat, Mansa Agent, Mansa Interpret, Mansa Translate, Mansa Transcribe, Mansa TTS, Mansa Voice Agents and Mansa Nano. Use the full name wherever a product is named: headings, buttons, menus, lists, FAQs, articles and search titles. *Mansa, 17 Dec 2026*
+  - The short names in `short` in `content/products.ts` (Chat, Agent, Interpret, Translate, Transcribe, TTS, Voice Agents) are only for tight UI: the pill tabs, the app's side menu, and API endpoint names.
+  - Verbs and plain capabilities are not names, so they stay as they are: "translate a document", "transcribe recordings", "speech recognition and text to speech".
+  - "Mansa AI" is not a product name. It stays only where it means the company or the model: social handles, the leaderboard, the `mansa-ai` API model.
+  - Page addresses keep their old slugs, such as `/products/mansa-ai` and `/products/text-to-speech`.
 - The language count is `LANGUAGE_COUNT` in `content/site.ts`. Never type it into a page. Checked by `npm run check:design`. *Proposed*
 - Scripted demos and the hero film carry an "Example" chip. *Proposed*
 - Every African-language phrase is checked by a native speaker before it goes live. *Proposed*
@@ -322,10 +327,11 @@ Frames that share a layout should share one template with separate content: indu
 - App Store, Google Play, LinkedIn and Instagram addresses.
 - Phone and tablet frames, if the team has them.
 - Prices, plan limits and every FAQ answer. The exports have the questions only, so the answers were written from facts elsewhere in the designs.
-- Claims about privacy, admin controls, sign-on, audit logs and data retention on the Interpret and Enterprise pages.
+- Claims about privacy, admin controls, sign-on, audit logs and data retention on the Mansa Interpret and Enterprise pages.
 - The leaderboard. The export has numbers for translation and for five languages of mixed speech. The other tests say "not published yet".
 - The workshops on 15 and 22 January 2027. The export calls both a Thursday, but they are Fridays, so the pages leave the weekday out.
 - Blog dates. The index and the posts disagree in the exports, so the date on the post is used.
 - Tutorials and event recordings. None have an address yet, so their pages say so. Add `url` in `content/videos.ts` to turn on the button.
-- Pages with no design: `/developers/*` and `/download/*`. They show "Coming soon".
+- Pages with no design: `/download/*`. They show "Coming soon".
+- **The Developers menu links to the API docs** (platform.mymansa.ai/docs), not to pages of this site, apart from the developer blog and Community, which the docs don't have. *Mansa, 17 Dec 2026*
 - The TechCabal article. The link goes to their homepage until we have its address.

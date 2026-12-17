@@ -1,4 +1,4 @@
-import { appTitle, PRODUCTS } from './products';
+import { PRODUCTS } from './products';
 import { LANGUAGE_COUNT } from './site';
 import type { Block, Card, ScreenData } from './types';
 
@@ -6,20 +6,20 @@ import type { Block, Card, ScreenData } from './types';
 // A native speaker should check every phrase before launch.
 const product = (id: string): ScreenData => {
   const p = PRODUCTS.find((x) => x.id === id)!;
-  return { title: appTitle(p), badge: p.badge, live: p.live, blocks: p.screen };
+  return { title: p.name, badge: p.badge, live: p.live, blocks: p.screen };
 };
 const withButtons = (screen: ScreenData, ...items: string[]): ScreenData => ({ ...screen, blocks: [...screen.blocks, { kind: 'buttons', items }] });
 
 type Turn = { who: string; text: string; lang?: string; note?: string; noteLang?: string };
 const said = (side: 'in' | 'out', { who, ...rest }: Turn): Block => ({ kind: 'bubble', side, label: who, ...rest });
 const talk = (title: string, badge: string, theirs: Turn, ours: Turn): ScreenData => ({ title, badge, blocks: [said('in', theirs), said('out', ours)] });
-/** Interpret: they speak and it is translated, then the reply is translated back. */
+/** Mansa Interpret: they speak and it is translated, then the reply is translated back. */
 const interpret = ([from, theirs, replyForThem]: [string, string, string], lang: string, theirsInEnglish: string, reply: string): ScreenData => ({
   title: 'Mansa Interpret',
   blocks: [{ kind: 'cards', top: { label: 'Speak', language: from, text: theirs, next: replyForThem, lang, mic: true }, bottom: { label: 'Translation', language: 'English', text: theirsInEnglish, next: reply } }],
 });
-const translate = (top: Omit<Card, 'label'>, bottom: Omit<Card, 'label'>): ScreenData => ({ title: 'Translate', blocks: [{ kind: 'cards', top: { label: 'From', ...top }, bottom: { label: 'To', ...bottom } }] });
-const transcribe = (top: Omit<Card, 'label'>, bottom: Omit<Card, 'label'>): ScreenData => ({ title: 'Transcribe', blocks: [{ kind: 'cards', top: { label: 'Record', button: 'Transcribe', ...top }, bottom: { label: 'Transcript', ...bottom } }] });
+const translate = (top: Omit<Card, 'label'>, bottom: Omit<Card, 'label'>): ScreenData => ({ title: 'Mansa Translate', blocks: [{ kind: 'cards', top: { label: 'From', ...top }, bottom: { label: 'To', ...bottom } }] });
+const transcribe = (top: Omit<Card, 'label'>, bottom: Omit<Card, 'label'>): ScreenData => ({ title: 'Mansa Transcribe', blocks: [{ kind: 'cards', top: { label: 'Record', button: 'Transcribe', ...top }, bottom: { label: 'Transcript', ...bottom } }] });
 const report = (title: string, items: [string, string][]): ScreenData => ({ title, blocks: [{ kind: 'facts', items }] });
 const code = (title: string, text: string): ScreenData => ({ title, look: 'code', blocks: [{ kind: 'code', text }] });
 
@@ -33,17 +33,17 @@ export const SCREENS: Record<string, ScreenData> = {
   voice: product('voice'),
 
   swahili: {
-    title: 'Mansa AI', badge: 'Swahili',
+    title: 'Mansa Chat', badge: 'Swahili',
     blocks: [
       { kind: 'bubble', side: 'out', text: 'Nisaidie: je, 1/2 ni kubwa kuliko 1/3?', lang: 'sw' },
-      { kind: 'bubble', side: 'in', label: 'Mansa AI', text: 'Ndiyo. Ukigawa mkate kwa watu wawili, kila mmoja anapata kipande kikubwa kuliko ukigawa kwa watu watatu.', lang: 'sw' },
+      { kind: 'bubble', side: 'in', label: 'Mansa Chat', text: 'Ndiyo. Ukigawa mkate kwa watu wawili, kila mmoja anapata kipande kikubwa kuliko ukigawa kwa watu watatu.', lang: 'sw' },
     ],
   },
   loan: {
-    title: 'Mansa AI', badge: 'Pidgin',
+    title: 'Mansa Chat', badge: 'Pidgin',
     blocks: [
       { kind: 'bubble', side: 'out', text: 'How much I go pay every month if I borrow ₦500,000 for 12 months?', lang: 'pcm' },
-      { kind: 'bubble', side: 'in', label: 'Mansa AI', text: 'For 2% every month, you go pay about ₦47,280 each month. Total na ₦567,360 for the 12 months.', lang: 'pcm' },
+      { kind: 'bubble', side: 'in', label: 'Mansa Chat', text: 'For 2% every month, you go pay about ₦47,280 each month. Total na ₦567,360 for the 12 months.', lang: 'pcm' },
     ],
   },
   discharge: translate(
@@ -67,7 +67,7 @@ export const SCREENS: Record<string, ScreenData> = {
     title: 'Now available', look: 'news',
     blocks: [
       { kind: 'task', text: `Mansa is live in ${LANGUAGE_COUNT} African languages and accents`, note: '' },
-      { kind: 'tags', items: ['Mansa AI', 'Mansa Agent', 'Translate', 'Transcribe', 'Text to Speech', 'Interpret'] },
+      { kind: 'tags', items: ['Chat', 'Agent', 'Translate', 'Transcribe', 'TTS', 'Interpret'] },
     ],
   },
   errors: { title: 'Word error rate · Yoruba', badge: 'Lower is better', blocks: [{ kind: 'bars', items: [['Mansa AI', 14.1], ['GPT', 27.5], ['Gemini', 30.2], ['Claude', 35.8]] }] },
@@ -99,7 +99,7 @@ export const SCREENS: Record<string, ScreenData> = {
 
   // Industries: one conversation and one report each
   agriculture: interpret(['Hausa', 'Tsutsotsi suna cin ganyen masara na.', 'Aiko da hoton ganyen, zan taimaka maka mu duba.'], 'ha', 'Worms are eating my maize leaves.', 'Send a photo of the leaves and I will help you check.'),
-  education: talk('Mansa AI', 'Yoruba and English',
+  education: talk('Mansa Chat', 'Yoruba and English',
     { who: 'Student · Yoruba', text: 'Kí ni photosynthesis túmọ̀ sí?', lang: 'yo', note: 'What does photosynthesis mean?' },
     { who: 'Mansa · English', text: 'It is how plants make food from sunlight, water and air.', note: 'Ọ̀nà tí ewéko fi ń ṣe oúnjẹ láti inú oòrùn ni.', noteLang: 'yo' }),
   banking: interpret(['Hausa', 'Ina so in san nawa ne ribar lamunina.', 'Bari in duba bayanan lamuninka yanzu.'], 'ha', 'I want to know how much interest is on my loan.', 'Let me check your loan details now.'),
@@ -117,7 +117,7 @@ export const SCREENS: Record<string, ScreenData> = {
   'nonprofits-report': report('Feedback summary · Kisumu', [['Responses this month', '1,248'], ['Languages', 'Swahili, Luo, English'], ['Top themes', 'Water, health, schools'], ['Follow-ups planned', '312']]),
   'telecoms-report': report('Care summary · Lagos', [['Calls this week', '1,248'], ['Languages', 'Pidgin, Yoruba, Hausa, Igbo'], ['Top issues', 'Data, airtime, SIM'], ['Resolved by Voice Agents', '312']]),
 
-  // Interpret
+  // Mansa Interpret
   typing: {
     title: 'Mansa Interpret',
     blocks: [{ kind: 'cards', top: { label: 'Type', language: 'English', text: 'Is there a later appointment on Friday?' }, bottom: { label: 'Translation', language: 'Swahili', text: 'Kuna miadi ya baadaye siku ya Ijumaa?', lang: 'sw' } }],
@@ -140,7 +140,7 @@ export const SCREENS: Record<string, ScreenData> = {
     blocks: [{ kind: 'cards', top: { label: 'Speak', language: 'Hausa', text: 'Ina jin ciwon kai tun jiya da dare.', lang: 'ha', mic: true }, bottom: { label: 'Translation', language: 'English', text: 'I have had a headache since last night.' } }],
   },
 
-  // Translate
+  // Mansa Translate
   text: translate(
     { language: 'Nigerian Pidgin', text: 'Abeg, una fit deliver am before weekend?', lang: 'pcm' },
     { language: 'English', text: 'Please, can you deliver it before the weekend?' },
@@ -166,7 +166,7 @@ export const SCREENS: Record<string, ScreenData> = {
 
 → "Barka da dawowa"`),
 
-  // Transcribe
+  // Mansa Transcribe
   meeting: transcribe(
     { language: 'Hausa', audio: '42:10' },
     { text: 'Mun gama kashi na farko na aikin.', lang: 'ha', note: 'We have finished the first part of the work.' },
@@ -186,9 +186,9 @@ export const SCREENS: Record<string, ScreenData> = {
   board: withButtons(transcribe(
     { language: 'Swahili', audio: '12:04' },
     { text: 'Tuanze na ripoti ya fedha ya robo ya tatu. Mapato yamepanda kwa asilimia kumi na mbili, na gharama zimebaki sawa. Timu ya mauzo imefungua ofisi mpya Mombasa mwezi huu.', lang: 'sw' },
-  ), 'Copy', 'Translate', 'Mansa AI'),
+  ), 'Copy', 'Translate', 'Mansa Chat'),
 
-  // Voice Agents
+  // Mansa Voice Agents
   address: {
     title: 'Language detected', badge: 'Yoruba and English',
     blocks: [
@@ -217,16 +217,16 @@ export const SCREENS: Record<string, ScreenData> = {
   },
   week: report('This week', [['Calls answered', '4,820'], ['Resolved without a person', '78%'], ['Average call length', '2m 14s'], ['Languages heard', 'Hausa, Yoruba, Pidgin, Igbo']]),
 
-  // Mansa AI
+  // Mansa Chat
   mpesa: {
-    title: 'Mansa AI', badge: 'Swahili',
+    title: 'Mansa Chat', badge: 'Swahili',
     blocks: [
       { kind: 'bubble', side: 'out', text: 'Eleza jinsi M-Pesa inavyofanya kazi', lang: 'sw' },
       { kind: 'bubble', side: 'in', label: 'Mansa · Swahili', text: 'M-Pesa ni huduma ya kutuma na kupokea pesa kwa simu. Unaweka pesa kwa wakala, kisha...', lang: 'sw' },
     ],
   },
   notice: {
-    title: 'Mansa AI', badge: 'Hausa',
+    title: 'Mansa Chat', badge: 'Hausa',
     blocks: [
       { kind: 'file', text: 'shop_notice.pdf', note: '1 page' },
       { kind: 'bubble', side: 'out', text: 'Translate this notice into Hausa' },
@@ -234,7 +234,7 @@ export const SCREENS: Record<string, ScreenData> = {
     ],
   },
   'voice-note': {
-    title: 'Mansa AI', badge: 'Pidgin',
+    title: 'Mansa Chat', badge: 'Pidgin',
     blocks: [
       { kind: 'wave', time: '0:21' },
       { kind: 'bubble', side: 'out', text: 'Transcribe this and reply in Pidgin' },
@@ -332,7 +332,7 @@ export const SCREENS: Record<string, ScreenData> = {
     }]
   }'`),
   contract: {
-    title: 'Mansa AI', badge: 'Reply in Hausa',
+    title: 'Mansa Chat', badge: 'Reply in Hausa',
     blocks: [
       { kind: 'rules', items: [{ text: 'supply_contract.pdf', note: 'PDF, 12 pages' }, { text: 'market_prices.xlsx', note: 'Spreadsheet' }, { text: 'notice_photo.jpg', note: 'Image' }] },
       { kind: 'bubble', side: 'out', text: 'Summarize the contract in Hausa and list every payment date. Compare the prices with the market sheet.' },
@@ -343,7 +343,7 @@ export const SCREENS: Record<string, ScreenData> = {
 
   // Capabilities
   budget: {
-    title: 'Mansa AI', badge: 'Thorough',
+    title: 'Mansa Chat', badge: 'Thorough',
     blocks: [
       { kind: 'passage', label: '1. Money in', text: 'GHC 240 average daily sales × 25 days open = GHC 6,000.' },
       { kind: 'passage', label: '2. Money out', text: 'Ingredients, stall fee, gas and transport come to GHC 4,200.' },
@@ -352,36 +352,36 @@ export const SCREENS: Record<string, ScreenData> = {
     ],
   },
   'budget-balanced': {
-    title: 'Mansa AI', badge: 'Balanced',
+    title: 'Mansa Chat', badge: 'Balanced',
     blocks: [
       { kind: 'passage', text: 'You bring in about GHC 6,000 a month and spend about GHC 4,200 on ingredients, the stall fee, gas and transport. That leaves GHC 1,800.' },
       { kind: 'passage', text: 'Keep GHC 300 aside each week before paying yourself.' },
     ],
   },
-  'budget-quick': { title: 'Mansa AI', badge: 'Quick', blocks: [{ kind: 'passage', text: 'Plan for about GHC 4,200 in costs a month, and keep GHC 300 aside each week.' }] },
+  'budget-quick': { title: 'Mansa Chat', badge: 'Quick', blocks: [{ kind: 'passage', text: 'Plan for about GHC 4,200 in costs a month, and keep GHC 300 aside each week.' }] },
   landlord: {
-    title: 'Mansa AI', badge: 'Reply in Auto',
+    title: 'Mansa Chat', badge: 'Reply in Auto',
     blocks: [
       { kind: 'bubble', side: 'out', text: 'Abeg help me write message to my landlord, tell am say the rent go late small this month.', lang: 'pcm' },
       { kind: 'check', text: 'Writing in Pidgin and English, matching the way you asked' },
     ],
   },
   'reply-hausa': {
-    title: 'Mansa AI', badge: 'Reply in Hausa',
+    title: 'Mansa Chat', badge: 'Reply in Hausa',
     blocks: [
       { kind: 'bubble', side: 'out', text: 'Write it in English, but reply to me in Hausa.' },
       { kind: 'check', text: 'Replying in Hausa' },
     ],
   },
   order: {
-    title: 'Mansa AI', badge: 'Reply in Auto',
+    title: 'Mansa Chat', badge: 'Reply in Auto',
     blocks: [
       { kind: 'bubble', side: 'out', label: 'Pidgin and English', text: 'Abeg my order never reach. I don wait since Monday, wetin dey happen?', lang: 'pcm' },
       { kind: 'bubble', side: 'in', label: 'Pidgin and English', text: 'Sorry o! Your order dey on the way. E go reach you tomorrow before 12. We go send you the tracking link now.', lang: 'pcm' },
     ],
   },
   amina: {
-    title: 'Mansa AI', badge: 'Reply in English',
+    title: 'Mansa Chat', badge: 'Reply in English',
     blocks: [
       { kind: 'file', text: 'voice_note_amina.m4a', note: '1:12' },
       { kind: 'bubble', side: 'out', text: 'Summarize this for me in English.' },
@@ -389,28 +389,28 @@ export const SCREENS: Record<string, ScreenData> = {
     ],
   },
   leaf: {
-    title: 'Mansa AI', badge: 'Reply in Auto',
+    title: 'Mansa Chat', badge: 'Reply in Auto',
     blocks: [
       { kind: 'bubble', side: 'out', text: 'Explain photosynthesis, but use Yoruba for the hard parts.' },
       { kind: 'bubble', side: 'in', label: 'English and Yoruba', text: 'Plants make their own food using sunlight. Ewé (the leaf) takes in light, water and air, and turns them into sugar. Ìyẹn ni oúnjẹ ọ̀gbìn.', lang: 'yo' },
     ],
   },
   stolen: {
-    title: 'Mansa AI', badge: 'Reply in Hausa',
+    title: 'Mansa Chat', badge: 'Reply in Hausa',
     blocks: [
       { kind: 'bubble', side: 'out', label: 'English', text: 'What should I do first if my phone is stolen?' },
       { kind: 'bubble', side: 'in', label: 'Hausa', text: 'Da farko, kira bankinka domin a toshe katinka da manhajar banki.', lang: 'ha', note: 'First, call your bank so they can block your card and banking app.' },
     ],
   },
   water: {
-    title: 'Mansa AI', badge: 'Reply in Swahili',
+    title: 'Mansa Chat', badge: 'Reply in Swahili',
     blocks: [
       { kind: 'bubble', side: 'out', label: 'English', text: 'Water will be off tomorrow from 10am to 2pm. Write the notice.' },
       { kind: 'bubble', side: 'in', label: 'Swahili', text: 'Tangazo: Maji yatakatika kesho kuanzia saa nne asubuhi hadi saa nane mchana. Tunaomba radhi kwa usumbufu.', lang: 'sw' },
     ],
   },
   morning: {
-    title: 'Mansa AI', badge: 'Reply in Igbo',
+    title: 'Mansa Chat', badge: 'Reply in Igbo',
     blocks: [
       { kind: 'bubble', side: 'out', label: 'English', text: 'How do I greet someone in the morning?' },
       { kind: 'bubble', side: 'in', label: 'Igbo', text: 'Ụtụtụ ọma! Kedu ka ị mere?', lang: 'ig', note: 'Good morning! How are you?' },

@@ -37,7 +37,7 @@ export function Tiers() {
           </li>
         ))}
       </ul>
-      <p className="small-print">Chat and Agent are covered by your plan. Translate, Transcribe and Speech are usage-based and paid from Mansa Credits in the app or through the API. Usage beyond your plan is pay as you go.</p>
+      <p className="small-print">Mansa Chat and Mansa Agent are covered by your plan. Mansa Translate, Mansa Transcribe and Mansa TTS are usage-based and paid from Mansa Credits in the app or through the API. Usage beyond your plan is pay as you go.</p>
     </Top>
   );
 }

@@ -4,11 +4,11 @@ export type Action = { label: string; href: string };
 export type Tone = 'paper' | 'cream' | 'sand' | 'dark';
 
 /** The photos in public/img: photo-<name>.webp behind titles and product screens, thumb-<name>.webp in lists. */
-export type Photo = 'market' | 'hills' | 'orb' | 'pottery' | 'night' | 'grass' | 'evening' | 'gourds' | 'hands' | 'baobab' | 'seeds' | 'dusk' | 'lantern' | 'marbles';
+export type Photo = 'market' | 'hills' | 'savanna' | 'pottery' | 'night' | 'grass' | 'evening' | 'gourds' | 'hands' | 'baobab' | 'seeds' | 'dusk' | 'meadow';
 
 type Said = { label: string; text: string; lang?: string };
 
-/** One of the two cards in Translate, Transcribe, Interpret and Text to Speech. The top one is white, the bottom one sand. */
+/** One of the two cards in Mansa Translate, Mansa Transcribe, Mansa Interpret and Mansa TTS. The top one is white, the bottom one sand. */
 export type Card = {
   label: string; // the small grey word: From, Record, Speak, Text
   language?: string;
@@ -16,13 +16,13 @@ export type Card = {
   lang?: string;
   note?: string; // the English, when the language isn't English
   lines?: { at: string; text: string }[]; // a transcript with times
-  next?: string; // Interpret only: what this side says or hears in the second turn
+  next?: string; // Mansa Interpret only: what this side says or hears in the second turn
   audio?: string; // the length of a recording
   file?: [name: string, note: string];
   button?: string;
   mic?: boolean;
 };
-/** Half of Interpret's face-to-face screen. */
+/** Half of Mansa Interpret's face-to-face screen. */
 export type FaceSide = { language: string; text: string; lang?: string };
 
 /** One piece of a product screen. */

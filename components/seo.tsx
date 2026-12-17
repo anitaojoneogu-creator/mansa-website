@@ -39,7 +39,7 @@ export const ENTRIES: Entry[] = [
   fromPage('/products/text-to-speech', PRODUCTS.SPEECH),
   fromPage('/products/voice-agents', PRODUCTS.VOICE_AGENTS),
   { path: '/products/plugins', name: 'Plugins and connectors', description: SEO['/products/plugins'].description!, photo: 'night' },
-  { path: '/products/mansa-nano', name: 'Mansa Nano', description: SEO['/products/mansa-nano'].description!, photo: 'lantern' },
+  { path: '/products/mansa-nano', name: 'Mansa Nano', description: SEO['/products/mansa-nano'].description!, photo: 'meadow' },
   ...Object.entries(CAPABILITIES).map(([slug, page]) => fromPage(`/capabilities/${slug}`, page)),
   fromPage('/enterprise', ENTERPRISE.OVERVIEW),
   fromPage('/enterprise/api', ENTERPRISE.API),

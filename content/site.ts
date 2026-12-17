@@ -23,13 +23,15 @@ export const CONTACT_EMAIL = 'info@africanlanguageslab.com';
 export type NavLink = { label: string; href: string };
 export type Menu = { label: string; columns: { title: string; links: NavLink[] }[]; note: string; actions: NavLink[] };
 const link = (label: string, href: string): NavLink => ({ label, href });
+/** A page of the API docs. The Developers menu links there, not to pages of this site. */
+const doc = (page: string) => `${LINKS.docs}/${page}`;
 
 // Paths that start with "/" are pages of this site. Until a page is built, app/[...slug] shows a holding page for it.
 export const MENUS: Menu[] = [
   {
     label: 'Products',
     columns: [
-      { title: 'Products', links: [link('Overview', '/products'), link('Mansa AI', '/products/mansa-ai'), link('Mansa Agent', '/products/mansa-agent'), link('Interpret', '/products/interpret'), link('Translate', '/products/translate'), link('Transcribe', '/products/transcribe'), link('Text to Speech', '/products/text-to-speech'), link('Voice Agents', '/products/voice-agents')] },
+      { title: 'Products', links: [link('Overview', '/products'), link('Mansa Chat', '/products/mansa-ai'), link('Mansa Agent', '/products/mansa-agent'), link('Mansa Interpret', '/products/interpret'), link('Mansa Translate', '/products/translate'), link('Mansa Transcribe', '/products/transcribe'), link('Mansa TTS', '/products/text-to-speech'), link('Mansa Voice Agents', '/products/voice-agents')] },
       { title: 'Capabilities', links: [link('Language mixing', '/capabilities/language-mixing'), link('Reply language', '/capabilities/reply-language'), link('Answer modes', '/capabilities/answer-modes'), link('File and image upload', '/capabilities/file-and-image-upload'), link('Plugins', '/products/plugins')] },
       { title: 'Apps', links: [link('Desktop app', '/download/desktop'), link('iPhone app', '/download/iphone'), link('Android app', '/download/android')] },
       { title: 'Models', links: [link('Mansa Nano', '/products/mansa-nano')] },
@@ -40,9 +42,9 @@ export const MENUS: Menu[] = [
   {
     label: 'Developers',
     columns: [
-      { title: 'Build with', links: [link('Mansa API', '/enterprise/api'), link('Translation API', '/developers/translation-api'), link('Speech recognition API', '/developers/speech-recognition-api'), link('Text to Speech API', '/developers/text-to-speech-api'), link('Voice Agents platform', '/developers/voice-agents-platform')] },
-      { title: 'For developers', links: [link('API docs', LINKS.docs), link('Changelog', '/developers/changelog'), link('Cookbooks', '/developers/cookbooks'), link('Developer blog', '/resources/blog?topic=developers'), link('Community', '/resources/community')] },
-      { title: 'Console', links: [link('Console and API keys', LINKS.console), link('Mansa Credits', '/pricing#credits')] },
+      { title: 'Build with', links: [link('Mansa API', doc('overview')), link('Translation API', doc('translate')), link('Speech recognition API', doc('transcribe')), link('Mansa TTS API', doc('speech')), link('Mansa Voice Agents platform', doc('voice-agents'))] },
+      { title: 'For developers', links: [link('API docs', LINKS.docs), link('Quickstart', doc('quickstart')), link('Authentication', doc('authentication')), link('Rate limits', doc('rate-limits')), link('Developer blog', '/resources/blog?topic=developers'), link('Community', '/resources/community')] },
+      { title: 'Console', links: [link('Console and API keys', LINKS.console), link('Mansa Credits', doc('pricing'))] },
     ],
     note: 'Start building with the Mansa API',
     actions: [link('API docs', LINKS.docs), link('Get API key', LINKS.console)],
@@ -79,8 +81,8 @@ export const MENUS: Menu[] = [
   },
 ];
 
-// Plain links in the top bar, after the menus.
-export const NAV_LINKS: NavLink[] = [link('Leaderboard', '/resources/leaderboard')];
+// Plain links in the top bar, each after the menu it names.
+export const NAV_LINKS: (NavLink & { after: string })[] = [{ ...link('Leaderboard', '/resources/leaderboard'), after: 'Products' }];
 
 const [products, , enterprise] = MENUS;
 export const FOOTER: { title: string; groups: { title?: string; links: NavLink[] }[] }[] = [
@@ -93,7 +95,7 @@ export const FOOTER: { title: string; groups: { title?: string; links: NavLink[]
       { title: 'By use case', links: enterprise.columns[1].links.filter((l) => l.label !== 'Education') },
     ],
   },
-  { title: 'Developers', groups: [{ links: [link('Mansa API', '/enterprise/api'), link('API docs', LINKS.docs), link('Changelog', '/developers/changelog'), link('Cookbooks', '/developers/cookbooks'), link('Console', LINKS.console)] }] },
+  { title: 'Developers', groups: [{ links: [link('Mansa API', '/enterprise/api'), link('API docs', LINKS.docs), link('Quickstart', doc('quickstart')), link('Console', LINKS.console)] }] },
   { title: 'Resources', groups: [{ links: [link('Blog', '/resources/blog'), link('Customer stories', '/enterprise/customers'), link('Research', LINKS.research), link('News', '/resources/news'), link('Guides', '/resources/guides'), link('Supported languages', '/resources/supported-languages'), link('Events', '/resources/events')] }] },
   { title: 'Company', groups: [{ links: [link('African Languages Lab', LINKS.lab), link('Careers', LINKS.careers), link('Contact us', '/#contact'), link('Pricing', '/pricing'), link('Privacy', LINKS.privacy), link('Terms', LINKS.terms)] }] },
 ];
@@ -142,7 +144,7 @@ export const FOOTER_WORDS: [path: string, words: string, dark?: boolean][] = [
   ['/resources/blog/five-ways-clinics-use-mansa', 'Care in every language'],
   ['/resources/blog/following-code-switching', 'Language mixing'],
   ['/resources/blog/community-radio-dataset', 'Community data'],
-  ['/resources/blog/hausa-phone-agent', 'Voice Agents'],
+  ['/resources/blog/hausa-phone-agent', 'Mansa Voice Agents'],
   ['/resources/blog/introducing-interpret', 'Talk across languages'],
   ['/resources/blog/measuring-accuracy', 'How we test'],
   ['/resources/blog/reply-language', 'Reply language'],

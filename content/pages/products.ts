@@ -33,8 +33,8 @@ export const OVERVIEW: Page = {
     },
     {
       kind: 'media', items: [
-        { label: '01', title: 'Use Mansa', text: 'Chat, Agent, Translate, Transcribe and Text to Speech, ready in the app.', media: { screen: 'speech', photo: 'gourds' }, action: { label: 'Open Mansa', href: LINKS.app } },
-        { label: '02', title: 'Build with Mansa APIs', text: 'Self-serve access, usage-based pricing and guides for Chat, Translate, Transcribe, Text to Speech, web search and web fetch.', media: { screen: 'code', photo: 'orb' }, action: { label: 'See the API', href: '/enterprise/api' } },
+        { label: '01', title: 'Use Mansa', text: 'Mansa Chat, Mansa Agent, Mansa Translate, Mansa Transcribe and Mansa TTS, ready in the app.', media: { screen: 'speech', photo: 'gourds' }, action: { label: 'Open Mansa', href: LINKS.app } },
+        { label: '02', title: 'Build with Mansa APIs', text: 'Self-serve access, usage-based pricing and guides for Chat, Translate, Transcribe, TTS, web search and web fetch.', media: { screen: 'code', photo: 'savanna' }, action: { label: 'See the API', href: '/enterprise/api' } },
         { label: '03', title: 'Enterprise AI solutions', text: 'Onboarding support, custom rate limits and invoicing, dedicated language work and help with deployment.', media: { screen: 'team-week', photo: 'evening' }, action: { label: 'See Enterprise', href: '/enterprise' } },
       ],
     },
@@ -52,12 +52,12 @@ export const OVERVIEW: Page = {
     {
       kind: 'features', id: 'capabilities', title: 'See what Mansa can do',
       items: [
-        { title: 'Chat', links: [{ label: 'Ask in any language', href: '/products/mansa-ai' }, { label: 'Mix languages', href: '/capabilities/language-mixing' }, { label: 'Choose the reply language', href: '/capabilities/reply-language' }] },
-        { title: 'Agent', links: [{ label: 'Research the web', href: '/products/mansa-agent' }, { label: 'Manage email and calendar', href: '/products/plugins' }, { label: 'Run recurring tasks', href: '/resources/tutorials/setting-up-an-automation' }] },
-        { title: 'Translate', links: [{ label: 'Text and documents', href: '/products/translate' }, { label: 'Batch translation', href: '/resources/blog/translating-whole-documents' }, { label: 'Translate files you upload', href: '/capabilities/file-and-image-upload' }] },
-        { title: 'Transcribe', links: [{ label: 'Upload audio', href: '/products/transcribe' }, { label: 'Mixed-language speech', href: '/resources/blog/following-code-switching' }, { label: 'Copy or translate text', href: '/resources/guides/transcribing-recordings' }] },
-        { title: 'Speech', links: [{ label: 'Read text aloud', href: '/products/text-to-speech' }, { label: 'Voice notes', href: '/resources/tutorials/recording-a-voice-note' }, { label: 'African accents', href: LANGS }] },
-        { title: 'Interpret', links: [{ label: 'Talk face to face', href: '/products/interpret' }, { label: 'See how it works', href: '/resources/blog/introducing-interpret' }, { label: 'Phone agents', href: '/products/voice-agents' }] },
+        { title: 'Mansa Chat', links: [{ label: 'Ask in any language', href: '/products/mansa-ai' }, { label: 'Mix languages', href: '/capabilities/language-mixing' }, { label: 'Choose the reply language', href: '/capabilities/reply-language' }] },
+        { title: 'Mansa Agent', links: [{ label: 'Research the web', href: '/products/mansa-agent' }, { label: 'Manage email and calendar', href: '/products/plugins' }, { label: 'Run recurring tasks', href: '/resources/tutorials/setting-up-an-automation' }] },
+        { title: 'Mansa Translate', links: [{ label: 'Text and documents', href: '/products/translate' }, { label: 'Batch translation', href: '/resources/blog/translating-whole-documents' }, { label: 'Translate files you upload', href: '/capabilities/file-and-image-upload' }] },
+        { title: 'Mansa Transcribe', links: [{ label: 'Upload audio', href: '/products/transcribe' }, { label: 'Mixed-language speech', href: '/resources/blog/following-code-switching' }, { label: 'Copy or translate text', href: '/resources/guides/transcribing-recordings' }] },
+        { title: 'Mansa TTS', links: [{ label: 'Read text aloud', href: '/products/text-to-speech' }, { label: 'Voice notes', href: '/resources/tutorials/recording-a-voice-note' }, { label: 'African accents', href: LANGS }] },
+        { title: 'Mansa Interpret', links: [{ label: 'Talk face to face', href: '/products/interpret' }, { label: 'See how it works', href: '/resources/blog/introducing-interpret' }, { label: 'Phone agents', href: '/products/voice-agents' }] },
       ],
     },
     {
@@ -80,22 +80,22 @@ export const OVERVIEW: Page = {
 export const WORK_GROUPS = ['Everyone', 'Support', 'Education', 'Healthcare', 'Finance', 'Developers'];
 export const WORK: { for: string[]; title: string; prompt: string; product: string; steps: string[] }[] = [
   { for: ['Everyone', 'Support'], title: 'Catch up on your inbox', prompt: 'Summarize today’s email and draft replies to anything urgent, in English and Yoruba.', product: 'Mansa Agent', steps: ['Reads your connected email', 'Groups messages by priority', 'Drafts replies for you to send'] },
-  { for: ['Everyone', 'Support', 'Finance'], title: 'Reply to customers in their language', prompt: 'Answer these three Hausa messages and hand off the refund request to a person.', product: 'Mansa AI', steps: ['Detects each customer’s language', 'Replies in the same mix', 'Flags the refund for a person'] },
-  { for: ['Everyone', 'Education'], title: 'Explain a topic at three levels', prompt: 'Explain photosynthesis for a class of ten-year-olds in Swahili, then add five quiz questions.', product: 'Mansa AI', steps: ['Writes the explanation', 'Checks the reading level', 'Adds a short quiz'] },
+  { for: ['Everyone', 'Support', 'Finance'], title: 'Reply to customers in their language', prompt: 'Answer these three Hausa messages and hand off the refund request to a person.', product: 'Mansa Chat', steps: ['Detects each customer’s language', 'Replies in the same mix', 'Flags the refund for a person'] },
+  { for: ['Everyone', 'Education'], title: 'Explain a topic at three levels', prompt: 'Explain photosynthesis for a class of ten-year-olds in Swahili, then add five quiz questions.', product: 'Mansa Chat', steps: ['Writes the explanation', 'Checks the reading level', 'Adds a short quiz'] },
   { for: ['Support', 'Finance'], title: 'Find out why people call', prompt: 'Transcribe these recorded Pidgin calls, then list the top reasons customers phoned.', product: 'Mansa Transcribe', steps: ['Turns each call into text', 'Groups calls by reason', 'Quotes the customer’s own words'] },
   { for: ['Education'], title: 'Write to every family', prompt: 'Translate this school newsletter into Yoruba and Igbo and keep the tone warm.', product: 'Mansa Translate', steps: ['Keeps the layout', 'Keeps names and dates as they are', 'Gives you both files back'] },
-  { for: ['Education'], title: 'Turn a lesson into audio', prompt: 'Read this Igbo lesson aloud so students can listen and revise.', product: 'Text to Speech', steps: ['Uses a natural Igbo voice', 'Reads at a steady pace', 'Gives you a file to share'] },
+  { for: ['Education'], title: 'Turn a lesson into audio', prompt: 'Read this Igbo lesson aloud so students can listen and revise.', product: 'Mansa TTS', steps: ['Uses a natural Igbo voice', 'Reads at a steady pace', 'Gives you a file to share'] },
   { for: ['Healthcare'], title: 'Explain a discharge note', prompt: 'Put this discharge note into simple Hausa and read it aloud.', product: 'Mansa Translate', steps: ['Uses plain words', 'Keeps doses and dates exact', 'Reads it aloud for the patient'] },
   { for: ['Healthcare'], title: 'Turn a visit into notes', prompt: 'Turn this consultation recording in Swahili into notes the doctor can check.', product: 'Mansa Transcribe', steps: ['Writes down both speakers', 'Summarizes in English', 'Lists the follow-up dates'] },
   { for: ['Healthcare'], title: 'Talk with a patient', prompt: 'Interpret between a nurse in English and a patient in Hausa.', product: 'Mansa Interpret', steps: ['Listens to each person', 'Says the translation aloud', 'Keeps a transcript'] },
-  { for: ['Finance'], title: 'Make loan terms clear', prompt: 'Explain these loan terms in simple Yoruba, with the total to repay.', product: 'Mansa AI', steps: ['Explains fees and interest', 'Works out the total', 'Keeps the figures from your document'] },
+  { for: ['Finance'], title: 'Make loan terms clear', prompt: 'Explain these loan terms in simple Yoruba, with the total to repay.', product: 'Mansa Chat', steps: ['Explains fees and interest', 'Works out the total', 'Keeps the figures from your document'] },
   { for: ['Developers'], title: 'Tidy your open issues', prompt: 'Group the open GitHub issues for our app and suggest what to fix first.', product: 'Mansa Agent', steps: ['Reads your connected repository', 'Groups similar issues', 'Suggests an order for you to approve'] },
   { for: ['Developers'], title: 'Translate your app text', prompt: 'Translate this file of app strings into Amharic. Keep {name} and {amount} unchanged.', product: 'Mansa Translate', steps: ['Keeps placeholders as they are', 'Keeps the file’s structure', 'Gives you a file to ship'] },
-  { for: ['Developers'], title: 'Make your first request', prompt: 'Write a script that sends a message to the Mansa Chat endpoint and prints the reply.', product: 'Mansa AI', steps: ['Writes the script', 'Explains each line', 'Adds simple error handling'] },
+  { for: ['Developers'], title: 'Make your first request', prompt: 'Write a script that sends a message to the Mansa Chat endpoint and prints the reply.', product: 'Mansa Chat', steps: ['Writes the script', 'Explains each line', 'Adds simple error handling'] },
 ];
 
 export const MANSA_AI: Page = {
-  title: 'Mansa AI', description: 'Chat in your language. Translate, transcribe and listen, all in one conversation.',
+  title: 'Mansa Chat', description: 'Chat in your language. Translate, transcribe and listen, all in one conversation.',
   sections: [
     { kind: 'custom', name: 'hero' },
     { kind: 'custom', name: 'fluent' },
@@ -104,15 +104,15 @@ export const MANSA_AI: Page = {
       kind: 'tabs', told: 'deck', id: 'work', center: true, title: 'From first question to finished work', text: 'Go deep on any document, voice note or conversation, in the language it happened in.',
       items: [
         { id: 'ask', name: 'Ask', title: '', media: { screen: 'feedback', photo: 'dusk' } },
-        { id: 'translate', name: 'Translate', title: '', media: { screen: 'translate', photo: 'orb' } },
+        { id: 'translate', name: 'Translate', title: '', media: { screen: 'translate', photo: 'savanna' } },
         { id: 'transcribe', name: 'Transcribe', title: '', media: { screen: 'transcribe', photo: 'hills' } },
-        { id: 'listen', name: 'Listen', title: '', media: { screen: 'speech', photo: 'lantern' } },
+        { id: 'listen', name: 'Listen', title: '', media: { screen: 'speech', photo: 'meadow' } },
       ],
     },
     { kind: 'custom', name: 'trusted' },
     {
       kind: 'faq', items: [
-        ['What is Mansa AI?', 'Mansa AI is a chat assistant for African languages. Ask, write, translate, transcribe and listen in one conversation.'],
+        ['What is Mansa Chat?', 'Mansa Chat is a chat assistant for African languages. Ask, write, translate, transcribe and listen in one conversation.'],
         ['Which African languages does Mansa support?', which[1]],
         different,
         ['Can I mix English and my language in one message?', 'Yes. Write or speak the way you normally do. Mansa understands every part of the message, and replies in the same mix or in a language you pick.'],
@@ -149,9 +149,9 @@ export const AI = {
   trusted: {
     title: 'Used daily by individuals, trusted by organizations',
     items: [
-      { icon: 'user', name: 'For individuals', text: 'The full power of Mansa AI, free to start.', action: { label: 'Start free', href: LINKS.app } },
-      { icon: 'users', name: 'For teams', text: 'Give every team Mansa AI and Mansa Agent to research, write, translate and follow up faster.', action: { label: 'Explore Enterprise', href: '/enterprise' } },
-      { icon: 'phone', name: 'On your phone', text: 'Mansa AI on iPhone and Android, with voice built in.', action: { label: 'Get the app', href: '/download' } },
+      { icon: 'user', name: 'For individuals', text: 'The full power of Mansa Chat, free to start.', action: { label: 'Start free', href: LINKS.app } },
+      { icon: 'users', name: 'For teams', text: 'Give every team Mansa Chat and Mansa Agent to research, write, translate and follow up faster.', action: { label: 'Explore Enterprise', href: '/enterprise' } },
+      { icon: 'phone', name: 'On your phone', text: 'Mansa Chat on iPhone and Android, with voice built in.', action: { label: 'Get the app', href: '/download' } },
     ],
   },
 } as const;
@@ -171,7 +171,7 @@ export const MANSA_AGENT: Page = {
 export const AGENT = {
   line: 'Gets it done',
   tasks: ['Compare snack supplier prices in Lagos', 'Reply to 12 customer emails in Yoruba', 'Book a call with the Kano team for Friday'],
-  about: ['Mansa Agent is a digital worker that speaks your language and uses the same tools you do.', 'It plans and carries out whole workflows, from a quick errand to work that runs for weeks.', 'Chat answers. Mansa Agent gets it done.'],
+  about: ['Mansa Agent is a digital worker that speaks your language and uses the same tools you do.', 'It plans and carries out whole workflows, from a quick errand to work that runs for weeks.', 'Mansa Chat answers. Mansa Agent gets it done.'],
   unifies: ['Web research', 'Email assistant', 'Calendar management', 'GitHub integration', 'Recurring automations', 'Long-term goals', 'Multilingual by default', 'Persistent memory'],
   demos: [{ name: 'Research', screen: 'hunting' }, { name: 'Automations', screen: 'agent' }, { name: 'Answers', screen: 'delivery' }],
   tools: [
@@ -224,18 +224,18 @@ export const INTERPRET: Page = {
         { icon: 'clock', title: 'Retention controls', text: 'Choose how long transcripts are kept, or delete them automatically.' },
         { icon: 'users', title: 'User management', text: 'Control who can start sessions, view history and share transcripts.' },
         { icon: 'link', title: 'Single sign-on', text: 'Sign in with your organization’s identity provider.' },
-        { icon: 'check', title: 'Audit logs', text: 'See who used Interpret and when, for compliance reviews.' },
+        { icon: 'check', title: 'Audit logs', text: 'See who used Mansa Interpret and when, for compliance reviews.' },
         { icon: 'globe', title: 'Data location', text: 'Options for where your data is hosted.' },
       ],
     },
     {
-      kind: 'tabs', id: 'teams', center: true, title: 'Interpret for every team across your organization',
+      kind: 'tabs', id: 'teams', center: true, title: 'Mansa Interpret for every team across your organization',
       items: [
         { id: 'healthcare', name: 'Healthcare', title: 'Help patients describe symptoms in their own words', text: 'Nurses and doctors hear the translation instantly, and both sides keep a transcript to check details later.', media: { screen: 'headache', photo: 'hills' } },
         { id: 'banking', name: 'Banking', title: 'Explain accounts and loans at the counter', text: 'Staff and customers talk through fees, forms and repayments, each in their own language.', media: { screen: 'banking', photo: 'market' } },
         { id: 'government', name: 'Government', title: 'Help citizens at the service desk', text: 'Officers explain which documents to bring and what happens next, face to face.', media: { screen: 'government', photo: 'evening' } },
         { id: 'education', name: 'Education', title: 'Talk with every parent', text: 'Teachers and families discuss progress without waiting for a relative to translate.', media: { screen: 'education', photo: 'baobab' } },
-        { id: 'retail', name: 'Retail', title: 'Serve customers in a busy shop', text: 'Answer questions about price and stock, even with traders calling out nearby.', media: { screen: 'market', photo: 'orb' } },
+        { id: 'retail', name: 'Retail', title: 'Serve customers in a busy shop', text: 'Answer questions about price and stock, even with traders calling out nearby.', media: { screen: 'market', photo: 'savanna' } },
         { id: 'ngos', name: 'NGOs', title: 'Listen to communities in the field', text: 'Program staff and residents talk directly, and the transcript goes into the report.', media: { screen: 'nonprofits', photo: 'seeds' } },
         { id: 'support', name: 'Support', title: 'Understand every caller', text: 'Support staff follow what the customer means and reply in the language the customer used.', media: { screen: 'telecoms', photo: 'night' } },
       ],
@@ -243,14 +243,14 @@ export const INTERPRET: Page = {
     { kind: 'custom', name: 'bento' },
     {
       kind: 'faq', items: [
-        ['What is Mansa Interpret?', 'Interpret lets two people who speak different languages talk out loud on one device. It listens, translates and speaks the reply.'],
+        ['What is Mansa Interpret?', 'Mansa Interpret lets two people who speak different languages talk out loud on one device. It listens, translates and speaks the reply.'],
         ['Which languages can I interpret between?', `Pick any two of the ${ALL}, or one of them and English.`],
         ['Can both people use one phone?', 'Yes. The screen splits in two, and the top half turns around so the person facing you can read it.'],
         ['Can I type instead of speaking?', 'Yes. Each person can talk or type, and the translation can be read aloud either way.'],
         ['Does it work in noisy places like markets and clinics?', 'It is designed to keep up with background noise, short replies and quick changes of speaker. Holding the phone close to the person speaking still helps.'],
         ['Are conversations saved, and who can see them?', 'Conversations are saved to your history in both languages, so you can look back or share a transcript. Teams can control who sees them.'],
-        ['How is Mansa Interpret different from Translate?', 'Interpret is for live, spoken conversations between two people. Translate is for text and documents.'],
-        ['How is Mansa Interpret priced for teams?', 'Interpret is part of the Enterprise plan. Contact sales with your team size and languages for a price.'],
+        ['How is Mansa Interpret different from Mansa Translate?', 'Mansa Interpret is for live, spoken conversations between two people. Mansa Translate is for text and documents.'],
+        ['How is Mansa Interpret priced for teams?', 'Mansa Interpret is part of the Enterprise plan. Contact sales with your team size and languages for a price.'],
       ],
     },
     { kind: 'cta', photo: 'hills', title: 'Get started with Mansa Interpret today', actions: [{ label: 'Get started', href: LINKS.app }, { label: 'Contact sales', href: LINKS.sales }] },
@@ -272,8 +272,8 @@ export const TRANSLATE: Page = {
       items: [
         { title: 'Translate text in seconds', text: `Paste a message, a post or a paragraph and get it back in ${ALL}.`, media: { screen: 'text', photo: 'hills' } },
         { title: 'Translate whole documents', text: 'Translate a whole document in one go, not just a sentence at a time.', media: { screen: 'lease', photo: 'market' } },
-        { title: 'Translate in batches', text: 'Send many files at once and track each one, or connect Mansa to Phrase TMS.', media: { screen: 'batch', photo: 'orb' } },
-        { title: 'Translate in chat or through the API', text: 'Use it in a Mansa AI conversation, or build it into your app with the Translation API.', media: { screen: 'translate-api', photo: 'dusk' } },
+        { title: 'Translate in batches', text: 'Send many files at once and track each one, or connect Mansa to Phrase TMS.', media: { screen: 'batch', photo: 'savanna' } },
+        { title: 'Translate in chat or through the API', text: 'Use it in a Mansa Chat conversation, or build it into your app with the Translation API.', media: { screen: 'translate-api', photo: 'dusk' } },
       ],
     },
     { kind: 'custom', name: 'everyday' },
@@ -299,7 +299,7 @@ export const EVERYDAY: { icon: IconName; tag: string; title: string; tries: stri
 export const TRANSCRIBE: Page = {
   title: 'Mansa Transcribe', description: `Upload audio and get clear, readable text in seconds, in ${ALL}.`,
   sections: [
-    { kind: 'hero', photo: 'night', label: 'Mansa Transcribe', title: 'Accurate speech to text for African languages', text: `Upload audio and get clear, readable text in seconds, in ${ALL}.`, actions: [{ label: 'Try Transcribe', href: LINKS.app }] },
+    { kind: 'hero', photo: 'night', label: 'Mansa Transcribe', title: 'Accurate speech to text for African languages', text: `Upload audio and get clear, readable text in seconds, in ${ALL}.`, actions: [{ label: 'Try Mansa Transcribe', href: LINKS.app }] },
     {
       kind: 'media', tone: 'dark', center: true, title: 'Built to hear it right', text: 'Trained on African voices, accents and the way people really talk.',
       items: [
@@ -323,7 +323,7 @@ export const TRANSCRIBE: Page = {
         { label: 'Journalism', title: 'Interviews', text: 'Transcribe this recorded interview in Hausa, then translate the key quotes into English.' },
         { label: 'Research', title: 'Focus groups', text: 'Transcribe our focus groups in Yoruba and Pidgin, then group what people said by theme.' },
         { label: 'Healthcare', title: 'Consultations', text: 'Turn this consultation recording in Swahili into notes the doctor can check.' },
-        { label: 'Customer support', title: 'Call recordings', text: 'Transcribe these recorded Pidgin calls, then ask Mansa AI for the top reasons customers phoned.' },
+        { label: 'Customer support', title: 'Call recordings', text: 'Transcribe these recorded Pidgin calls, then ask Mansa Chat for the top reasons customers phoned.' },
         { label: 'Education', title: 'Lessons', text: 'Transcribe this recorded Igbo lesson so students can read along and revise.' },
         { label: 'Faith and community', title: 'Sermons and talks', text: 'Transcribe Sunday’s Twi sermon and translate it into English for the newsletter.' },
       ],
@@ -332,17 +332,17 @@ export const TRANSCRIBE: Page = {
       kind: 'tabs', told: 'stops', id: 'flow', tone: 'dark', center: true, title: 'From recording to text, then wherever you need it',
       items: [
         { id: 'upload', name: 'Upload', title: 'Add a recording', text: 'Upload audio up to 50 MB from your phone or computer.', media: { screen: 'upload' } },
-        { id: 'transcribe', name: 'Transcribe', title: 'Get a clean transcript', text: 'Read it through, fix names and local terms, and copy what you need.', action: { label: 'Try Transcribe', href: LINKS.app }, media: { screen: 'board' } },
-        { id: 'translate', name: 'Translate', title: 'Read it in another language', text: 'Send the transcript to Mansa Translate for English or another language.', action: { label: 'See Translate', href: '/products/translate' }, media: { screen: 'field' } },
-        { id: 'ask', name: 'Ask Mansa AI', title: 'Pull out what matters', text: 'Ask Mansa AI to summarize it, list the decisions and find the quotes you need.', action: { label: 'Try Mansa AI', href: LINKS.app }, media: { screen: 'feedback' } },
+        { id: 'transcribe', name: 'Transcribe', title: 'Get a clean transcript', text: 'Read it through, fix names and local terms, and copy what you need.', action: { label: 'Try Mansa Transcribe', href: LINKS.app }, media: { screen: 'board' } },
+        { id: 'translate', name: 'Translate', title: 'Read it in another language', text: 'Send the transcript to Mansa Translate for English or another language.', action: { label: 'See Mansa Translate', href: '/products/translate' }, media: { screen: 'field' } },
+        { id: 'ask', name: 'Ask Mansa Chat', title: 'Pull out what matters', text: 'Ask Mansa Chat to summarize it, list the decisions and find the quotes you need.', action: { label: 'Try Mansa Chat', href: LINKS.app }, media: { screen: 'feedback' } },
       ],
     },
-    { kind: 'cta', photo: 'evening', title: 'Where every voice gets heard', actions: [{ label: 'Try Transcribe', href: LINKS.app }] },
+    { kind: 'cta', photo: 'evening', title: 'Where every voice gets heard', actions: [{ label: 'Try Mansa Transcribe', href: LINKS.app }] },
   ],
 };
 
 export const SPEECH: Page = {
-  title: 'Mansa Text to Speech', description: `Turn written text into clear, natural speech with African accents and dialects, in ${ALL}.`,
+  title: 'Mansa TTS', description: `Turn written text into clear, natural speech with African accents and dialects, in ${ALL}.`,
   sections: [
     { kind: 'custom', name: 'hero' },
     { kind: 'custom', name: 'samples' },
@@ -371,22 +371,22 @@ export const SPEECH: Page = {
       items: [
         { icon: 'chat', title: 'Mansa web app', text: 'Type or paste text and listen right away in the Mansa app.', action: { label: 'Open Mansa', href: LINKS.app } },
         { icon: 'phone', title: 'Mansa mobile apps', text: 'Create voice notes on iPhone and Android and share them anywhere.', action: { label: 'Download apps', href: '/download' } },
-        { icon: 'code', title: 'Text to Speech API', text: 'Add natural African voices to your own app or service.', action: DOCS },
+        { icon: 'code', title: 'Mansa TTS API', text: 'Add natural African voices to your own app or service.', action: DOCS },
       ],
     },
     {
       kind: 'faq', items: [
-        ['What is Mansa Text to Speech?', 'It turns written text into natural speech in African languages and accents, for reading aloud, voice notes, lessons and announcements.'],
-        ['Which languages and accents are supported?', `Text to Speech is part of the ${ALL} that Mansa covers. The supported languages page shows which languages have a voice today.`],
+        ['What is Mansa TTS?', 'It turns written text into natural speech in African languages and accents, for reading aloud, voice notes, lessons and announcements.'],
+        ['Which languages and accents are supported?', `Mansa TTS is part of the ${ALL} that Mansa covers. The supported languages page shows which languages have a voice today.`],
         ['Can I turn text into a voice note?', 'Yes. Type or paste your message, choose a language and accent, then download the audio and share it in any chat.'],
         ['Can I use the audio for my business?', 'Teams use it for radio spots, voice prompts and announcements. Check our terms, or contact sales if you plan to use it at scale.'],
-        ['Is there an API for Text to Speech?', 'Yes. The Mansa API has a Text to Speech endpoint, billed by the number of characters.'],
+        ['Is there an API for Mansa TTS?', 'Yes. The Mansa API has a TTS endpoint, billed by the number of characters.'],
         ['How is my text kept private?', 'Our privacy policy explains what is stored and how to remove it. If your organization has its own rules, talk to us first.'],
         ['How much does it cost?', 'Every plan includes monthly credits you can spend on speech. Through the API it costs $12 for 1 million characters.'],
       ],
     },
     { kind: 'custom', name: 'updates' },
-    { kind: 'cta', photo: 'evening', title: 'Give your words a voice', actions: [{ label: 'Try Text to Speech', href: LINKS.app }] },
+    { kind: 'cta', photo: 'evening', title: 'Give your words a voice', actions: [{ label: 'Try Mansa TTS', href: LINKS.app }] },
   ],
 };
 
@@ -413,7 +413,7 @@ export const VOICE_AGENTS: Page = {
     },
     { kind: 'quote', story: 'Kora Bank', tone: 'sand' },
     {
-      kind: 'split', told: 'ringing', title: 'Stay in control of every call', text: 'Decide what agents can say and do, and when a person should take over.', media: { screen: 'rules', photo: 'orb' },
+      kind: 'split', told: 'ringing', title: 'Stay in control of every call', text: 'Decide what agents can say and do, and when a person should take over.', media: { screen: 'rules', photo: 'savanna' },
       items: [
         { title: 'Rules and limits', text: 'Set the topics, actions and amounts an agent is allowed to handle.' },
         { title: 'Hand off to a person', text: 'Transfer to your team with the full transcript when a call needs it.' },
@@ -452,10 +452,10 @@ export const VOICE_AGENTS: Page = {
         ['What happens when a caller needs a person?', 'The agent transfers the call to your team with the full transcript, so the caller does not have to repeat themselves.'],
         ['Can I listen to calls and read transcripts?', 'Yes. You get recordings, transcripts and summaries in both languages. Tell callers that the call is recorded.'],
         ['How do I keep agents from saying the wrong thing?', 'Set the topics, actions and amounts an agent may handle. Anything outside them is blocked or goes to a person. Read real transcripts in the first weeks and adjust.'],
-        ['How is Mansa Voice Agents priced?', 'Voice Agents is part of the Enterprise plan. Contact sales with your call volume and languages for a price.'],
+        ['How is Mansa Voice Agents priced?', 'Mansa Voice Agents is part of the Enterprise plan. Contact sales with your call volume and languages for a price.'],
       ],
     },
-    { kind: 'cta', photo: 'lantern', title: 'Get started with Mansa Voice Agents', actions: [{ label: 'Build an agent', href: LINKS.console }, { label: 'Talk to sales', href: LINKS.sales }] },
+    { kind: 'cta', photo: 'meadow', title: 'Get started with Mansa Voice Agents', actions: [{ label: 'Build an agent', href: LINKS.console }, { label: 'Talk to sales', href: LINKS.sales }] },
   ],
 };
 

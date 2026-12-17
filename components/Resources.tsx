@@ -211,7 +211,7 @@ export function Press() {
 
 /* ---------- Supported languages ---------- */
 
-const MODES: [mode: Mode, name: string, icon: IconName][] = [['translate', 'Translate', 'translate'], ['transcribe', 'Transcribe', 'mic'], ['tts', 'Text to Speech', 'speaker']];
+const MODES: [mode: Mode, name: string, icon: IconName][] = [['translate', 'Mansa Translate', 'translate'], ['transcribe', 'Mansa Transcribe', 'mic'], ['tts', 'Mansa TTS', 'speaker']];
 const modesOf = (l: Language) => MODES.filter(([mode]) => l[mode]);
 
 export function LanguagesTop() {
@@ -271,7 +271,7 @@ export function AllVideos() {
 
 /* ---------- Use cases ---------- */
 
-const PHOTOS: Photo[] = ['market', 'pottery', 'hands', 'gourds', 'orb', 'evening', 'seeds', 'baobab', 'night', 'hills', 'grass'];
+const PHOTOS: Photo[] = ['market', 'pottery', 'hands', 'gourds', 'savanna', 'evening', 'seeds', 'baobab', 'night', 'hills', 'grass'];
 
 export function Gallery() {
   return (
