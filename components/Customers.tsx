@@ -1,16 +1,33 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
-import { CUSTOMER_COUNT, CUSTOMERS, STORIES } from '@/content/unverified';
+import { file } from '@/content/site';
+import { CUSTOMER_COUNT, LOGOS, STORIES } from '@/content/unverified';
 import { Picture } from './Screen';
 import { Eyebrow, Icon } from './ui';
+
+/** The logos of organizations that use Mansa. Each logo is drawn at the same height. */
+export function LogoList({ count }: { count?: number }) {
+  return (
+    <ul className="logo-list" aria-label="Customers and partners">
+      {LOGOS.slice(0, count).map((l) => (
+        <li key={l.name}>
+          {/* A plain img: small logos, some SVG, shown as they are. */}
+          <img src={file(l.src)} alt={l.label ? '' : l.name} width={l.width} height={l.height} loading="lazy" data-icon={l.label || undefined} />
+          {l.label && <span>{l.name}</span>}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function CustomerWall() {
   return (
     <section className="section alt" aria-labelledby="wall-title">
       <div className="wrap wall">
         <h2 id="wall-title"><b>{CUSTOMER_COUNT}</b> organizations across Africa trust Mansa</h2>
-        <ul aria-label="Customers and partners">{CUSTOMERS.map((name) => <li key={name}>{name}</li>)}</ul>
+        <LogoList />
       </div>
     </section>
   );
@@ -38,7 +55,7 @@ export function CustomerProof() {
             <div className="swap" key={lead.name}>
               <Icon name="quote" />
               <blockquote>“{lead.quote}”</blockquote>
-              <figcaption><i aria-hidden="true">{lead.person.replace('Dr. ', '').split(' ').map((w) => w[0]).join('')}</i><p><strong>{lead.person}</strong><span>{lead.role}</span></p><b>{lead.name}</b></figcaption>
+              <figcaption>{lead.avatar ? <Image className="avatar" src={file(`/img/${lead.avatar}.webp`)} alt="" width={48} height={48} /> : <i aria-hidden="true">{lead.person.replace('Dr. ', '').split(' ').map((w) => w[0]).join('')}</i>}<p><strong>{lead.person}</strong><span>{lead.role}</span></p><b>{lead.name}</b></figcaption>
             </div>
           </figure>
           {[1, 2].map((offset) => {

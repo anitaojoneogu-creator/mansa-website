@@ -2,6 +2,7 @@
 // Do not publish the site until each entry is real and you have permission to use it.
 
 import { LANGUAGE_COUNT } from './site';
+import type { Photo } from './types';
 
 export const FIGURES = [
   { value: LANGUAGE_COUNT, label: 'African languages' },
@@ -10,10 +11,22 @@ export const FIGURES = [
 ];
 
 export const CUSTOMER_COUNT = '15+';
-export const CUSTOMERS = ['Kora Bank', 'Savanna Health', 'Lumo Telecom', 'Zuri Logistics', 'Nile Learning', 'Baobab Finance', 'Harmattan Media', 'Akwaaba Foods', 'Sahel Agro', 'Ubuntu Insure', 'Kente Retail', 'Tidewater Energy'];
+// The logos Mansa named on 17 Dec 2026, each from the organization's own website. Confirm permission to show each one.
+// African Languages Lab built Mansa, All Voices is the Lab's own data platform and Base is made by IssakaAI, so only Phrase and Blackbird are outside organizations.
+export type Logo = { name: string; src: string; width: number; height: number; label?: boolean };
+export const LOGOS: Logo[] = [
+  { name: 'Phrase', src: '/logos/phrase.svg', width: 98, height: 30 },
+  { name: 'Blackbird', src: '/logos/blackbird.svg', width: 308, height: 64 },
+  { name: 'Base', src: '/logos/base.webp', width: 328, height: 120 },
+  { name: 'All Voices', src: '/logos/allvoices.webp', width: 120, height: 120, label: true }, // an app icon, so its name sits beside it, as on its own site
+  { name: 'African Languages Lab', src: '/logos/alab.webp', width: 622, height: 120 },
+];
 
-// From the six "Story" pages.
-export const STORIES = [
+// From the six "Story" pages, after a real one.
+// We Love Plants: the quote, name and photo came from Mansa on 17 Dec 2026. The result is a suggestion: confirm it with Evangeline before launch.
+export type Story = { name: string; slug: string; photo: Photo; industry: string; quote: string; person: string; role: string; result: string; avatar?: string };
+export const STORIES: Story[] = [
+  { name: 'We Love Plants', slug: 'we-love-plants', photo: 'grass', industry: 'Agriculture', quote: 'We use Mansa to find more harvest information on our plants.', person: 'Evangeline Ndukwe', role: 'We Love Plants community, on Base', result: 'Members find harvest advice for their plants in minutes, not days.', avatar: 'avatar-evangeline' },
   { name: 'Kora Bank', slug: 'kora-bank', photo: 'market', industry: 'Banking', quote: 'We answer customers in Hausa, Yoruba and Pidgin from one inbox now. Replies that took a day go out in minutes.', person: 'Adaeze Okafor', role: 'Head of Customer Experience', result: 'Replies to customers in local languages are 62% faster.' },
   { name: 'Savanna Health', slug: 'savanna-health', photo: 'hills', industry: 'Healthcare', quote: 'Patients finally understand their discharge notes. We read them aloud in their own language at the bedside.', person: 'Dr. Halima Bello', role: 'Medical Director', result: 'Three times as many patients helped in their own language.' },
   { name: 'Lumo Telecom', slug: 'lumo-telecom', photo: 'dusk', industry: 'Telecoms', quote: 'We launched in four new markets without hiring four new teams. Mansa kept our tone in every language.', person: 'Wanjiru Kamau', role: 'Marketing Director', result: 'Launches in new markets are 71% faster.' },

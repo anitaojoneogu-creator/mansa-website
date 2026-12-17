@@ -8,7 +8,6 @@ import { LanguageMixing } from '@/components/LanguageMixing';
 import { ApiSection, EveryWay, FinalCta } from '@/components/Platform';
 import { Play } from '@/components/Play';
 import { Screen, secondsOf } from '@/components/Screen';
-import { SeeItInAction } from '@/components/SeeItInAction';
 import { SCREENS } from '@/content/screens';
 import { metaOf, Schema } from '@/components/seo';
 
@@ -19,7 +18,7 @@ export default function Home() {
     <>
       <Schema path="/" />
       <Hero />
-      <SeeItInAction />
+      {/* "See Mansa in the real world" (components/SeeItInAction.tsx) is hidden for now. */}
       <LanguageMixing />
       <CustomerWall />
       <CustomerProof />

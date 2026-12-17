@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
 import type { Action, Example, Item, Page, Question, Section } from '@/content/types';
-import { CUSTOMERS, STORIES } from '@/content/unverified';
+import { STORIES } from '@/content/unverified';
+import { LogoList } from './Customers';
 import { Picture, Scene } from './Screen';
 import { StoryView } from './Stories';
 import { SideTabs, TabPanels } from './TabPanels';
@@ -89,12 +90,12 @@ function Hero({ media, photo, note, big, first, ...head }: Kind<'hero'> & { firs
   );
 }
 
-function Logos({ text, count = 6, ...box }: Kind<'logos'>) {
+function Logos({ text, count, ...box }: Kind<'logos'>) {
   return (
     <section id={box.id} className="logos sec" data-tone={box.tone ?? 'paper'}>
       <div className="wrap">
         {text && <p>{text}</p>}
-        <ul aria-label="Customers">{CUSTOMERS.slice(0, count).map((name) => <li key={name}>{name}</li>)}</ul>
+        <LogoList count={count} />
       </div>
     </section>
   );

@@ -25,6 +25,7 @@
   --sun: #faf5ea; /* the Built with Mansa scene on the homepage */
   --hill: #8b5a2b;
   --hill-dark: #6b3e1e;
+  --dusk: linear-gradient(90deg, #f3ddb0, #f3d4c1);
   --sky: linear-gradient(#f3ddaf, #e9c681);
 
   --panel-blush: #ecd9cb; /* worked examples and code panels */

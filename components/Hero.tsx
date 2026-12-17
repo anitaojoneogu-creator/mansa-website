@@ -54,12 +54,12 @@ export function Hero() {
     <section className="hero" data-running={running} aria-labelledby="hero-title">
       <div className="hero-back"><Picture name="photo-dusk" sizes="100vw" first /></div>
       <div className="wrap hero-copy">
-        <Chip>Built for how Africa actually speaks</Chip>
-        <h1 id="hero-title"><Words>Speak the way Africa speaks.</Words></h1>
+        <Chip>Mansa speaks African</Chip>
+        <h1 id="hero-title"><Words>The AI built for Africa.</Words></h1>
         <p className="lead">Mansa understands conversations the way people really talk: across {LANGUAGE_COUNT} African languages and accents, and the language mixing that happens in every sentence.</p>
         <div className="cta-row">
           <ButtonLink href={LINKS.app} variant="light" size="lg" arrow>Try Mansa</ButtonLink>
-          <ButtonLink href="#see-it" size="lg" variant="quiet">See it in action</ButtonLink>
+          <ButtonLink href="#products" size="lg" variant="quiet">See it in action</ButtonLink>
         </div>
         <div className="signal">
           <Wave bars={44} live={running} />

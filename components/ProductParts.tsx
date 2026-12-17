@@ -210,7 +210,7 @@ export function Everyday() {
 export function GrassCta() {
   return (
     <section className="grass-cta">
-      <Image src={file('/img/photo-grass.webp')} alt="" fill sizes="100vw" />
+      <Image src={file('/img/photo-grass.webp')} alt="" fill sizes="100vw" quality={90} />
       <div className="wrap"><h2>Say it once. Reach everyone.</h2><ButtonLink href={LINKS.app}>Start translating</ButtonLink></div>
     </section>
   );

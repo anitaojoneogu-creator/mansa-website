@@ -99,6 +99,8 @@ It used to look unlike the rest of the site: small bordered cards on cream, draw
 - **The hero is a wide photo.** The title sits on the sky, and the product panel rests on the photo's lower edge. The film stays in the left half of that panel.
 - **Light and dark take turns.** Never two dark sections in a row.
 - **Language mixing and Built with Mansa keep their first look.** Language mixing: cream cards, the giant 74+ and the maroon research band. Built with Mansa: light product tabs, and the phone in front of drawn hills where the sun comes up as you scroll. Both keep the dotted label, the only places it stays. The Mansa team preferred them to the photo versions (17 Dec 2026). Ask before restyling either.
+- **The Mansa API and "Every way to work in African languages" sections keep their first look too**: the API card with the sand "Start building" panel and the highlights list, and the six products joined by a line that lights up one by one (17 Dec 2026). The homepage Benchmarks section is brief: one chart and "See more" to the Leaderboard, which shows every test.
+- **The logo strip shows real logos only**, at one height, in their own colours, from `LOGOS` in `content/unverified.ts`. On a dark section each logo sits on a light tile. *Mansa*
 - **The product names are one large list.** The name in the middle of the screen is lit and the others wait, as in "What we do" on Perplexity's homepage.
 - We borrow the way they lay things out. Never their typeface, pictures or colours.
 
@@ -213,6 +215,8 @@ The photos came in `mansa-site-images` (412 exports, 16 Dec 2026). The site uses
 - **Heroes and closing bands use the photo the pack gives that page.** *Figma*
 - **Words on a photo need shade behind them.** `sections.css` adds it to heroes and closing bands. Use `--onbrand` for small text there, not `--on-dark-muted`. Check 4.5:1 against the brightest part of the photo. *Skill*
 - `photo-portrait` is a still from the film at 2.8 seconds, because the pack only has it with words on top. `photo-evening` stands in for a photo that the pack only has with a card on it.
+- `photo-orb` is cropped from the original so the glass ball isn't in it (17 Dec 2026). The photos were made again then with light sharpening at quality 86, and the site asks for quality 90.
+- **Most pack photos hold about 1,300 to 1,440 pixels of real detail**, though the files are 2,880 wide: they were enlarged before export. On a sharp laptop screen a full-width photo is stretched about twice over, and no setting fixes that. Ask the team for the original, full-size photos.
 - **A photo is never stretched past its own size.** Files are 2560px wide (evening 2880, dusk 2080), so they stay sharp on laptops that show 1.5 dots for each pixel. Always make them again from the originals in the pack, never from the files here.
 - **`pottery`, `gourds`, `hands` and `marbles` are for small cards only.** The pack has them at 776px, so they blur in a hero, a cover, a video still or a wide tab. Ask for larger ones.
 - **No blurred photos, not even as decoration,** and don't use `grass` as a main picture: its background is out of focus. Why: people read both as a mistake. *Mansa*
@@ -241,7 +245,7 @@ Answers to the pointer are in [styles/interaction.css](styles/interaction.css), 
 
 ### Scrolling
 
-- **Sections move in layers.** Titles are far away and move least, pictures are near and move most, and photos drift inside their frames. Distances are set with `--depth`: 1.25 to 2.25rem on a desktop, .5rem on a phone. *Mansa*
+- **Sections move in layers.** Titles are far away and move least, pictures are near and move most, and photos drift inside their frames. The drift is 3% each way with a 1.07 zoom, no more, because zooming a photo softens it. Distances are set with `--depth`: 1.25 to 2.25rem on a desktop, .5rem on a phone. *Mansa*
 - **Parts arrive as you reach them,** rising 32px. This follows the scroll position, so scrolling fast never leaves an empty page behind, and anything focused from the keyboard shows at once. *Mansa, limits from Skill*
 - **Use `translate` for layers and `transform` for arrivals.** Why: they add up, so the two never fight over one property.
 - **Scroll effects are CSS only** (`animation-timeline`). A browser without it shows the finished page. Never move the page itself or take over the scroll wheel. *Skill*

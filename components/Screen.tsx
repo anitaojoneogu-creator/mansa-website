@@ -226,7 +226,7 @@ export function Screen({ title, badge, live, look, blocks, quick }: ScreenData &
 
 /** A photo that fills its box. Photos here are decoration, so they have no alt text. */
 export function Picture({ name, sizes = '(max-width: 48rem) 100vw, 75rem', first }: { name: string; sizes?: string; first?: boolean }) {
-  return <Image src={file(`/img/${name}.webp`)} alt="" fill sizes={sizes} preload={first} />;
+  return <Image src={file(`/img/${name}.webp`)} alt="" fill sizes={sizes} preload={first} quality={90} />;
 }
 
 /**

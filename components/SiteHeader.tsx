@@ -1,7 +1,7 @@
 'use client';
 
 import { type MouseEvent, useEffect, useRef, useState } from 'react';
-import { DARK_HEADER, LINKS, MENUS } from '@/content/site';
+import { DARK_HEADER, LINKS, MENUS, NAV_LINKS } from '@/content/site';
 import { usePath } from '@/hooks/usePath';
 import { ButtonLink, Go, Icon, Logo } from './ui';
 
@@ -13,7 +13,8 @@ export function SiteHeader() {
   const [open, setOpen] = useState<string | null>(null);
   const [instant, setInstant] = useState(false); // keyboard use never waits for an animation
   const [left, setLeft] = useState(0);
-  const dark = DARK_HEADER.includes(usePath());
+  const path = usePath();
+  const dark = DARK_HEADER.includes(path);
   const header = useRef<HTMLElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
 
@@ -89,6 +90,7 @@ export function SiteHeader() {
               </div>
             </div>
           ))}
+          {NAV_LINKS.map((l) => <div className="nav-item" key={l.label}><Go className="nav-trigger" href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</Go></div>)}
           <div className="nav-extra"><ButtonLink href={LINKS.app} variant="outline">Log in</ButtonLink><ButtonLink href={LINKS.sales} variant="outline">Contact sales</ButtonLink></div>
         </nav>
 

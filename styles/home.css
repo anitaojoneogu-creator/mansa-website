@@ -126,8 +126,7 @@
 /* ---------- Customers ---------- */
 .wall { text-align: center; }
 .wall h2 { font-size: var(--text-h3); line-height: 1.3; }
-.wall ul { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 1.75rem 1.5rem; margin-top: 2.5rem; }
-.wall li { color: var(--ink-muted); font-size: 1.0625rem; font-weight: 600; }
+.wall .logo-list { margin-top: 2.5rem; }
 
 .bar-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: 2.5rem; }
 .arrows { display: flex; gap: .5rem; }
@@ -140,6 +139,7 @@
 .quote blockquote { margin: 1.5rem 0 2.5rem; font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem); font-weight: 300; line-height: 1.32; letter-spacing: -.02em; text-wrap: pretty; }
 .quote figcaption { display: flex; align-items: center; gap: 1rem; margin-top: auto; padding-top: 1.6875rem; border-top: 1px solid rgb(251 248 242 / .3); }
 .quote figcaption i { display: grid; place-items: center; width: 3rem; height: 3rem; flex: none; border-radius: 50%; background: rgb(251 248 242 / .18); font-size: .875rem; font-weight: 600; }
+.quote figcaption .avatar { flex: none; width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; }
 .quote figcaption :is(strong, span) { display: block; }
 .quote figcaption span { font-weight: 300; }
 .quote figcaption b { white-space: nowrap; margin-left: auto; font-size: 1.0625rem; font-weight: 600; }
@@ -171,6 +171,8 @@
 #bench-title { max-width: 44rem; }
 .metric { margin-top: 2rem; font-size: .875rem; font-weight: 300; color: var(--ink-muted); }
 .panel { display: flex; flex-direction: column; min-height: 40rem; padding: 1.75rem 1.9375rem 1.5rem; min-width: 0; }
+.panel.brief { min-height: 0; }
+.panel.brief .metric { margin-top: 1.5rem; }
 .panel h3 { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); font-weight: 300; line-height: 1.3; }
 .legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem 1.25rem; margin-top: .5rem; font-size: .9375rem; }
 [data-model="0"] { --model: var(--maroon); }
@@ -229,24 +231,29 @@ thead th { font-weight: 600; }
 .mini-phone .phone { zoom: .68; }
 
 /* ---------- API, every way, final ---------- */
-.api { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-.api h2 + .under { margin-top: 1.25rem; font-size: var(--text-lead); }
-.build { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
-.build h3, .partner h3 { font-size: 1.375rem; font-weight: 300; }
-.partner { display: grid; justify-items: start; gap: 1.25rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line-dark); }
-.partner p, .highlights li p { font-weight: 300; color: var(--on-dark-muted); }
-.highlights ul { margin-top: 1.25rem; border-bottom: 1px solid var(--line-dark); }
-.highlights li { display: flex; align-items: baseline; gap: 1.25rem; padding-block: 1.25rem; border-top: 1px solid var(--line-dark); }
-.highlights h3 { font-size: 1.125rem; }
-.highlights .icon { translate: 0 .1875rem; font-size: 1.375rem; color: var(--gold); }
+.api { display: grid; grid-template-columns: 30rem 1fr; gap: 3.75rem; align-items: start; }
+.build { display: grid; gap: 2rem; margin-top: 3.5rem; padding: 1.5rem; border-radius: 1.5rem; background: var(--dusk); }
+.build .cta-row { gap: .625rem; }
+.build .btn { padding-inline: 1.3125rem; }
+.build h3 { font-size: 1.375rem; font-weight: 300; }
+.partner { display: flex; align-items: center; gap: 1rem; margin-top: 1.25rem; padding: 1.375rem 1.5rem; border-radius: 1.5rem; }
+.partner h3 { font-size: .9375rem; font-weight: 600; }
+.partner p, .highlights li p { font-size: .8125rem; font-weight: 300; color: var(--ink-muted); }
+.partner .btn { margin-left: auto; }
+.highlights { padding: 1.625rem 1.6875rem .875rem; }
+.highlights ul { margin-top: 1.25rem; }
+.highlights li { display: flex; align-items: center; gap: 1.125rem; min-height: 5rem; }
+.highlights li + li { border-top: 1px solid var(--line); }
 
 .center-head { display: grid; justify-items: center; text-align: center; }
 .section > .wrap > .center-head + .framed { margin-top: 2rem; margin-inline: auto; }
-/* The products as one large list. The name in the middle of the screen is lit and the others wait (motion.css). */
-.ways { margin-top: clamp(2.5rem, 1rem + 4vw, 4.5rem); text-align: center; }
-.ways a { display: block; padding-block: clamp(.75rem, .4rem + 1vw, 1.25rem); transition: color var(--smooth) var(--ease-out); }
-.ways h3 { font-size: clamp(2.5rem, 1.2rem + 5.4vw, 5.5rem); font-weight: 300; line-height: 1.1; letter-spacing: -.04em; }
-.ways p { margin-top: .375rem; font-size: 1.125rem; font-weight: 300; color: var(--ink-muted); }
+.ways { isolation: isolate; display: grid; grid-template-columns: repeat(6, 1fr); margin: 4.5rem calc(-1 * min(3.125rem, var(--gutter))) 0; }
+.ways li { position: relative; }
+.ways li + li::before { content: ""; position: absolute; top: 1.875rem; right: 50%; z-index: -1; width: 100%; border-top: 2px solid var(--line); }
+.ways a { position: relative; display: grid; justify-items: center; padding: 0 1rem; text-align: center; }
+.ways i { display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--maroon); font-size: 1.375rem; transition: background-color var(--smooth) var(--ease-out), color var(--smooth) var(--ease-out); }
+.ways h3 { margin-top: 1.25rem; font-size: 1.3125rem; font-weight: 300; }
+.ways p { max-width: 11rem; margin-top: .25rem; font-size: .8125rem; font-weight: 300; color: var(--ink-muted); }
 
 .photo-cta.final { min-height: 38rem; }
 .photo-cta.final:has(> img)::after { background: radial-gradient(46rem 26rem at 50% 50%, rgb(28 19 14 / .58) 30%, rgb(28 19 14 / .12)); }
@@ -295,7 +302,7 @@ thead th { font-weight: 600; }
 @media (hover: hover) and (pointer: fine) {
   .mini:hover { border-color: var(--line-strong); }
   .mini:hover > .icon, .more:hover .icon { transform: translateX(3px); }
-  .ways a:hover { color: var(--maroon); }
+  .ways a:hover i { background: var(--maroon); color: var(--onbrand); }
   .topics label:hover { border-color: var(--line-strong); }
   .topics label:has(:checked):hover { border-color: var(--maroon); }
   .group:hover .tip { opacity: 1; visibility: visible; }

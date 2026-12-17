@@ -39,7 +39,8 @@ export const OVERVIEW: Page = {
       ],
     },
     { kind: 'custom', name: 'work' },
-    { kind: 'custom', name: 'voices' },
+    // "People who work in their language" (Voices in components/ProductParts.tsx) is hidden for now. Put this line back to show it:
+    // { kind: 'custom', name: 'voices' },
     {
       kind: 'features', tone: 'dark', title: 'Change the way you work', look: 'numbered',
       items: [

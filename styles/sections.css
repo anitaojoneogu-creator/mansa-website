@@ -68,8 +68,14 @@
 .logos { padding-block: 0 var(--section); text-align: center; }
 .hero-page[data-tone="cream"] + .logos { padding-top: 3.5rem; }
 .logos p { margin-bottom: 1.75rem; font-size: .9375rem; font-weight: 300; color: var(--ink-muted); }
-.logos ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem 2.625rem; font-size: .9375rem; font-weight: 600; color: var(--ink-muted); }
-.logos[data-tone="dark"] :is(p, ul) { color: var(--on-dark-muted); }
+.logos[data-tone="dark"] p { color: var(--on-dark-muted); }
+
+/* Logos: one height, their own colours. On a dark section each sits on a light tile, because three of them are dark ink. */
+.logo-list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem 3.5rem; }
+.logo-list li { display: flex; align-items: center; gap: .625rem; font-size: 1.0625rem; font-weight: 600; color: var(--ink); }
+.logo-list img { width: auto; height: 2rem; }
+.logo-list img[data-icon] { height: 2.25rem; border-radius: .5rem; }
+[data-tone="dark"] .logo-list li { padding: .875rem 1.25rem; border-radius: var(--r-md); background: var(--bg-offwhite); }
 
 /* ---------- Grids ---------- */
 .grid { display: grid; gap: clamp(2rem, 1.5rem + 1.5vw, 3rem) clamp(1.25rem, .5rem + 2vw, 2rem); }
@@ -266,7 +272,8 @@
   [data-tone="dark"] .framed [aria-selected="false"] { background: var(--bg-espresso-light); }
   [data-boxed="true"] .framed { margin-inline: 0; padding-inline: 0; }
   .side-list [role="tab"] { padding: 1rem 1.25rem; }
-  .logos ul { gap: 1rem 1.75rem; }
+  .logo-list { gap: 1.25rem 2rem; }
+  .logo-list img { height: 1.625rem; }
   .faq-list details > p { padding-right: 0; }
   .photo-cta { min-height: 20rem; padding-block: 4rem; }
 }

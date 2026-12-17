@@ -23,7 +23,7 @@
 
 /* 1. These lift. */
 :is(
-  .grid[data-look="card"] > li, :is(.grid, .bento-grid) > .quote-card, .resource-cards > li, .link-card, .stats > div, .prompt-card, .proof > .result, .bento > .card, .mini,
+  .grid[data-look="card"] > li, :is(.grid, .bento-grid) > .quote-card, .resource-cards > li, .link-card, .stats > div, .prompt-card, .proof > .result, .bento > .card, .mini, .card:is(.partner, .highlights),
   .plan-cards > li, .tiers > li, .proof-cards > *, .task-card, .plugin-card, .greetings li > div, .workshops > li, .wall-columns li[data-made], .topics label, .social-cards a, .guide-rows .row-link, .prompt-link
 ) {
   --edge: var(--line-strong);

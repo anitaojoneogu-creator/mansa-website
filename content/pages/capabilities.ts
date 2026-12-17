@@ -54,7 +54,7 @@ export const CAPABILITIES: Record<string, Page> = {
   'file-and-image-upload': {
     title: 'File and image upload', description: 'Attach a document, a photo or a spreadsheet in Mansa AI or Mansa Agent and ask about it in your language.', crumbs: crumbs('File and image upload'),
     sections: [
-      { kind: 'hero', big: true, label: 'File and image upload', title: 'Bring your files into the conversation', text: 'Attach a document, a photo or a spreadsheet in Mansa AI or Mansa Agent and ask about it in your language. Summaries, translations and answers come back in the language you choose.', actions: [TRY, { label: 'See examples', href: '#examples' }], media: { screen: 'contract' } },
+      { kind: 'hero', big: true, label: 'File and image upload', title: 'Bring your files into the conversation', text: 'Attach a document, a photo or a spreadsheet in Mansa AI or Mansa Agent and ask about it in your language. Summaries, translations and answers come back in the language you choose.', actions: [TRY, { label: 'See examples', href: '#examples' }], media: { screen: 'contract', photo: 'lantern' } },
       {
         kind: 'features', label: 'What you can bring', title: 'Documents, sheets and photos, in one chat', text: 'Works in Mansa AI and Mansa Agent. Documents, spreadsheets and images up to 50 MB per file.', columns: 4, look: 'rule',
         items: [
@@ -98,7 +98,7 @@ export const CAPABILITIES: Record<string, Page> = {
   'language-mixing': {
     title: 'Language mixing', description: `Mix English with Yoruba, Pidgin, Swahili or any of ${ALL} in one message.`, crumbs: crumbs('Language mixing'),
     sections: [
-      { kind: 'hero', big: true, label: 'Language mixing', title: 'Speak the way you actually speak', text: `Mix English with Yoruba, Pidgin, Swahili or any of ${ALL} in one message. Mansa understands every part and keeps up.`, actions: [TRY, { label: 'See examples', href: '#examples' }], media: { screen: 'landlord' } },
+      { kind: 'hero', big: true, label: 'Language mixing', title: 'Speak the way you actually speak', text: `Mix English with Yoruba, Pidgin, Swahili or any of ${ALL} in one message. Mansa understands every part and keeps up.`, actions: [TRY, { label: 'See examples', href: '#examples' }], media: { screen: 'landlord', photo: 'dusk' } },
       {
         kind: 'tiles',
         items: [
@@ -145,7 +145,7 @@ export const CAPABILITIES: Record<string, Page> = {
   'reply-language': {
     title: 'Reply language', description: `Ask in any language and choose how Mansa replies. Leave it on Auto, or pick one of ${ALL}.`, crumbs: crumbs('Reply language'),
     sections: [
-      { kind: 'hero', big: true, label: 'Reply language', title: 'Get answers in the language you choose', text: `Ask in any language and choose how Mansa replies. Leave it on Auto to match you, or pick one of ${ALL}.`, actions: [TRY, { label: 'See languages', href: '/resources/supported-languages' }], media: { screen: 'reply-hausa' } },
+      { kind: 'hero', big: true, label: 'Reply language', title: 'Get answers in the language you choose', text: `Ask in any language and choose how Mansa replies. Leave it on Auto to match you, or pick one of ${ALL}.`, actions: [TRY, { label: 'See languages', href: '/resources/supported-languages' }], media: { screen: 'reply-hausa', photo: 'baobab' } },
       {
         kind: 'tiles',
         items: [

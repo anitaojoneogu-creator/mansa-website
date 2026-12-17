@@ -79,6 +79,9 @@ export const MENUS: Menu[] = [
   },
 ];
 
+// Plain links in the top bar, after the menus.
+export const NAV_LINKS: NavLink[] = [link('Leaderboard', '/resources/leaderboard')];
+
 const [products, , enterprise] = MENUS;
 export const FOOTER: { title: string; groups: { title?: string; links: NavLink[] }[] }[] = [
   { title: 'Products', groups: [{ links: [...products.columns[0].links, ...products.columns[3].links] }] },
