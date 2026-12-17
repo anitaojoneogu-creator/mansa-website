@@ -215,7 +215,7 @@ The photos came in `mansa-site-images` (412 exports, 16 Dec 2026). The site uses
 - **Heroes and closing bands use the photo the pack gives that page.** *Figma*
 - **Words on a photo need shade behind them.** `sections.css` adds it to heroes and closing bands. Use `--onbrand` for small text there, not `--on-dark-muted`. Check 4.5:1 against the brightest part of the photo. *Skill*
 - `photo-portrait` is a still from the film at 2.8 seconds, because the pack only has it with words on top. `photo-evening` stands in for a photo that the pack only has with a card on it.
-- `photo-orb` is cropped from the original so the glass ball isn't in it (17 Dec 2026). The photos were made again then with light sharpening at quality 86, and the site asks for quality 90.
+- `photo-orb` and `photo-lantern` are cropped from the originals so the glass ball and the glowing globe aren't in them (17 Dec 2026). The photos were made again then with light sharpening at quality 86, and the site asks for quality 90.
 - **Most pack photos hold about 1,300 to 1,440 pixels of real detail**, though the files are 2,880 wide: they were enlarged before export. On a sharp laptop screen a full-width photo is stretched about twice over, and no setting fixes that. Ask the team for the original, full-size photos.
 - **A photo is never stretched past its own size.** Files are 2560px wide (evening 2880, dusk 2080), so they stay sharp on laptops that show 1.5 dots for each pixel. Always make them again from the originals in the pack, never from the files here.
 - **`pottery`, `gourds`, `hands` and `marbles` are for small cards only.** The pack has them at 776px, so they blur in a hero, a cover, a video still or a wide tab. Ask for larger ones.
