@@ -18,12 +18,20 @@ The contact, sales and newsletter forms send through Formspree (formspree.io), s
 To switch them on, someone who can read info@africanlanguageslab.com does this once:
 
 1. Sign up at formspree.io with info@africanlanguageslab.com, and confirm the email Formspree sends.
-2. Create a form called **Enquiries**. Formspree sends each enquiry to that inbox.
-3. Create a second form called **Newsletter**. In its settings, turn off email notifications if you don't want an email per sign-up. The sign-ups stay in Formspree, and you can export them as a spreadsheet.
-4. Copy each form's address (like `https://formspree.io/f/abcdwxyz`) into `FORMS` in `content/site.ts`: Enquiries goes in `enquiry`, Newsletter in `list`.
-5. Send one test from the live site. Formspree may ask you to confirm the site the first time.
+2. Create a form called **Enquiries**. Formspree emails each enquiry to that inbox.
+3. Create a second form called **Newsletter**. Leave its email notifications on: each sign-up then arrives in info@ as an email. That inbox is the lasting record, because the free plan keeps submissions for only 30 days and can't export them.
+4. In each form's **Settings**, turn off reCAPTCHA under "Spam protection". The site sends forms in the background, and it already has its own trap for spam bots.
+5. In the project's **Settings**, set "Restrict to Domain" to `mymansa.ai`, so other sites can't use the forms.
+6. Copy each form's address (like `https://formspree.io/f/abcdwxyz`) into `FORMS` in `content/site.ts`: Enquiries goes in `enquiry`, Newsletter in `list`.
+7. Send one test of each from the live site.
 
-Until an address is filled in, that form opens the visitor's email app, as before. Formspree's free plan takes 50 sends a month across all forms. A paid plan raises the limit.
+Until an address is filled in, that form opens the visitor's email app, as before. The free plan takes 50 sends a month across both forms, and past that Formspree refuses them, so the form shows "That didn't go through" with the email address. Formspree's paid plans raise the limit and add export.
+
+When Mansa picks an email tool for its newsletter (see "Newsletter list" below), the newsletter form can send straight to it instead.
+
+## Newsletter list
+
+Mansa already emails everyone who signs up on chat.mymansa.ai. Keep one list in one email tool rather than combining lists by hand: connect app sign-ups to it automatically, and add the website's newsletter sign-ups to it, tagged "website". The tool then handles unsubscribes and consent in one place.
 
 ## What is on hold
 

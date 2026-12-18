@@ -23,7 +23,7 @@ export const CONTACT_EMAIL = 'info@africanlanguageslab.com';
 /**
  * Where the forms send, on Formspree (formspree.io), so nobody's email app opens.
  * `enquiry`: contact and sales forms. Formspree emails each one to info@africanlanguageslab.com.
- * `list`: the newsletter, waiting lists and event seats. Formspree keeps them as a list you can export as a spreadsheet.
+ * `list`: the newsletter, waiting lists and event seats. Formspree emails each one to info@ too, which is the lasting record (the free plan keeps them 30 days).
  * Paste each form's address, like 'https://formspree.io/f/abcdwxyz'. While one is empty, its forms open the visitor's
  * email app instead, as they did before. Set-up steps: "Forms" in LAUNCH-HOLD.md.
  */
