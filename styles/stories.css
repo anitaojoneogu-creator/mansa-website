@@ -162,7 +162,7 @@
     }
 
     /* ---------- Sections that hold still. They need room, so only on a computer ---------- */
-    @media (min-width: 62.01rem) and (min-height: 38rem) {
+    @media (min-width: 62.01rem) and (min-height: 33rem) {
       .story:has(> .pin) { --room: calc(100svh - 4.4375rem); height: var(--long, 340svh); padding: 0; view-timeline: --story; }
       .story > .pin { position: sticky; top: 4.4375rem; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; height: var(--room); overflow: clip; }
       /* Each mark is an equal part of the way. */
@@ -258,6 +258,10 @@
       .side + .side > p { margin-left: auto; border-radius: 1.25rem 1.25rem .375rem 1.25rem; animation-range: contain 30% contain 40%; }
       .side small { color: var(--maroon); }
       .meet > .play { animation: become linear both; animation-timing-function: var(--ease-out); animation-timeline: --story; animation-range: contain 52% contain 74%; }
+      /* The window keeps its own height, so on a laptop screen it shrinks to fit, as on the Mansa Agent page. */
+      @media (max-height: 45rem) { .meet > .play { zoom: .9; } }
+      @media (max-height: 40rem) { .meet > .play { zoom: .8; } }
+      @media (max-height: 36rem) { .meet > .play { zoom: .7; } }
 
       .places { --long: 400svh; --part: 33.33%; background: var(--bg-offwhite); }
       .places .pin { background: var(--bg-espresso); animation: open-wide linear both; animation-timeline: --story; animation-range: entry 40% contain 6%; }

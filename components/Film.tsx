@@ -6,8 +6,8 @@ import { Icon } from './ui';
 
 /** Is someone saving data? */
 export const saving = () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-/** A phone needs only the lighter copy. */
-const small = () => Math.min(innerWidth, innerHeight) < 600 || saving();
+/** A phone needs only the lighter copy. The screen decides, not the window, so a short laptop window still gets the full film. */
+const small = () => Math.min(screen.width, screen.height) < 600 || saving();
 
 /**
  * A button that opens the whole film, with sound, in a window over the page. The captions are part of the picture.

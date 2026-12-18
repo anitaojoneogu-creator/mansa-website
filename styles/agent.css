@@ -125,7 +125,7 @@
     .agent-end { view-timeline: --end; }
     .agent-orb { animation: descend linear both; animation-timeline: --end; animation-range: entry 10% cover 55%; }
 
-    @media (min-width: 62.01rem) and (min-height: 40rem) {
+    @media (min-width: 62.01rem) and (min-height: 33rem) {
       .orbit { height: 340svh; view-timeline: --orbit; }
       .orbit-pin { position: sticky; top: 4.4375rem; align-content: center; gap: 1.5rem; height: calc(100svh - 4.4375rem); padding: 0; }
       .orbit-ring { display: block; position: absolute; left: 50%; top: 50%; width: 84rem; height: 68svh; translate: -50% -50%; border: 1px solid var(--line); border-radius: 50%; mask: linear-gradient(90deg, transparent, black 25% 75%, transparent); animation: orbit-show linear both; animation-timeline: --orbit; animation-range: entry 40% contain 50%; }
@@ -158,6 +158,11 @@
       .step-shot { position: absolute; inset: 0 0 0 38%; display: grid; align-items: center; margin: 0; visibility: hidden; }
       .agent-steps li[data-on] .step-shot { visibility: visible; animation: rise-far 500ms var(--ease-out); }
       .step-shot .app-window { min-height: 31rem; grid-template-columns: 11.5rem minmax(0, 1fr); }
+
+      /* Laptop screens (1366 × 768 leaves about 600px of page) still get both stories: the whole picture shrinks to fit, as drawn. */
+      @media (max-height: 45rem) { :is(.orbit-pin > :not(.orbit-ring, .orbit-words), .steps-pin > .wrap) { zoom: .9; } }
+      @media (max-height: 40rem) { :is(.orbit-pin > :not(.orbit-ring, .orbit-words), .steps-pin > .wrap) { zoom: .8; } }
+      @media (max-height: 36rem) { :is(.orbit-pin > :not(.orbit-ring, .orbit-words), .steps-pin > .wrap) { zoom: .7; } }
     }
   }
 }
