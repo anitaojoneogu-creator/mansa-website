@@ -179,6 +179,8 @@ export const FOOTER_WORDS: [path: string, words: string, dark?: boolean][] = [
 export const DARK_HEADER = ['/', '/products/mansa-ai', '/products/transcribe', '/products/voice-agents', '/products/mansa-nano', '/enterprise', '/enterprise/api'];
 
 // Pages the menus link to that have no design yet. Each shows a "Coming soon" page.
+// Every menu link has a real page now, and a static export can't build a route with no pages, so the route is parked in
+// app/(site)/_unused/[...slug]. If this list gets an entry again, move that folder back to app/(site)/[...slug].
 export const PAGES = new Map<string, string>(
   [...MENUS.flatMap((m) => [...m.columns.flatMap((c) => c.links), ...m.actions]), ...FOOTER.flatMap((c) => c.groups.flatMap((g) => g.links))]
     .filter((l) => /^\/(developers|download)/.test(l.href))
