@@ -1,7 +1,8 @@
 import type { Photo } from './types';
 
-// Academy tutorials and event recordings. None of the videos are published yet. When one is, add its address as `url`
-// and its page gets a "Watch the video" button.
+// Academy tutorials and event recordings.
+// A tutorial shows on the site only once it has a real video in `media` (files in public/video/guides). The rest wait here.
+// The Chat, Translate and TTS explainers came from the team's Drive folder on 18 Dec 2026.
 export type Video = {
   shelf: 'tutorials' | 'events';
   slug: string;
@@ -15,6 +16,8 @@ export type Video = {
   photo: Photo;
   screen: string;
   url?: string;
+  /** The video file and its poster frame, in public. */
+  media?: { src: string; poster: string };
   /** On hold until confirmed: kept here, left off the site. See LAUNCH-HOLD.md. */
   hold?: true;
   more: string[];
@@ -31,10 +34,11 @@ const ALL_VIDEOS: Video[] = [
     more: ['setting-up-an-automation', 'connecting-email-and-calendar', 'your-first-chat'],
   },
   {
-    shelf: 'tutorials', slug: 'your-first-chat', topic: 'Getting started', title: 'Your first chat in Mansa Chat', time: '2:14', photo: 'market', screen: 'ai',
-    about: 'Start your first conversation in Mansa Chat, ask in your own language and get an answer you can use.',
-    learn: ['Where to type or speak your question', 'How to mix two languages in one message', 'How to copy, share or continue an answer'],
-    chapters: [['Opening Mansa Chat', '0:00'], ['Asking in your language', '0:30'], ['Mixing languages', '1:15'], ['Sharing the answer', '1:50']],
+    shelf: 'tutorials', slug: 'your-first-chat', topic: 'Getting started', title: 'Your first chat in Mansa Chat', time: '1:55', photo: 'market', screen: 'ai',
+    media: { src: '/video/guides/mansa-chat.mp4', poster: '/video/guides/mansa-chat.webp' },
+    about: 'Kofi takes a tour of Mansa Chat: asking in Yoruba, following up in English, writing for the right person, searching the web and turning notes into a plan.',
+    learn: ['How to start a chat from your workspace', 'How to ask in Yoruba and follow up in English', 'How to get answers with web sources, summaries and plans'],
+    chapters: [['Your workspace', '0:12'], ['Asking in Yoruba, following up in English', '0:22'], ['Writing for the right person', '0:42'], ['Searching the web with sources', '1:07'], ['Summarizing into a plan', '1:27']],
     more: ['choosing-your-reply-language', 'translating-a-document', 'recording-a-voice-note'],
   },
   {
@@ -45,17 +49,19 @@ const ALL_VIDEOS: Video[] = [
     more: ['your-first-chat', 'translating-a-document', 'recording-a-voice-note'],
   },
   {
-    shelf: 'tutorials', slug: 'translating-a-document', topic: 'Getting started', title: 'Translating a document', time: '2:31', photo: 'dusk', screen: 'translate',
-    about: 'Translate a whole document in Mansa Translate and keep its layout, tone and meaning.',
-    learn: ['How to upload a document up to 50 MB', 'How to add context like audience and tone', 'How to download the translated file'],
-    chapters: [['Uploading a file', '0:00'], ['Choosing languages', '0:45'], ['Adding context', '1:20'], ['Downloading the result', '2:05']],
+    shelf: 'tutorials', slug: 'translating-a-document', topic: 'Getting started', title: 'Translating text and documents', time: '2:18', photo: 'dusk', screen: 'translate',
+    media: { src: '/video/guides/mansa-translate.mp4', poster: '/video/guides/mansa-translate.webp' },
+    about: 'A walk through Mansa Translate: choosing languages and a tone, translating a message, and working with documents, a glossary and context.',
+    learn: ['How to choose the languages and switch direction', 'How the four tones change a translation: Precise, Natural, Expressive and Formal', 'Where to find document translations, the glossary and context'],
+    chapters: [['Choosing languages', '0:20'], ['Picking a tone', '0:30'], ['Translating a message', '0:38'], ['Switching direction', '1:03'], ['Documents and history', '1:27'], ['Glossary and context', '1:39']],
     more: ['transcribing-an-interview', 'choosing-your-reply-language', 'using-the-mansa-api'],
   },
   {
-    shelf: 'tutorials', slug: 'recording-a-voice-note', topic: 'Getting started', title: 'Recording a voice note', time: '1:47', photo: 'meadow', screen: 'speech',
-    about: 'Turn a written message into a natural voice note in an African language or accent.',
-    learn: ['How to type or paste your message', 'How to choose a language and accent', 'How to download and share the audio'],
-    chapters: [['Writing the message', '0:00'], ['Choosing a voice', '0:35'], ['Downloading the note', '1:15']],
+    shelf: 'tutorials', slug: 'recording-a-voice-note', topic: 'Getting started', title: 'Turning text into speech', time: '1:16', photo: 'meadow', screen: 'speech',
+    media: { src: '/video/guides/mansa-tts.mp4', poster: '/video/guides/mansa-tts.webp' },
+    about: 'Kofi turns a message into speech with Mansa TTS on his phone, then tries it in a different voice.',
+    learn: ['How to open Mansa TTS and type your message', 'How to choose a language and a voice', 'How to convert it to speech and listen'],
+    chapters: [['Opening Mansa TTS', '0:26'], ['Choosing a language and voice', '0:34'], ['Listening', '0:46'], ['Trying another voice', '1:02']],
     more: ['your-first-chat', 'translating-a-document', 'transcribing-an-interview'],
   },
   {
@@ -163,7 +169,10 @@ const ALL_WORKSHOPS: Workshop[] = [
 
 // The event recordings and both workshops are on hold (sample hosts and speakers), so the Events page is too. See LAUNCH-HOLD.md.
 export const WORKSHOPS = ALL_WORKSHOPS.filter((w) => !w.hold);
-const keptVideos = ALL_VIDEOS.filter((x) => !x.hold);
+// Tutorials without a real video yet wait offstage, so there are no placeholders.
+const keptVideos = ALL_VIDEOS.filter((x) => !x.hold && (x.shelf !== 'tutorials' || x.media));
+/** The tutorial levels that have videos. */
+export const VIDEO_LEVELS = LEVELS.filter((l) => keptVideos.some((x) => x.shelf === 'tutorials' && x.topic === l));
 /** True when a session with this slug is on the site. */
 export const hasSession = (slug: string) => WORKSHOPS.some((w) => w.slug === slug) || keptVideos.some((x) => x.slug === slug);
 export const VIDEOS: Video[] = keptVideos.map((x) => ({ ...x, more: x.more.filter(hasSession) }));
@@ -174,11 +183,11 @@ export function whenOf(w: Workshop) {
 }
 
 /** What a card needs to show any session, live or recorded. */
-export type Session = { slug: string; href: string; title: string; label: string; topic: string; note?: string; time: string; photo: Photo; screen: string };
+export type Session = { slug: string; href: string; title: string; label: string; topic: string; note?: string; time: string; photo: Photo; screen: string; image?: string };
 
 export function sessionOf(slug: string): Session {
   const live = WORKSHOPS.find((w) => w.slug === slug);
   if (live) return { slug, href: `/resources/events/${slug}`, title: live.title, label: 'Live workshop', topic: 'Live workshop', note: whenOf(live).short, time: `${live.minutes} min`, photo: live.photo, screen: live.screen };
-  const { shelf, title, topic, host, time, photo, screen } = VIDEOS.find((v) => v.slug === slug)!;
-  return { slug, href: `/resources/${shelf}/${slug}`, title, label: shelf === 'events' ? topic : 'Mansa Academy', topic, note: host ?? topic, time, photo, screen };
+  const { shelf, title, topic, host, time, photo, screen, media } = VIDEOS.find((v) => v.slug === slug)!;
+  return { slug, href: `/resources/${shelf}/${slug}`, title, label: shelf === 'events' ? topic : 'Mansa Academy', topic, note: host ?? topic, time, photo, screen, image: media?.poster };
 }

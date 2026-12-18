@@ -11,6 +11,20 @@ Checked 18 December 2026 against Mansa's own docs (platform.mymansa.ai/docs) and
 - **Single lines** are swapped for a comment that says "on hold" and points here. Search the code for `on hold` to find them all.
 - `onSite()` in `content/hold.ts` drops any link that points at a held page, so lists of links stay clean on their own.
 
+## Forms
+
+The contact, sales and newsletter forms send through Formspree (formspree.io), so nobody's email app opens. After sending, a form says "Subscribed" or thanks the visitor where it stands. Every footer has a newsletter box.
+
+To switch them on, someone who can read info@africanlanguageslab.com does this once:
+
+1. Sign up at formspree.io with info@africanlanguageslab.com, and confirm the email Formspree sends.
+2. Create a form called **Enquiries**. Formspree sends each enquiry to that inbox.
+3. Create a second form called **Newsletter**. In its settings, turn off email notifications if you don't want an email per sign-up. The sign-ups stay in Formspree, and you can export them as a spreadsheet.
+4. Copy each form's address (like `https://formspree.io/f/abcdwxyz`) into `FORMS` in `content/site.ts`: Enquiries goes in `enquiry`, Newsletter in `list`.
+5. Send one test from the live site. Formspree may ask you to confirm the site the first time.
+
+Until an address is filled in, that form opens the visitor's email app, as before. Formspree's free plan takes 50 sends a month across all forms. A paid plan raises the limit.
+
 ## What is on hold
 
 ### Sample customers from the Figma
@@ -23,8 +37,9 @@ Checked 18 December 2026 against Mansa's own docs (platform.mymansa.ai/docs) and
 | "62% faster replies at Kora Bank" on Mansa Interpret | `Bento` in `components/ProductParts.tsx` | Now shows the We Love Plants quote and "100% research backed" |
 | "Trusted by teams across Africa" on Mansa for Enterprise | `Proof` in `components/EnterpriseParts.tsx` | Comes back when Kora Bank, Sahel Agro and Savanna Health are real |
 | "15+ organizations across Africa trust Mansa" | `CUSTOMER_COUNT` in `content/unverified.ts`, used in `components/Customers.tsx` | Heading now reads "Organizations building with Mansa" |
+| The Customers page, `/enterprise/customers` (logos, We Love Plants quote) | `app/(site)/_on-hold/enterprise/customers/page.tsx`. Links were in the Enterprise and Resources menus, the footer and "Read customer stories" on Mansa Interpret | Move the page back and put the links back. Held on request on 18 Dec 2026 |
 
-The Customers page now shows the logos and the We Love Plants quote.
+The logo strip on the homepage stays.
 
 ### Leaderboard
 
@@ -99,11 +114,11 @@ Still up: *Introducing Mansa Interpret*, *Mansa Agent connectors*, *Why African 
 **Other things to know:**
 
 - **Languages.** TechCabal reported about 30 languages in production and data for more than 70. The site says "74+ African languages" throughout. That figure was confirmed, but someone may ask about the difference.
-- **Tutorials.** None of the Mansa Academy videos on the Tutorials page are published yet (see `content/videos.ts`). The pages show what each video covers, but there is nothing to watch. Add each video's address as `url` when it is ready.
+- **Tutorials.** Three tutorials play Mansa's own guide videos (from the team's Drive folder): *Your first chat*, *Translating text and documents* and *Turning text into speech*. The files are in `public/video/guides/`. The other seven tutorials are hidden until they have a video. To bring one back, give it `media` in `content/videos.ts`.
 - **Native-speaker check.** Every African-language phrase on the product screens, in the hero transcript and in examples still needs a native speaker to check it (see `content/screens.ts`, `content/film.ts` and `content/products.ts`).
 
 ## Carried over from the current live site
 
 - **Privacy Policy and Terms of Service** at `/privacy` and `/terms`, word for word, with the Ghana and United States versions. Keep these addresses: Mansa's Google sign-in points to the privacy policy. The words are in `content/legal.ts`.
 - **Analytics:** Google Tag Manager, Google Analytics and Amplitude, with the same IDs, in `components/Analytics.tsx`. They run only on mymansa.ai, so previews and staging don't count as visits.
-- **Old addresses:** the live repo's `firebase.json` redirects every address the old site had (`/ai`, `/tts`, `/resources/customer-stories`, the old use-case pages and so on) to the closest new page.
+- **Old addresses:** the live repo's `firebase.json` redirects every address the old site had (`/ai`, `/tts`, the old use-case pages and so on; `/resources/customer-stories` goes to `/enterprise` while Customers is held) to the closest new page.

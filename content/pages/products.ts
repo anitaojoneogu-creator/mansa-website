@@ -53,7 +53,7 @@ export const OVERVIEW: Page = {
       kind: 'features', id: 'capabilities', title: 'See what Mansa can do',
       items: [
         { title: 'Mansa Chat', links: [{ label: 'Ask in any language', href: '/products/mansa-ai' }, { label: 'Mix languages', href: '/capabilities/language-mixing' }, { label: 'Choose the reply language', href: '/capabilities/reply-language' }] },
-        { title: 'Mansa Agent', links: [{ label: 'Research the web', href: '/products/mansa-agent' }, { label: 'Manage email and calendar', href: '/products/plugins' }, { label: 'Run recurring tasks', href: '/resources/tutorials/setting-up-an-automation' }] },
+        { title: 'Mansa Agent', links: [{ label: 'Research the web', href: '/products/mansa-agent' }, { label: 'Manage email and calendar', href: '/products/plugins' }, { label: 'Run recurring tasks', href: '/resources/guides/mansa-agent' }] },
         { title: 'Mansa Translate', links: [{ label: 'Text and documents', href: '/products/translate' }, { label: 'Batch translation', href: '/resources/blog/translating-whole-documents' }, { label: 'Translate files you upload', href: '/capabilities/file-and-image-upload' }] },
         { title: 'Mansa Transcribe', links: [{ label: 'Upload audio', href: '/products/transcribe' }, { label: 'Mixed-language speech', href: '/capabilities/language-mixing' }, { label: 'Copy or translate text', href: '/resources/guides/transcribing-recordings' }] },
         { title: 'Mansa TTS', links: [{ label: 'Read text aloud', href: '/products/text-to-speech' }, { label: 'Voice notes', href: '/resources/tutorials/recording-a-voice-note' }, { label: 'African accents', href: LANGS }] },
@@ -180,7 +180,7 @@ export const AGENT = {
   ] as { name: string; icon: IconName; tint: string }[],
   connect: { title: 'Connect your tools', text: 'Email, calendar, GitHub and the apps your team already uses, all in one place.', action: { label: 'See connections', href: '/products/plugins' } },
   does: [
-    { title: 'Scheduled tasks and monitoring', text: 'Set recurring work like weekly price checks or a daily inbox summary, and Mansa Agent keeps it running.', action: { label: 'See how to set one up', href: '/resources/tutorials/setting-up-an-automation' }, media: { screen: 'agent', photo: 'night' } },
+    { title: 'Scheduled tasks and monitoring', text: 'Set recurring work like weekly price checks or a daily inbox summary, and Mansa Agent keeps it running.', action: { label: 'See how to set one up', href: '/resources/guides/mansa-agent' }, media: { screen: 'agent', photo: 'night' } },
     { title: 'Research and browsing at once', text: 'It searches the web, reads the pages, pulls out the facts and writes them up for you.', action: { label: 'Start a task', href: LINKS.app }, media: { screen: 'brief', photo: 'hills' } },
     { title: 'Create and deliver', text: 'Reports, emails, documents and simple sites, ready to share in the language your reader needs.', action: { label: 'Read the guide', href: '/resources/guides/mansa-agent' }, media: { screen: 'suppliers', photo: 'evening' } },
   ] as Item[],

@@ -2,6 +2,8 @@
 
 import { FOOTER, FOOTER_WORDS, SOCIAL } from '@/content/site';
 import { usePath } from '@/hooks/usePath';
+import { EMAIL } from './fields';
+import { MailForm } from './MailForm';
 import { Go, Icon, Logo } from './ui';
 
 /** The large closing line and the light or dark look change from page to page. Both are set in FOOTER_WORDS. */
@@ -14,6 +16,10 @@ export function SiteFooter() {
         <div className="foot-brand">
           <Go href="/" aria-label="Mansa, home"><Logo width={148} /></Go>
           <p>Africa’s AI thinking partner, built by African Languages Lab.</p>
+          <div className="foot-news">
+            <h2 className="label" id="foot-news-title">Subscribe to our newsletter</h2>
+            <MailForm bar kind="list" id="foot-news" subject="Mansa newsletter" fields={[{ ...EMAIL, label: 'Your email address', placeholder: 'Your email', ask: 'email address' }]} button="Subscribe" />
+          </div>
           <div className="foot-apps">
             <ul className="social">{SOCIAL.map((s) => <li key={s.name}><Go href={s.href} aria-label={`Mansa on ${s.name}`}><Icon name={s.icon} /></Go></li>)}</ul>
             {/* The App Store and Google Play badges are on hold with the apps: see LAUNCH-HOLD.md. */}

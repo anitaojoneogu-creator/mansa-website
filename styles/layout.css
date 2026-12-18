@@ -46,6 +46,10 @@
 .foot-brand { display: flex; flex-direction: column; align-items: flex-start; }
 .foot-brand > p { max-width: 15rem; margin-top: 1.25rem; font-size: .875rem; font-weight: 300; color: var(--ink-muted); }
 .foot-apps { margin-top: auto; padding-top: 2rem; }
+.foot-news { width: 100%; margin-top: 2rem; }
+.foot-news .label { margin-bottom: .75rem; letter-spacing: .1em; }
+.foot-news .bar-form { width: min(24rem, 100%); }
+.footer[data-dark="true"] .foot-news .sent { background: rgb(251 248 242 / .08); color: var(--onbrand); }
 .social { display: flex; gap: .25rem; margin-left: -.75rem; }
 .social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; font-size: 1.125rem; }
 .stores { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: .5rem; }

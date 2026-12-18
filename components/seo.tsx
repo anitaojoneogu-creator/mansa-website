@@ -45,7 +45,6 @@ export const ENTRIES: Entry[] = [
   fromPage('/enterprise/api', ENTERPRISE.API),
   fromPage('/enterprise/teams', ENTERPRISE.TEAMS),
   fromPage('/enterprise/mansa-for-enterprise', ENTERPRISE.ENTERPRISE),
-  fromPage('/enterprise/customers', ENTERPRISE.CUSTOMER_STORIES),
   fromPage('/enterprise/contact-sales', ENTERPRISE.CONTACT_SALES),
   { path: '/privacy', name: 'Privacy Policy', description: 'How African Languages Lab AI Solutions LTD collects, uses and protects personal information across Mansa and related services.', photo: 'hills' },
   { path: '/terms', name: 'Terms of Service', description: 'The terms for using Mansa, operated by African Languages Lab.', photo: 'hills' },

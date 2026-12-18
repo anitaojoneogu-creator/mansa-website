@@ -20,6 +20,15 @@ export const LINKS = {
 };
 export const CONTACT_EMAIL = 'info@africanlanguageslab.com';
 
+/**
+ * Where the forms send, on Formspree (formspree.io), so nobody's email app opens.
+ * `enquiry`: contact and sales forms. Formspree emails each one to info@africanlanguageslab.com.
+ * `list`: the newsletter, waiting lists and event seats. Formspree keeps them as a list you can export as a spreadsheet.
+ * Paste each form's address, like 'https://formspree.io/f/abcdwxyz'. While one is empty, its forms open the visitor's
+ * email app instead, as they did before. Set-up steps: "Forms" in LAUNCH-HOLD.md.
+ */
+export const FORMS = { enquiry: '', list: '' };
+
 export type NavLink = { label: string; href: string };
 export type Menu = { label: string; columns: { title: string; links: NavLink[] }[]; note: string; actions: NavLink[] };
 const link = (label: string, href: string): NavLink => ({ label, href });
@@ -55,15 +64,15 @@ export const MENUS: Menu[] = [
       { title: 'Enterprise', links: [link('Overview', '/enterprise'), link('Mansa for Teams', '/enterprise/teams'), link('Mansa for Enterprise', '/enterprise/mansa-for-enterprise'), link('Mansa API for business', '/enterprise/api')] },
       { title: 'Use cases', links: [link('Support', '/use-cases/support'), link('Localization', '/use-cases/localization'), link('Research', '/use-cases/research'), link('Development', '/use-cases/development'), link('Education', '/use-cases/education'), link('Operations', '/use-cases/operations')] },
       { title: 'Industries', links: [link('Fintech and banking', '/industries/fintech-and-banking'), link('Healthcare', '/industries/healthcare'), link('Government and legal', '/industries/government-and-legal'), link('Education', '/industries/education'), link('Agriculture', '/industries/agriculture'), link('Telecoms', '/industries/telecoms'), link('Nonprofits', '/industries/nonprofits')] },
-      { title: 'Get started', links: [link('Customers', '/enterprise/customers'), link('Contact sales', LINKS.sales)] },
+      { title: 'Get started', links: [link('Contact sales', LINKS.sales)] } // Customers is on hold,
     ],
     note: 'Bring Mansa to your organization',
-    actions: [link('Customers', '/enterprise/customers'), link('Contact sales', LINKS.sales)],
+    actions: [link('Mansa for Teams', '/enterprise/teams'), link('Contact sales', LINKS.sales)],
   },
   {
     label: 'Resources',
     columns: [
-      { title: 'Insights', links: [link('Blog', '/resources/blog'), link('Customer stories', '/enterprise/customers'), link('African Languages Lab research', LINKS.research), link('News', '/resources/news')] }, // Leaderboard is on hold
+      { title: 'Insights', links: [link('Blog', '/resources/blog'), link('African Languages Lab research', LINKS.research), link('News', '/resources/news')] }, // Leaderboard is on hold
       { title: 'Learn', links: [link('Guides', '/resources/guides'), link('Tutorials', '/resources/tutorials'), link('Use cases', '/resources/use-cases'), link('Supported languages', '/resources/supported-languages')] },
       { title: 'Connect', links: [link('Community', '/resources/community')] }, // Events is on hold
     ],
@@ -97,7 +106,7 @@ export const FOOTER: { title: string; groups: { title?: string; links: NavLink[]
     ],
   },
   { title: 'Developers', groups: [{ links: [link('Mansa API', '/enterprise/api'), link('API docs', LINKS.docs), link('Quickstart', doc('quickstart')), link('Console', LINKS.console)] }] },
-  { title: 'Resources', groups: [{ links: [link('Blog', '/resources/blog'), link('Customer stories', '/enterprise/customers'), link('Research', LINKS.research), link('News', '/resources/news'), link('Guides', '/resources/guides'), link('Supported languages', '/resources/supported-languages')] }] },
+  { title: 'Resources', groups: [{ links: [link('Blog', '/resources/blog'), link('Research', LINKS.research), link('News', '/resources/news'), link('Guides', '/resources/guides'), link('Supported languages', '/resources/supported-languages')] }] },
   { title: 'Company', groups: [{ links: [link('African Languages Lab', LINKS.lab), link('Careers', LINKS.careers), link('Contact us', '/#contact'), link('Pricing', '/pricing'), link('Privacy', LINKS.privacy), link('Terms', LINKS.terms)] }] },
 ];
 

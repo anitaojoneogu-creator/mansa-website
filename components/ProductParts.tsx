@@ -160,7 +160,7 @@ export function Bento() {
           <figure className="quote-card"><b>{story.name}</b><blockquote>“{story.quote}”</blockquote><figcaption>{story.person}<span>{story.role}</span></figcaption></figure>
           <Stats items={[['100B+', 'African language tokens'], ['98%', 'API integration success rate'], [LANGUAGE_COUNT, 'African languages and accents'], ['100%', 'Research backed']]} />
         </div>
-        <ButtonLink href="/enterprise/customers">Read customer stories</ButtonLink>
+        {/* "Read customer stories" is on hold with the Customers page: see LAUNCH-HOLD.md. */}
       </div>
     </section>
   );

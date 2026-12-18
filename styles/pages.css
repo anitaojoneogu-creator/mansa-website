@@ -199,6 +199,11 @@
 .form-bar .field { flex: 1; }
 .form-bar .field input { border-radius: 99px; min-height: 2.75rem; padding-inline: 1.25rem; color: var(--ink); }
 .bar-form { width: min(30rem, 100%); }
+.video-frame { overflow: hidden; border-radius: var(--r-md); background: var(--bg-espresso); }
+.video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.poster[data-frame] > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.btn[data-done] { gap: .375rem; }
+.btn[aria-disabled="true"] { opacity: .7; cursor: progress; }
 [data-tone="dark"] .bar-form .error { color: var(--gold); }
 [data-tone="dark"] .bar-form .sent { color: var(--ink); }
 

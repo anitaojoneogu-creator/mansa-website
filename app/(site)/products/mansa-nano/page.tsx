@@ -20,7 +20,7 @@ export default function Page() {
           <span className="tag-soft">Coming soon</span>
           <h1>Mansa Nano</h1>
           <p className="lead">{text} Join the list and we will tell you when it is ready.</p>
-          <MailForm bar id="nano" subject="Mansa Nano waiting list" fields={[EMAIL]} button="Notify me" />
+          <MailForm bar kind="list" id="nano" subject="Mansa Nano waiting list" fields={[EMAIL]} button="Notify me" done="You’re on the list. We’ll email you when Mansa Nano is ready." doneButton="On the list" />
           <TextLink href="/products/mansa-ai">Back to Mansa Chat</TextLink>
         </div>
       </section>

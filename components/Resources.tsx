@@ -4,7 +4,7 @@ import { ACADEMY, BLOG, BLOG_HOME, EVENTS, GUIDES, METHOD, NEWS, NEWS_TOPICS, SU
 import { file, CONTACT_EMAIL, LANGUAGE_COUNT, LINKS, SOCIAL } from '@/content/site';
 import type { Photo } from '@/content/types';
 import { FIELDS, GALLERY } from '@/content/use-cases';
-import { LEVELS, sessionOf, VIDEOS, whenOf, WORKSHOPS } from '@/content/videos';
+import { sessionOf, VIDEO_LEVELS, VIDEOS, whenOf, WORKSHOPS } from '@/content/videos';
 import { ArticleCard, ArticleRow } from './Article';
 import { EMAIL } from './fields';
 import { Filter } from './Filter';
@@ -74,7 +74,7 @@ export function Newsletter() {
     <section className="section sec" data-tone="paper" id="newsletter">
       <div className="wrap side-by-side">
         <h2>Get Mansa news in your inbox</h2>
-        <MailForm bar id="news" subject="Mansa newsletter" fields={[{ ...EMAIL, label: 'Your email address', placeholder: 'Your email address', ask: 'email address' }]} button="Subscribe" />
+        <MailForm bar kind="list" id="news" subject="Mansa newsletter" fields={[{ ...EMAIL, label: 'Your email address', placeholder: 'Your email address', ask: 'email address' }]} button="Subscribe" />
       </div>
     </section>
   );
@@ -251,7 +251,7 @@ export function TutorialsTop() {
     <Top label="Mansa Academy" title="Learn Mansa, one short video at a time" text={TUTORIALS.description}>
       <div className="cta-row"><ButtonLink href="/resources/tutorials/your-first-chat">Start learning</ButtonLink><ButtonLink href="#videos" variant="ghost">Go to videos</ButtonLink></div>
       <article className="lead-story" data-video>
-        <Poster photo={v.photo} screen={v.screen} title={v.title} label="Mansa Academy" time={v.time} big />
+        <Poster photo={v.photo} screen={v.screen} title={v.title} label="Mansa Academy" time={v.time} big image={v.media?.poster} />
         <div><p className="mono">Featured</p><h2>{v.title}</h2><p>{v.about}</p><ButtonLink href={`/resources/tutorials/${v.slug}`} variant="dark" arrow>See the tutorial</ButtonLink></div>
       </article>
     </Top>
@@ -263,7 +263,7 @@ export function AllVideos() {
     <section className="section sec" data-tone="paper" id="videos">
       <div className="wrap">
         <Head title="Academy videos" />
-        <Filter what="videos" topics={LEVELS} columns={3} entries={VIDEOS.slice(1).filter((v) => v.shelf === 'tutorials').map((v) => ({ key: v.slug, topics: [v.topic], text: v.title, node: <VideoCard session={sessionOf(v.slug)} /> }))} />
+        <Filter what="videos" topics={VIDEO_LEVELS} columns={3} entries={VIDEOS.slice(1).filter((v) => v.shelf === 'tutorials').map((v) => ({ key: v.slug, topics: [v.topic], text: v.title, node: <VideoCard session={sessionOf(v.slug)} /> }))} />
       </div>
     </section>
   );

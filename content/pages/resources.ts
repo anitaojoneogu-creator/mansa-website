@@ -32,7 +32,7 @@ export const EVENTS: Page = {
     { kind: 'cta', photo: 'hills', title: 'Ready to take the next step?', text: 'Discover how Mansa can change the way you work.', actions: [TRY, SALES] },
   ],
 };
-export const ACADEMY = ['your-first-chat', 'translating-a-document', 'setting-up-an-automation'];
+export const ACADEMY = ['your-first-chat', 'translating-a-document', 'recording-a-voice-note'];
 
 export const GUIDES: Page = {
   title: 'Guides and research', description: 'Practical guides for getting more from Mansa, plus research from African Languages Lab.', crumbs: crumbs('Guides'),

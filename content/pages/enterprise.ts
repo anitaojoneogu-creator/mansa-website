@@ -163,7 +163,7 @@ export const ENTERPRISE: Page = {
       items: [
         { title: 'Admin setup', text: 'Invite people, choose plans and set the first rules.', action: { label: 'Read the guide', href: '/resources/guides/team-rollout' } },
         { title: 'Language coverage', text: 'See what each product supports, language by language.', action: { label: 'See the list', href: '/resources/supported-languages' } },
-        { title: 'Connecting your tools', text: 'Link email and calendars to Mansa Agent.', action: { label: 'See the tutorial', href: '/resources/tutorials/connecting-email-and-calendar' } },
+        { title: 'Connecting your tools', text: 'Link email and calendars to Mansa Agent.', action: { label: 'Read the guide', href: '/resources/guides/mansa-agent' } },
         { title: 'Rolling out Mansa Interpret', text: 'Set up face-to-face interpreting at counters and clinics.', action: { label: 'See Mansa Interpret', href: '/products/interpret' } },
         { title: 'API for enterprise', text: 'Endpoints, limits and billing for business use.', action: { label: 'See the API', href: '/enterprise/api' } },
         { title: 'Security and privacy', text: 'How information is collected, used and stored.', action: { label: 'Read the policy', href: LINKS.privacy } },

@@ -243,11 +243,19 @@ export function Scene({ screen, photo, decorative, first, sizes }: Media & { dec
   );
 }
 
-type PosterProps = { photo: Photo; screen: string; title: string; label?: string; time?: string; big?: boolean };
+type PosterProps = { photo: Photo; screen: string; title: string; label?: string; time?: string; big?: boolean; image?: string };
 
 /** The still for a video: a dark photo, the product screen and the title. It's a picture; the link or button goes next to it. */
-export function Poster({ photo, screen, title, label = 'Mansa', time, big }: PosterProps) {
+export function Poster({ photo, screen, title, label = 'Mansa', time, big, image }: PosterProps) {
   const data = SCREENS[screen];
+  // A real video shows its own frame, which already has the title in it.
+  if (image) return (
+    <div className="poster" data-big={big} data-frame inert>
+      <img src={file(image)} alt="" width={1920} height={1080} loading={big ? 'eager' : 'lazy'} decoding="async" />
+      {!big && <i className="round"><Icon name="play" /></i>}
+      {time && <time>{time}</time>}
+    </div>
+  );
   return (
     <div className="poster" data-big={big} inert>
       <Picture name={`photo-${photo}`} sizes={big ? undefined : '(max-width: 48rem) 100vw, 25rem'} first={big} />

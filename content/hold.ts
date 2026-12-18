@@ -7,7 +7,7 @@ import { VIDEOS, WORKSHOPS } from './videos';
  * Links to anything else, including other sites, always pass.
  */
 export function onSite(href: string) {
-  if (/^\/resources\/(events|leaderboard)\/?$/.test(href)) return false;
+  if (/^\/(resources\/(events|leaderboard)|enterprise\/customers)\/?$/.test(href)) return false;
   const story = href.match(/^\/enterprise\/customers\/([^/?#]+)/);
   if (story) return STORY_PAGES.some((p) => p.slug === story[1]);
   const page = href.match(/^\/resources\/(blog|news|guides|events|tutorials)\/([^/?#]+)/);

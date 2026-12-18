@@ -1,4 +1,5 @@
 import { LANGUAGES } from '@/content/languages';
+import { file } from '@/content/site';
 import { type Session, sessionOf, type Video, whenOf, type Workshop } from '@/content/videos';
 import { EMAIL } from './fields';
 import { MailForm } from './MailForm';
@@ -13,7 +14,7 @@ export function VideoCard({ session: s, level = 3 }: { session: Session; level?:
   const Title = `h${level}` as 'h2' | 'h3';
   return (
     <article className="link-card">
-      <Poster photo={s.photo} screen={s.screen} title={s.title} label={s.label} time={s.time} />
+      <Poster photo={s.photo} screen={s.screen} title={s.title} label={s.label} time={s.time} image={s.image} />
       <p className="mono">{s.label === s.note ? s.label : `${s.label} · ${s.note}`}</p>
       <Title><Go href={s.href}>{s.title}</Go></Title>
     </article>
@@ -42,12 +43,14 @@ export function VideoView({ video: v }: { video: Video }) {
       <div className="wrap video-page">
         <h1 className="h1-page">{v.title}</h1>
         <p className="mono">{[v.topic, v.time, v.host].filter(Boolean).join(' · ')}</p>
-        <Poster photo={v.photo} screen={v.screen} title={v.title} label={tutorial ? 'Mansa Academy' : 'Mansa'} time={v.time} big />
-        <div className="video-note">
+        {v.media
+          ? <div className="video-frame"><video src={file(v.media.src)} poster={file(v.media.poster)} width={1920} height={1080} controls playsInline preload="metadata" aria-label={v.title} /></div>
+          : <Poster photo={v.photo} screen={v.screen} title={v.title} label={tutorial ? 'Mansa Academy' : 'Mansa'} time={v.time} big />}
+        {!v.media && <div className="video-note">
           {v.url
             ? <ButtonLink href={v.url}><Icon name="play" /> Watch the video</ButtonLink>
             : <><p><strong>This video isn’t published yet.</strong> New videos go up on the Mansa YouTube channel first.</p><ButtonLink href={CHANNEL} variant="outline" arrow>Mansa on YouTube</ButtonLink></>}
-        </div>
+        </div>}
         <div className="video-text">
           <div><h2>About this video</h2><p>{v.about}</p><Learn items={v.learn} /></div>
           <aside className="chapters" aria-labelledby="chapters">
@@ -88,7 +91,7 @@ export function WorkshopView({ workshop: w }: { workshop: Workshop }) {
           <h2>Speakers</h2>
           <ul className="speakers">{w.speakers.map(([name, role]) => <li key={name}><i aria-hidden="true">{name.split(' ').map((n) => n[0]).join('')}</i><div><strong>{name}</strong><p>{role}</p></div></li>)}</ul>
         </div>
-        <MailForm id="seat" subject={`Register: ${w.title}, ${date}`} title="Save your seat" text="Free to join. Send us your details and we’ll reply with the link." button="Register" fields={[
+        <MailForm kind="list" id="seat" subject={`Register: ${w.title}, ${date}`} title="Save your seat" text="Free to join. Send us your details and we’ll reply with the link." button="Register" fields={[
           { name: 'name', label: 'Full name', ask: 'full name', auto: 'name', wide: true },
           { ...EMAIL, wide: true },
           { name: 'organization', label: 'Organization', auto: 'organization', wide: true },
