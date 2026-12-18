@@ -12,7 +12,8 @@ const SALES = { label: 'Talk to sales', href: LINKS.sales };
 
 export const BLOG: Page = { title: 'Blog', description: 'Research, products and ideas from African Languages Lab.', sections: [{ kind: 'custom', name: 'blog' }] };
 // Slugs from content/articles.ts, in the order they appear.
-export const BLOG_HOME = { lead: 'following-code-switching', beside: 'introducing-interpret', featured: ['mansa-agent-connectors', 'why-african-languages', 'hausa-phone-agent'], research: ['measuring-accuracy', 'community-radio-dataset', 'tone-matters'] };
+// While the research posts are on hold (LAUNCH-HOLD.md), the research list hides. Before the hold: lead 'following-code-switching', featured ending 'hausa-phone-agent', research ['measuring-accuracy', 'community-radio-dataset', 'tone-matters'].
+export const BLOG_HOME = { lead: 'introducing-interpret', beside: 'mansa-agent-connectors', featured: ['why-african-languages', 'reply-language', 'translating-whole-documents'], research: [] as string[] };
 
 export const COMMUNITY: Page = {
   title: 'Community', description: 'Join the people using, testing and shaping Mansa across the continent and beyond.', crumbs: crumbs('Community'),

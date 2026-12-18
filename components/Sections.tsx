@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import type { Action, Example, Item, Page, Question, Section } from '@/content/types';
+import { STORY_PAGES } from '@/content/stories';
 import { STORIES } from '@/content/unverified';
 import { LogoList } from './Customers';
 import { Picture, Scene } from './Screen';
@@ -72,7 +73,8 @@ export function Faq({ items }: { items: Question[] }) {
   );
 }
 
-export const storyOf = (name: string) => STORIES.find((s) => s.name === name)!;
+/** A customer by name, or nothing when that customer is on hold (LAUNCH-HOLD.md). Anything that shows one hides itself then. */
+export const storyOf = (name: string) => STORIES.find((s) => s.name === name);
 
 /* ---------- Sections ---------- */
 
@@ -262,12 +264,13 @@ function FaqSection({ items, groups, ...head }: Kind<'faq'>) {
 
 function Quote({ story, ...box }: Kind<'quote'>) {
   const s = storyOf(story);
+  if (!s) return null;
   return (
     <Box {...box} tone={box.tone ?? 'cream'} name="big-quote">
       <figure>
         <blockquote>“{s.quote}”</blockquote>
         <figcaption>{s.person}, {s.role}, {s.name}</figcaption>
-        <ButtonLink href={`/enterprise/customers/${s.slug}`} variant="outline" size="sm" arrow>Read story</ButtonLink>
+        {STORY_PAGES.some((p) => p.slug === s.slug) && <ButtonLink href={`/enterprise/customers/${s.slug}`} variant="outline" size="sm" arrow>Read story</ButtonLink>}
       </figure>
     </Box>
   );
@@ -275,6 +278,7 @@ function Quote({ story, ...box }: Kind<'quote'>) {
 
 export function QuoteCard({ story }: { story: string }) {
   const s = storyOf(story);
+  if (!s) return null;
   return (
     <figure className="quote-card">
       <b>{s.name}</b>
@@ -284,7 +288,9 @@ export function QuoteCard({ story }: { story: string }) {
   );
 }
 
-function Quotes({ stories, ...head }: Kind<'quotes'>) {
+function Quotes({ stories: all, ...head }: Kind<'quotes'>) {
+  const stories = all.filter((s) => storyOf(s));
+  if (!stories.length) return null;
   return (
     <Box {...head} name="quotes">
       <Head {...head} center />

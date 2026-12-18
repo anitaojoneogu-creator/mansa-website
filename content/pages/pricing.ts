@@ -71,17 +71,17 @@ export const INDIVIDUAL: Page = {
   ],
 };
 
-export const TOKENS: [name: string, price: string][] = [['Input', '$0.40'], ['Output', '$1.60'], ['Cached input', '$0.10']];
+// API prices, from platform.mymansa.ai/docs/pricing and /docs/voice-agents (18 Dec 2026). Web search and web fetch have no price there yet, so they aren't listed.
+export const TOKENS: [name: string, price: string][] = [['Input', '$2.00'], ['Output', '$5.00']];
 export const RATES: [name: string, about: string, price: string, unit: string][] = [
-  ['Mansa Translate', 'Text, documents and batches', '$1.50', 'per 1M characters'],
-  ['Mansa Transcribe', 'Speech to text', '$0.006', 'per audio minute'],
-  ['Mansa TTS', 'Natural speech', '$12.00', 'per 1M characters'],
-  ['Web search', 'Search from your app', '$5.00', 'per 1,000 searches'],
-  ['Web fetch', 'Read web pages', '$1.00', 'per 1,000 requests'],
+  ['Mansa Translate', 'Text, documents and batches', '$0.10', 'per 1,000 characters ($100 per 1M)'],
+  ['Mansa Transcribe', 'Speech to text', '$0.17', 'per audio minute ($10 per hour)'],
+  ['Mansa TTS', 'Natural speech', '$0.10', 'per 1,000 characters ($100 per 1M)'],
+  ['Mansa Voice Agents', 'Live voice conversations', '$0.20', 'per minute, billed by the second'],
 ];
 
 export const API_PRICING: Page = {
-  title: 'API pricing', description: 'API usage is billed by usage from your Mansa Credits balance. No minimum spend to start.',
+  title: 'API pricing', description: 'API usage is billed by usage from your Mansa Credits balance. Top up from $5 to start.',
   crumbs: [{ label: 'Pricing', href: '/pricing' }, { label: 'API', href: '' }],
   sections: [
     { kind: 'custom', name: 'model' },

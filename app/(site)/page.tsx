@@ -1,4 +1,3 @@
-import { Benchmarks } from '@/components/Benchmarks';
 import { BuiltWith } from '@/components/BuiltWith';
 import { Contact } from '@/components/Contact';
 import { CustomerWall } from '@/components/Customers';
@@ -23,7 +22,7 @@ export default function Home() {
       <CustomerWall />
       {/* "Built for real-world results" (CustomerProof in components/Customers.tsx) is hidden for now. */}
       <BuiltWith />
-      <Benchmarks />
+      {/* The benchmark chart (components/Benchmarks.tsx) is on hold with the leaderboard: see LAUNCH-HOLD.md. */}
       <Industries screens={['order', 'healthcare', 'balance', 'government', 'education'].map((name) => <div key={name} className="phone"><Play seconds={secondsOf(SCREENS[name], true)}><Screen {...SCREENS[name]} quick /></Play></div>)} />
       <ApiSection />
       <EveryWay />

@@ -33,17 +33,17 @@ export const MENUS: Menu[] = [
     columns: [
       { title: 'Products', links: [link('Overview', '/products'), link('Mansa Chat', '/products/mansa-ai'), link('Mansa Agent', '/products/mansa-agent'), link('Mansa Interpret', '/products/interpret'), link('Mansa Translate', '/products/translate'), link('Mansa Transcribe', '/products/transcribe'), link('Mansa TTS', '/products/text-to-speech'), link('Mansa Voice Agents', '/products/voice-agents')] },
       { title: 'Capabilities', links: [link('Language mixing', '/capabilities/language-mixing'), link('Reply language', '/capabilities/reply-language'), link('Answer modes', '/capabilities/answer-modes'), link('File and image upload', '/capabilities/file-and-image-upload'), link('Plugins', '/products/plugins')] },
-      { title: 'Apps', links: [link('Desktop app', '/download/desktop'), link('iPhone app', '/download/iphone'), link('Android app', '/download/android')] },
+      // The "Apps" column (desktop, iPhone and Android) is on hold: see LAUNCH-HOLD.md.
       { title: 'Models', links: [link('Mansa Nano', '/products/mansa-nano')] },
     ],
     note: 'What’s new in Mansa',
-    actions: [link('Download apps', '/download'), link('Log in', LINKS.app)],
+    actions: [link('See pricing', '/pricing'), link('Log in', LINKS.app)],
   },
   {
     label: 'Developers',
     columns: [
       { title: 'Build with', links: [link('Mansa API', doc('overview')), link('Translation API', doc('translate')), link('Speech recognition API', doc('transcribe')), link('Mansa TTS API', doc('speech')), link('Mansa Voice Agents platform', doc('voice-agents'))] },
-      { title: 'For developers', links: [link('API docs', LINKS.docs), link('Quickstart', doc('quickstart')), link('Authentication', doc('authentication')), link('Rate limits', doc('rate-limits')), link('Developer blog', '/resources/blog?topic=developers'), link('Community', '/resources/community')] },
+      { title: 'For developers', links: [link('API docs', LINKS.docs), link('Quickstart', doc('quickstart')), link('Authentication', doc('authentication')), link('Rate limits', doc('rate-limits')), link('Community', '/resources/community')] }, // Developer blog is on hold: its only post is
       { title: 'Console', links: [link('Console and API keys', LINKS.console), link('Mansa Credits', doc('pricing'))] },
     ],
     note: 'Start building with the Mansa API',
@@ -63,9 +63,9 @@ export const MENUS: Menu[] = [
   {
     label: 'Resources',
     columns: [
-      { title: 'Insights', links: [link('Blog', '/resources/blog'), link('Customer stories', '/enterprise/customers'), link('African Languages Lab research', LINKS.research), link('News', '/resources/news'), link('Leaderboard', '/resources/leaderboard')] },
+      { title: 'Insights', links: [link('Blog', '/resources/blog'), link('Customer stories', '/enterprise/customers'), link('African Languages Lab research', LINKS.research), link('News', '/resources/news')] }, // Leaderboard is on hold
       { title: 'Learn', links: [link('Guides', '/resources/guides'), link('Tutorials', '/resources/tutorials'), link('Use cases', '/resources/use-cases'), link('Supported languages', '/resources/supported-languages')] },
-      { title: 'Connect', links: [link('Events', '/resources/events'), link('Community', '/resources/community')] },
+      { title: 'Connect', links: [link('Community', '/resources/community')] }, // Events is on hold
     ],
     note: 'Read the latest from African Languages Lab',
     actions: [link('Blog', '/resources/blog'), link('Research', LINKS.research)],
@@ -82,11 +82,12 @@ export const MENUS: Menu[] = [
 ];
 
 // Plain links in the top bar, each after the menu it names.
-export const NAV_LINKS: (NavLink & { after: string })[] = [{ ...link('Leaderboard', '/resources/leaderboard'), after: 'Products' }];
+// The Leaderboard link is on hold with its page: see LAUNCH-HOLD.md.
+export const NAV_LINKS: (NavLink & { after: string })[] = [];
 
 const [products, , enterprise] = MENUS;
 export const FOOTER: { title: string; groups: { title?: string; links: NavLink[] }[] }[] = [
-  { title: 'Products', groups: [{ links: [...products.columns[0].links, ...products.columns[3].links] }] },
+  { title: 'Products', groups: [{ links: [...products.columns[0].links, ...products.columns.find((c) => c.title === 'Models')!.links] }] },
   {
     title: 'Solutions',
     groups: [
@@ -96,7 +97,7 @@ export const FOOTER: { title: string; groups: { title?: string; links: NavLink[]
     ],
   },
   { title: 'Developers', groups: [{ links: [link('Mansa API', '/enterprise/api'), link('API docs', LINKS.docs), link('Quickstart', doc('quickstart')), link('Console', LINKS.console)] }] },
-  { title: 'Resources', groups: [{ links: [link('Blog', '/resources/blog'), link('Customer stories', '/enterprise/customers'), link('Research', LINKS.research), link('News', '/resources/news'), link('Guides', '/resources/guides'), link('Supported languages', '/resources/supported-languages'), link('Events', '/resources/events')] }] },
+  { title: 'Resources', groups: [{ links: [link('Blog', '/resources/blog'), link('Customer stories', '/enterprise/customers'), link('Research', LINKS.research), link('News', '/resources/news'), link('Guides', '/resources/guides'), link('Supported languages', '/resources/supported-languages')] }] },
   { title: 'Company', groups: [{ links: [link('African Languages Lab', LINKS.lab), link('Careers', LINKS.careers), link('Contact us', '/#contact'), link('Pricing', '/pricing'), link('Privacy', LINKS.privacy), link('Terms', LINKS.terms)] }] },
 ];
 

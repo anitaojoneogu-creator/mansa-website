@@ -92,11 +92,13 @@ export function EnterpriseHero() {
 }
 
 function Said({ name }: { name: string }) {
-  const s = storyOf(name);
+  const s = storyOf(name)!;
   return <figure><b>{name}</b><blockquote>“{s.quote}”</blockquote><figcaption>{s.person}, {s.role}</figcaption></figure>;
 }
 
 export function Proof() {
+  // Every card here is a sample customer, so the section hides while they are on hold (LAUNCH-HOLD.md).
+  if (!['Kora Bank', 'Sahel Agro', 'Savanna Health'].every((name) => storyOf(name))) return null;
   return (
     <section className="section sec" data-tone="paper">
       <div className="wrap">
@@ -147,6 +149,7 @@ export function ApiBar() {
 const named = (slug: string) => STORIES.find((s) => s.slug === slug)!.name;
 
 export function Results() {
+  if (!STORY_PAGES.length) return null;
   return (
     <section className="section sec" data-tone="paper">
       <div className="wrap">
@@ -167,6 +170,7 @@ export function Results() {
 }
 
 export function AllStories() {
+  if (!STORY_PAGES.length) return null;
   return (
     <section className="section sec" data-tone="cream">
       <div className="wrap">

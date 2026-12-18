@@ -13,6 +13,8 @@ export type Part =
   | { quote: string; by: string };
 
 export type Article = {
+  /** On hold until confirmed: kept here, left off the site. See LAUNCH-HOLD.md. */
+  hold?: true;
   shelf: 'blog' | 'guides' | 'news';
   slug: string;
   topic: string;
@@ -32,7 +34,7 @@ export const TOPICS = ['Research', 'Product news', 'Ideas', 'Developers', 'Custo
 
 const ALL = `${LANGUAGE_COUNT} African languages and accents`;
 
-export const ARTICLES: Article[] = [
+const ALL_ARTICLES: Article[] = [
   /* ---------- Blog, newest first ---------- */
   {
     shelf: 'blog', slug: 'introducing-interpret', topic: 'Product news', date: '2026-12-10', minutes: 4, photo: 'savanna', screen: 'interpret',
@@ -68,7 +70,7 @@ export const ARTICLES: Article[] = [
     more: ['introducing-interpret', 'hausa-phone-agent', 'reply-language'],
   },
   {
-    shelf: 'blog', slug: 'following-code-switching', topic: 'Research', date: '2026-12-01', minutes: 7, photo: 'night', screen: 'address',
+    hold: true, shelf: 'blog', slug: 'following-code-switching', topic: 'Research', date: '2026-12-01', minutes: 7, photo: 'night', screen: 'address',
     title: 'How we taught Mansa to follow code-switching in real conversations',
     lead: 'People across Africa move between languages mid-sentence. Here is how we built Mansa to keep up.',
     body: [
@@ -103,7 +105,7 @@ export const ARTICLES: Article[] = [
     more: ['following-code-switching', 'measuring-accuracy', 'community-radio-dataset'],
   },
   {
-    shelf: 'blog', slug: 'hausa-phone-agent', topic: 'Developers', date: '2026-11-20', minutes: 8, photo: 'evening', screen: 'balance',
+    hold: true, shelf: 'blog', slug: 'hausa-phone-agent', topic: 'Developers', date: '2026-11-20', minutes: 8, photo: 'evening', screen: 'balance',
     title: 'Build a phone agent in Hausa with the Mansa Voice Agents API',
     lead: 'A step-by-step guide from first call to going live.',
     body: [
@@ -120,7 +122,7 @@ export const ARTICLES: Article[] = [
     more: ['mansa-agent-connectors', 'introducing-interpret', 'tone-matters'],
   },
   {
-    shelf: 'blog', slug: 'measuring-accuracy', topic: 'Research', date: '2026-11-18', minutes: 6, photo: 'dusk', screen: 'errors',
+    hold: true, shelf: 'blog', slug: 'measuring-accuracy', topic: 'Research', date: '2026-11-18', minutes: 6, photo: 'dusk', screen: 'errors',
     title: `How we measure accuracy across ${ALL}`,
     lead: 'Automatic scores tell part of the story. Native speakers tell the rest.',
     body: [
@@ -137,7 +139,7 @@ export const ARTICLES: Article[] = [
     more: ['following-code-switching', 'community-radio-dataset', 'tone-matters'],
   },
   {
-    shelf: 'blog', slug: 'community-radio-dataset', topic: 'Research', date: '2026-11-14', minutes: 5, photo: 'baobab', screen: 'transcribe',
+    hold: true, shelf: 'blog', slug: 'community-radio-dataset', topic: 'Research', date: '2026-11-14', minutes: 5, photo: 'baobab', screen: 'transcribe',
     title: 'Building a speech dataset with community radio stations',
     lead: 'Local radio is where many African languages are spoken every day. We partnered with stations to learn from it, with consent.',
     body: [
@@ -153,7 +155,7 @@ export const ARTICLES: Article[] = [
     more: ['measuring-accuracy', 'tone-matters', 'following-code-switching'],
   },
   {
-    shelf: 'blog', slug: 'tone-matters', topic: 'Research', date: '2026-11-12', minutes: 6, photo: 'meadow', screen: 'speech',
+    hold: true, shelf: 'blog', slug: 'tone-matters', topic: 'Research', date: '2026-11-12', minutes: 6, photo: 'meadow', screen: 'speech',
     title: 'Tone matters: handling tonal languages in speech recognition',
     lead: 'In Yoruba, Igbo and many other languages, the same letters can mean different things. Here is how Mansa listens for tone.',
     body: [
@@ -183,7 +185,7 @@ export const ARTICLES: Article[] = [
     more: ['following-code-switching', 'translating-whole-documents', 'introducing-interpret'],
   },
   {
-    shelf: 'blog', slug: 'five-ways-clinics-use-mansa', topic: 'Customer stories', date: '2026-10-30', minutes: 6, photo: 'grass', screen: 'discharge',
+    hold: true, shelf: 'blog', slug: 'five-ways-clinics-use-mansa', topic: 'Customer stories', date: '2026-10-30', minutes: 6, photo: 'grass', screen: 'discharge',
     title: 'Five ways clinics use Mansa with patients',
     lead: 'Stories from health teams using Mansa Interpret and Mansa Transcribe.',
     body: [
@@ -226,7 +228,7 @@ export const ARTICLES: Article[] = [
       { steps: [['Ask a question.', 'Ask Mansa Chat anything in your language, or mix two languages in one message.'], ['Translate something.', 'Paste a message or upload a document in Mansa Translate and pick the target language.'], ['Make a voice note.', 'Type a short message in Mansa TTS and download it as audio.']] },
       { figure: 'ai', photo: 'seeds', caption: 'Your first chat in Mansa Chat' },
       { h: '4. Go further' },
-      { list: [['Mansa Agent.', 'Upgrade to Plus or above to hand off research, email and recurring tasks.'], ['The app.', 'Use Mansa on your phone to talk, listen and translate on the go.']] },
+      { list: [['Mansa Agent.', 'Upgrade to Plus or above to hand off research, email and recurring tasks.']] },
     ],
     action: { label: 'Open Mansa', href: LINKS.app },
     more: ['writing-prompts', 'translating-documents', 'mansa-agent'],
@@ -368,20 +370,30 @@ export const ARTICLES: Article[] = [
   {
     shelf: 'news', slug: 'techcabal', topic: 'Press', date: '2026-09-08', photo: 'seeds', screen: 'news',
     title: 'African Languages Lab and Mansa featured in TechCabal',
-    lead: 'TechCabal covered the lab’s goal of bringing 1,000 African languages into AI through Mansa.',
+    lead: 'TechCabal covered the launch of Mansa, African Languages Lab’s multilingual, multimodal AI platform.',
     body: [
-      'TechCabal featured African Languages Lab and Mansa in its coverage of the launch, focusing on the lab’s long-term goal of bringing 1,000 African languages into AI.',
+      'TechCabal covered the launch of Mansa on 8 September 2026: how it works across text, voice, images and video, and the translation, transcription, text-to-speech and real-time interpretation it offers on the web, on mobile and through the API.',
       { h: 'Why it matters' },
       `Most of the continent’s languages are missing from the AI tools people use every day. Mansa is the lab’s first step toward changing that, with ${ALL} across chat, agents, translation, transcription, speech and live interpretation.`,
       'The lab’s approach is to build the data and the models together, working with speakers and researchers so each new language reads and sounds the way people actually use it.',
       { h: 'Press inquiries' },
       `For interviews, images and press materials, email ${CONTACT_EMAIL}.`,
     ],
-    // Change this to the address of the article itself.
-    action: { label: 'Visit TechCabal', href: 'https://techcabal.com' },
+    action: { label: 'Read the article on TechCabal', href: 'https://techcabal.com/2026/09/08/mansa-ai-african-languages/' },
     more: ['mansa-launches', 'launch-video'],
   },
 ];
+
+/** Every article on the site: none on hold, and "more" lists topped up to three from the same shelf when a held one drops out. */
+export const ARTICLES: Article[] = ALL_ARTICLES.filter((a) => !a.hold).map((a, _, kept) => {
+  const ok = (slug: string) => slug !== a.slug && kept.some((k) => k.shelf === a.shelf && k.slug === slug);
+  const more = a.more.filter(ok);
+  for (const k of kept) if (more.length < 3 && k.shelf === a.shelf && ok(k.slug) && !more.includes(k.slug)) more.push(k.slug);
+  return { ...a, more };
+});
+
+/** The blog topics that have posts on the site. */
+export const BLOG_TOPICS = TOPICS.filter((t) => ARTICLES.some((a) => a.shelf === 'blog' && a.topic === t));
 
 export const shelf = (name: Article['shelf']) => ARTICLES.filter((a) => a.shelf === name);
 export const articleHref = (a: Article) => `/resources/${a.shelf}/${a.slug}`;

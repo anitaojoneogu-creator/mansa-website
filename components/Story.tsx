@@ -12,11 +12,11 @@ export const StoryCard = ({ story: s, short }: { story: Story; short?: boolean }
 );
 
 const nameOf = (s: Story) => storyName[s.slug];
-const storyName: Record<string, string> = Object.fromEntries(['Kora Bank', 'Savanna Health', 'Lumo Telecom', 'Zuri Logistics', 'Nile Learning', 'Sahel Agro'].map((n) => [storyOf(n).slug, n]));
+const storyName: Record<string, string> = Object.fromEntries(['Kora Bank', 'Savanna Health', 'Lumo Telecom', 'Zuri Logistics', 'Nile Learning', 'Sahel Agro'].flatMap((n) => { const s = storyOf(n); return s ? [[s.slug, n]] : []; }));
 
 export function StoryView({ story: s }: { story: Story }) {
   const name = nameOf(s);
-  const { quote, person, role } = storyOf(name);
+  const { quote, person, role } = storyOf(name)!;
   const [first, ...others] = s.parts;
   return (
     <>

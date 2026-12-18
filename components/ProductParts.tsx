@@ -7,7 +7,7 @@ import { PRODUCTS } from '@/content/products';
 import { SCREENS } from '@/content/screens';
 import type { ScreenData } from '@/content/types';
 import { file, LANGUAGE_COUNT, LINKS, SOCIAL } from '@/content/site';
-import { sessionOf } from '@/content/videos';
+import { hasSession, sessionOf } from '@/content/videos';
 import { PlayWindow } from './AppWindow';
 import { ArticleCard } from './Article';
 import { CopyButton } from './CopyButton';
@@ -59,6 +59,7 @@ export function Work() {
 }
 
 export function Voices() {
+  if (!hasSession('mansa-for-customer-support')) return null; // on hold, like the section itself
   return (
     <section className="section sec" data-tone="paper">
       <div className="wrap">
@@ -149,14 +150,15 @@ export function InterpretHero() {
 }
 
 export function Bento() {
-  const kora = storyOf('Kora Bank');
+  // We Love Plants is the one confirmed customer. The Kora Bank quote and its 62% are on hold (LAUNCH-HOLD.md).
+  const story = storyOf('We Love Plants')!;
   return (
     <section className="section sec bento-quote" data-tone="paper">
       <div className="wrap">
         <div className="head" data-center="true"><h2>Make more time for the people you serve.</h2></div>
         <div className="bento-grid">
-          <figure className="quote-card"><b>{kora.name}</b><blockquote>“{kora.quote}”</blockquote><figcaption>{kora.person}<span>{kora.role}</span></figcaption></figure>
-          <Stats items={[['100B+', 'African language tokens'], ['98%', 'API integration success rate'], [LANGUAGE_COUNT, 'African languages and accents'], ['62%', 'faster replies at Kora Bank']]} />
+          <figure className="quote-card"><b>{story.name}</b><blockquote>“{story.quote}”</blockquote><figcaption>{story.person}<span>{story.role}</span></figcaption></figure>
+          <Stats items={[['100B+', 'African language tokens'], ['98%', 'API integration success rate'], [LANGUAGE_COUNT, 'African languages and accents'], ['100%', 'Research backed']]} />
         </div>
         <ButtonLink href="/enterprise/customers">Read customer stories</ButtonLink>
       </div>
@@ -259,7 +261,7 @@ export function Updates() {
     <section className="section sec" data-tone="paper">
       <div className="wrap">
         <h2 className="more-title">Latest updates</h2>
-        <div className="grid" data-columns={3}><ArticleCard article={article('tone-matters')} /><ArticleCard article={article('measuring-accuracy')} /><VideoCard session={sessionOf('recording-a-voice-note')} /></div>
+        <div className="grid" data-columns={3}><ArticleCard article={article('introducing-interpret')} /><ArticleCard article={article('translating-whole-documents')} /><VideoCard session={sessionOf('recording-a-voice-note')} /></div>
       </div>
     </section>
   );

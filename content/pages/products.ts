@@ -55,7 +55,7 @@ export const OVERVIEW: Page = {
         { title: 'Mansa Chat', links: [{ label: 'Ask in any language', href: '/products/mansa-ai' }, { label: 'Mix languages', href: '/capabilities/language-mixing' }, { label: 'Choose the reply language', href: '/capabilities/reply-language' }] },
         { title: 'Mansa Agent', links: [{ label: 'Research the web', href: '/products/mansa-agent' }, { label: 'Manage email and calendar', href: '/products/plugins' }, { label: 'Run recurring tasks', href: '/resources/tutorials/setting-up-an-automation' }] },
         { title: 'Mansa Translate', links: [{ label: 'Text and documents', href: '/products/translate' }, { label: 'Batch translation', href: '/resources/blog/translating-whole-documents' }, { label: 'Translate files you upload', href: '/capabilities/file-and-image-upload' }] },
-        { title: 'Mansa Transcribe', links: [{ label: 'Upload audio', href: '/products/transcribe' }, { label: 'Mixed-language speech', href: '/resources/blog/following-code-switching' }, { label: 'Copy or translate text', href: '/resources/guides/transcribing-recordings' }] },
+        { title: 'Mansa Transcribe', links: [{ label: 'Upload audio', href: '/products/transcribe' }, { label: 'Mixed-language speech', href: '/capabilities/language-mixing' }, { label: 'Copy or translate text', href: '/resources/guides/transcribing-recordings' }] },
         { title: 'Mansa TTS', links: [{ label: 'Read text aloud', href: '/products/text-to-speech' }, { label: 'Voice notes', href: '/resources/tutorials/recording-a-voice-note' }, { label: 'African accents', href: LANGS }] },
         { title: 'Mansa Interpret', links: [{ label: 'Talk face to face', href: '/products/interpret' }, { label: 'See how it works', href: '/resources/blog/introducing-interpret' }, { label: 'Phone agents', href: '/products/voice-agents' }] },
       ],
@@ -151,7 +151,7 @@ export const AI = {
     items: [
       { icon: 'user', name: 'For individuals', text: 'The full power of Mansa Chat, free to start.', action: { label: 'Start free', href: LINKS.app } },
       { icon: 'users', name: 'For teams', text: 'Give every team Mansa Chat and Mansa Agent to research, write, translate and follow up faster.', action: { label: 'Explore Enterprise', href: '/enterprise' } },
-      { icon: 'phone', name: 'On your phone', text: 'Mansa Chat on iPhone and Android, with voice built in.', action: { label: 'Get the app', href: '/download' } },
+      // "On your phone" (the iPhone and Android apps) is on hold: see LAUNCH-HOLD.md.
     ],
   },
 } as const;
@@ -213,7 +213,7 @@ export const INTERPRET: Page = {
     {
       kind: 'features', items: [
         { icon: 'user', title: 'Serve every customer', text: 'Talk with people in the language they are most comfortable in, even when no interpreter is available.' },
-        { icon: 'globe', title: 'Use it where you already work', text: 'On the web, on iPhone and on Android, at a counter, in a clinic or out in the field.' },
+        { icon: 'globe', title: 'Use it where you already work', text: 'On the web, at a counter, in a clinic or out in the field.' },
         { icon: 'shield', title: 'Handle detailed conversations', text: 'Numbers, names and dates come through clearly, with a saved transcript in both languages.' },
       ],
     },
@@ -367,10 +367,10 @@ export const SPEECH: Page = {
     },
     { kind: 'custom', name: 'figures' },
     {
-      kind: 'features', center: true, look: 'card', title: 'Use it on the web, on your phone or through the API',
+      kind: 'features', center: true, look: 'card', title: 'Use it on the web or through the API',
       items: [
         { icon: 'chat', title: 'Mansa web app', text: 'Type or paste text and listen right away in the Mansa app.', action: { label: 'Open Mansa', href: LINKS.app } },
-        { icon: 'phone', title: 'Mansa mobile apps', text: 'Create voice notes on iPhone and Android and share them anywhere.', action: { label: 'Download apps', href: '/download' } },
+        // "Mansa mobile apps" is on hold: see LAUNCH-HOLD.md.
         { icon: 'code', title: 'Mansa TTS API', text: 'Add natural African voices to your own app or service.', action: DOCS },
       ],
     },
@@ -382,7 +382,7 @@ export const SPEECH: Page = {
         ['Can I use the audio for my business?', 'Teams use it for radio spots, voice prompts and announcements. Check our terms, or contact sales if you plan to use it at scale.'],
         ['Is there an API for Mansa TTS?', 'Yes. The Mansa API has a TTS endpoint, billed by the number of characters.'],
         ['How is my text kept private?', 'Our privacy policy explains what is stored and how to remove it. If your organization has its own rules, talk to us first.'],
-        ['How much does it cost?', 'Every plan includes monthly credits you can spend on speech. Through the API it costs $12 for 1 million characters.'],
+        ['How much does it cost?', 'Every plan includes monthly credits you can spend on speech. Through the API it costs $0.10 for 1,000 characters ($100 for 1 million).'],
       ],
     },
     { kind: 'custom', name: 'updates' },
@@ -437,7 +437,7 @@ export const VOICE_AGENTS: Page = {
       ],
     },
     {
-      kind: 'split', tone: 'dark', title: 'How to launch your first voice agent', text: 'Everything you need to get a Mansa Voice Agent live and answering calls.', media: { screen: 'balance', photo: 'night' }, actions: [{ label: 'Read the launch guide', href: '/resources/blog/hausa-phone-agent' }],
+      kind: 'split', tone: 'dark', title: 'How to launch your first voice agent', text: 'Everything you need to get a Mansa Voice Agent live and answering calls.', media: { screen: 'balance', photo: 'night' }, actions: [{ label: 'Read the Voice Agents docs', href: `${LINKS.docs}/voice-agents` }],
       items: [
         { title: 'Create the agent', text: 'Start from a template and set the default language.' },
         { title: 'Connect your data', text: 'Add the order or booking lookup the agent should use.' },

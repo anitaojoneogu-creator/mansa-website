@@ -15,12 +15,14 @@ export type Video = {
   photo: Photo;
   screen: string;
   url?: string;
+  /** On hold until confirmed: kept here, left off the site. See LAUNCH-HOLD.md. */
+  hold?: true;
   more: string[];
 };
 
 export const LEVELS = ['Getting started', 'Advanced workflows', 'Admin and teams'];
 
-export const VIDEOS: Video[] = [
+const ALL_VIDEOS: Video[] = [
   {
     shelf: 'tutorials', slug: 'what-is-mansa-agent', topic: 'Getting started', title: 'What is Mansa Agent?', time: '2:14', photo: 'hills', screen: 'agent',
     about: 'A quick tour of how Mansa Agent researches, plans and acts across your email, calendar and documents, and how you stay in control.',
@@ -93,42 +95,42 @@ export const VIDEOS: Video[] = [
   },
 
   {
-    shelf: 'events', slug: 'mansa-for-customer-support', topic: 'Recording', title: 'Mansa for customer support', time: '48:12', host: 'Adaeze Okafor, Kora Bank', photo: 'market', screen: 'order',
+    hold: true, shelf: 'events', slug: 'mansa-for-customer-support', topic: 'Recording', title: 'Mansa for customer support', time: '48:12', host: 'Adaeze Okafor, Kora Bank', photo: 'market', screen: 'order',
     about: 'How Kora Bank’s support team answers customers in Hausa, Yoruba and Pidgin from one inbox, and what they learned in their first three months.',
     learn: ['How to draft replies in the customer’s language', 'How to review and approve replies quickly', 'How to use transcribed calls to coach your team'],
     chapters: [['Introductions', '00:00'], ['Kora Bank’s support setup', '06:30'], ['Live demo', '21:15'], ['Questions and answers', '38:40']],
     more: ['getting-started-with-mansa', 'mansa-agent-for-small-businesses', 'teaching-with-mansa'],
   },
   {
-    shelf: 'events', slug: 'teaching-with-mansa', topic: 'Recording', title: 'Teaching with Mansa', time: '52:30', host: 'Neema Mollel, Nile Learning', photo: 'seeds', screen: 'swahili',
+    hold: true, shelf: 'events', slug: 'teaching-with-mansa', topic: 'Recording', title: 'Teaching with Mansa', time: '52:30', host: 'Neema Mollel, Nile Learning', photo: 'seeds', screen: 'swahili',
     about: 'How Nile Learning uses Mansa Chat and Mansa TTS to give students homework help in Swahili and English.',
     learn: ['How to set the right reading level', 'How to create practice questions', 'How to turn lessons into audio'],
     chapters: [['Introductions', '00:00'], ['Homework help in Swahili', '08:10'], ['Audio lessons', '27:45'], ['Questions and answers', '44:00']],
     more: ['getting-started-with-mansa', 'mansa-agent-for-small-businesses', 'mansa-for-customer-support'],
   },
   {
-    shelf: 'events', slug: 'building-with-the-mansa-api', topic: 'Recording', title: 'Building with the Mansa API', time: '41:05', host: 'Femi Adebayo, Mansa', photo: 'night', screen: 'code',
+    hold: true, shelf: 'events', slug: 'building-with-the-mansa-api', topic: 'Recording', title: 'Building with the Mansa API', time: '41:05', host: 'Femi Adebayo, Mansa', photo: 'night', screen: 'code',
     about: 'A walkthrough of the Mansa API, from your first request to choosing endpoints and watching usage.',
     learn: ['How to make your first Chat request', 'When to use the Translate, Transcribe and TTS endpoints', 'How billing in Mansa Credits works'],
     chapters: [['Getting a key', '00:00'], ['First request', '07:20'], ['Choosing endpoints', '19:50'], ['Usage and limits', '33:10']],
     more: ['getting-started-with-mansa', 'mansa-agent-for-small-businesses', 'mansa-for-customer-support'],
   },
   {
-    shelf: 'events', slug: 'voice-notes-in-two-minutes', topic: 'Short session', title: 'Voice notes in two minutes', time: '2:05', host: 'Mansa team', photo: 'meadow', screen: 'speech',
+    hold: true, shelf: 'events', slug: 'voice-notes-in-two-minutes', topic: 'Short session', title: 'Voice notes in two minutes', time: '2:05', host: 'Mansa team', photo: 'meadow', screen: 'speech',
     about: 'Write a message, pick a language and accent, and share it as a voice note.',
     learn: ['How to make and share a voice note'],
     chapters: [['Writing', '0:00'], ['Choosing a voice', '0:50'], ['Sharing', '1:30']],
     more: ['getting-started-with-mansa', 'mansa-agent-for-small-businesses', 'mansa-for-customer-support'],
   },
   {
-    shelf: 'events', slug: 'reply-in-auto', topic: 'Short session', title: 'Reply in Auto, explained', time: '1:48', host: 'Mansa team', photo: 'baobab', screen: 'ai',
+    hold: true, shelf: 'events', slug: 'reply-in-auto', topic: 'Short session', title: 'Reply in Auto, explained', time: '1:48', host: 'Mansa team', photo: 'baobab', screen: 'ai',
     about: 'How Mansa picks the reply language, and how to choose your own.',
     learn: ['How Reply in Auto works', 'How to set a language'],
     chapters: [['Reply in Auto', '0:00'], ['Choosing a language', '1:00']],
     more: ['getting-started-with-mansa', 'mansa-agent-for-small-businesses', 'mansa-for-customer-support'],
   },
   {
-    shelf: 'events', slug: 'your-first-automation', topic: 'Short session', title: 'Your first automation', time: '2:30', host: 'Mansa team', photo: 'evening', screen: 'agent',
+    hold: true, shelf: 'events', slug: 'your-first-automation', topic: 'Short session', title: 'Your first automation', time: '2:30', host: 'Mansa team', photo: 'evening', screen: 'agent',
     about: 'Turn a weekly task into a Mansa Agent automation in a few steps.',
     learn: ['How to describe the task', 'How to set the schedule'],
     chapters: [['The task', '0:00'], ['The schedule', '1:10'], ['Reviewing a run', '1:55']],
@@ -136,13 +138,13 @@ export const VIDEOS: Video[] = [
   },
 ];
 
-export type Workshop = { slug: string; title: string; starts: string; minutes: number; about: string; learn: string[]; agenda: [time: string, title: string][]; speakers: [name: string, role: string][]; photo: Photo; screen: string; more: string[] };
+export type Workshop = { slug: string; title: string; starts: string; minutes: number; about: string; learn: string[]; agenda: [time: string, title: string][]; speakers: [name: string, role: string][]; photo: Photo; screen: string; more: string[]; hold?: true };
 
 // Times are West Africa Time (UTC+1). The Figma calls both dates a Thursday, but 15 and 22 January 2027 are Fridays,
 // so the pages leave the weekday out. CONFIRM the dates before opening registration.
-export const WORKSHOPS: Workshop[] = [
+const ALL_WORKSHOPS: Workshop[] = [
   {
-    slug: 'getting-started-with-mansa', title: 'Getting started with Mansa', starts: '2027-01-15T14:00+01:00', minutes: 60, photo: 'grass', screen: 'ai',
+    hold: true, slug: 'getting-started-with-mansa', title: 'Getting started with Mansa', starts: '2027-01-15T14:00+01:00', minutes: 60, photo: 'grass', screen: 'ai',
     about: 'A live, hands-on introduction to Mansa for anyone new to the platform. We’ll set up an account together, try Mansa Chat in your language, translate a document and make a voice note, with time for your questions at the end.',
     learn: ['How to ask questions in your language and choose the reply language', 'How to translate documents and keep their layout', 'How to turn text into a voice note', 'Where Mansa Agent fits in your day'],
     agenda: [['2:00 PM', 'Welcome and quick tour'], ['2:10 PM', 'Your first chat in Mansa Chat'], ['2:25 PM', 'Translating a document'], ['2:40 PM', 'Voice notes with Mansa TTS'], ['2:50 PM', 'Questions and answers']],
@@ -150,7 +152,7 @@ export const WORKSHOPS: Workshop[] = [
     more: ['mansa-agent-for-small-businesses', 'mansa-for-customer-support', 'teaching-with-mansa'],
   },
   {
-    slug: 'mansa-agent-for-small-businesses', title: 'Mansa Agent for small businesses', starts: '2027-01-22T11:00+01:00', minutes: 60, photo: 'baobab', screen: 'agent',
+    hold: true, slug: 'mansa-agent-for-small-businesses', title: 'Mansa Agent for small businesses', starts: '2027-01-22T11:00+01:00', minutes: 60, photo: 'baobab', screen: 'agent',
     about: 'See how small business owners use Mansa Agent to handle email, scheduling, supplier research and weekly reports, so they can spend more time with customers.',
     learn: ['How to connect email and calendar safely', 'How to hand off supplier research', 'How to set up a weekly report automation', 'How approvals keep you in control'],
     agenda: [['11:00 AM', 'Welcome'], ['11:05 AM', 'What Mansa Agent can do'], ['11:20 AM', 'Live demo: inbox and calendar'], ['11:40 AM', 'Live demo: weekly report automation'], ['11:50 AM', 'Questions and answers']],
@@ -158,6 +160,13 @@ export const WORKSHOPS: Workshop[] = [
     more: ['getting-started-with-mansa', 'building-with-the-mansa-api', 'your-first-automation'],
   },
 ];
+
+// The event recordings and both workshops are on hold (sample hosts and speakers), so the Events page is too. See LAUNCH-HOLD.md.
+export const WORKSHOPS = ALL_WORKSHOPS.filter((w) => !w.hold);
+const keptVideos = ALL_VIDEOS.filter((x) => !x.hold);
+/** True when a session with this slug is on the site. */
+export const hasSession = (slug: string) => WORKSHOPS.some((w) => w.slug === slug) || keptVideos.some((x) => x.slug === slug);
+export const VIDEOS: Video[] = keptVideos.map((x) => ({ ...x, more: x.more.filter(hasSession) }));
 
 export function whenOf(w: Workshop) {
   const day = (o: Intl.DateTimeFormatOptions) => new Date(w.starts).toLocaleString('en-GB', { timeZone: 'Africa/Lagos', ...o });

@@ -132,7 +132,7 @@ export const ENTERPRISE: Page = {
       kind: 'features', icon: 'shield', center: true, title: 'Protection at every layer, from model to platform', id: 'privacy',
       items: [
         { title: 'Controls you set', text: 'Admin rules for products, languages, connectors and data apply to everyone in your organization.', links: [{ label: 'Team rollout guide', href: '/resources/guides/team-rollout' }, { label: 'Privacy policy', href: LINKS.privacy }] },
-        { title: 'Models built with care', text: 'Mansa models are tested on African languages before every release.', links: [{ label: 'Leaderboard', href: '/resources/leaderboard' }, { label: 'How we measure accuracy', href: '/resources/blog/measuring-accuracy' }, { label: 'Research', href: LINKS.research }] },
+        { title: 'Models built with care', text: 'Mansa models are tested on African languages before every release.', links: [{ label: 'Research', href: LINKS.research }] },
         { title: 'Open communication', text: 'We share service status and how our safeguards work.', links: [{ label: 'Developer docs', href: LINKS.docs }, { label: 'Terms', href: LINKS.terms }, { label: 'Ask our team', href: LINKS.sales }] },
       ],
     },
@@ -191,7 +191,7 @@ export const API: Page = {
     {
       kind: 'features', tone: 'cream', look: 'numbered', columns: 4, title: 'Built for business',
       items: [
-        { title: 'Usage-based pricing', text: 'Pay for what you use with Mansa Credits. No minimums to start.' },
+        { title: 'Usage-based pricing', text: 'Pay for what you use with Mansa Credits. Top up from $5 to start.' },
         { title: 'Custom rate limits and invoicing', text: 'Higher limits and monthly invoicing for larger teams.' },
         { title: 'Dedicated language work', text: 'Work with our research team on the languages and domains you need.' },
         { title: 'Help with deployment', text: 'Onboarding support from first call to launch.' },
@@ -225,6 +225,7 @@ export const CUSTOMER_STORIES: Page = {
   sections: [
     { kind: 'hero', label: 'Customer stories', title: 'Built with Mansa', text: 'How teams across Africa use Mansa to serve people in the languages they speak.', actions: [{ label: 'Get started', href: LINKS.app }, SALES] },
     { kind: 'logos', count: 8 },
+    { kind: 'quote', story: 'We Love Plants' },
     { kind: 'custom', name: 'results' },
     { kind: 'custom', name: 'all' },
     { kind: 'cta', photo: 'hills', title: 'Tell us what you want to build', actions: [SALES, { label: 'Try Mansa', href: LINKS.app }] },

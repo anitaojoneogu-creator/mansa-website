@@ -133,7 +133,7 @@ export const CAPABILITIES: Record<string, Page> = {
         kind: 'faq',
         items: [
           ['What is language mixing?', 'Language mixing, or code-switching, is moving between two or more languages in one message or sentence. Mansa follows it without asking you to choose a language first.'],
-          ['Which language pairs work best?', 'English mixed with Yoruba, Hausa, Igbo, Swahili, Twi and Nigerian Pidgin is tested most often. The leaderboard page shows our latest results.'],
+          ['Which language pairs work best?', 'English mixed with Yoruba, Hausa, Igbo, Swahili, Twi and Nigerian Pidgin is tested most often.'],
           ['Do I need to tell Mansa which languages I am using?', 'No. Mansa works it out from what you write or say.'],
           ['Can I mix more than two languages in one message?', 'Yes. Write the way you normally would, and Mansa reads each part in its own language.'],
           ['Does language mixing work with voice notes?', 'Yes. A voice note that moves between languages is transcribed and understood as one message.'],

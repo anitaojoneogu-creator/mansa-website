@@ -73,7 +73,7 @@ export function ModelPrice() {
     <Top at="API">
       <div className="api-price">
         <h2>Pay as you go with Mansa Credits</h2>
-        <p>API usage is billed by usage from your Mansa Credits balance. No minimum spend to start.</p>
+        <p>API usage is billed by usage from your Mansa Credits balance. Top up from $5 to start.</p>
         <div className="model-price">
           <div><h3>Mansa AI</h3><code>mansa-ai</code><p>Chat, writing, reasoning and translation in African languages.</p></div>
           <dl>{TOKENS.map(([name, price]) => <div key={name}><dt>{name}</dt><dd><strong>{price}</strong> per 1M tokens</dd></div>)}</dl>

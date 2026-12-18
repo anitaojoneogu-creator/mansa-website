@@ -1,6 +1,7 @@
 import type { Photo } from './types';
+import { STORIES } from './unverified';
 
-// CONFIRM BEFORE LAUNCH. The six customer stories, as written in the Figma. They look like sample companies and people.
+// The six customer stories, as written in the Figma. They are sample companies and people, so they are on hold: see LAUNCH-HOLD.md.
 // Names, quotes and headline results are in content/unverified.ts.
 export type Story = {
   slug: string;
@@ -21,7 +22,7 @@ export type Story = {
 
 const facts = (industry: string, location: string, products: string): Story['facts'] => [['Industry', industry], ['Location', location], ['Products', products]];
 
-export const STORY_PAGES: Story[] = [
+const ALL_PAGES: Story[] = [
   {
     slug: 'kora-bank', photo: 'market', tile: 'market', screen: 'loan',
     title: 'How Kora Bank answers customers in Hausa, Yoruba and Pidgin',
@@ -113,3 +114,6 @@ export const STORY_PAGES: Story[] = [
     more: ['zuri-logistics', 'nile-learning', 'savanna-health'],
   },
 ];
+
+/** The story pages of customers that are not on hold. */
+export const STORY_PAGES = ALL_PAGES.filter((p) => STORIES.some((s) => s.slug === p.slug));

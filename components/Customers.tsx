@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { file } from '@/content/site';
-import { CUSTOMER_COUNT, LOGOS, STORIES } from '@/content/unverified';
+import { LOGOS, STORIES } from '@/content/unverified';
 import { Picture } from './Screen';
 import { Eyebrow, Icon } from './ui';
 
@@ -44,7 +44,8 @@ export function CustomerWall() {
   return (
     <section className="section alt" aria-labelledby="wall-title">
       <div className="wrap wall">
-        <h2 id="wall-title"><b>{CUSTOMER_COUNT}</b> organizations across Africa trust Mansa</h2>
+        {/* The customer count (CUSTOMER_COUNT) is on hold until it is confirmed: see LAUNCH-HOLD.md. */}
+        <h2 id="wall-title">Organizations building with Mansa</h2>
         <LogoMarquee />
       </div>
     </section>

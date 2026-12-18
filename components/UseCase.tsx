@@ -1,6 +1,8 @@
+import { onSite } from '@/content/hold';
 import type { UseCase } from '@/content/use-cases';
 import { LINKS } from '@/content/site';
-import { sessionOf } from '@/content/videos';
+import { hasSession, sessionOf } from '@/content/videos';
+import { storyOf } from './Sections';
 import { Crumbs, QuoteCard, SectionView } from './Sections';
 import { ButtonLink, Go, Icon } from './ui';
 import { VideoCard } from './Videos';
@@ -39,20 +41,23 @@ export function UseCaseView({ useCase: u }: { useCase: UseCase }) {
           </div>
         </div>
       </section>
-      <section className="section sec" data-tone="paper">
-        <div className="wrap">
-          <div className="head"><h2>{u.voices.title}</h2></div>
-          <div className="grid" data-columns={3}>
-            <VideoCard session={sessionOf(u.voices.session)} />
-            {u.voices.stories.map((s) => <QuoteCard key={s} story={s} />)}
+      {/* What customers say. It hides while every customer it names is on hold (LAUNCH-HOLD.md). */}
+      {u.voices.stories.some((s) => storyOf(s)) && (
+        <section className="section sec" data-tone="paper">
+          <div className="wrap">
+            <div className="head"><h2>{u.voices.title}</h2></div>
+            <div className="grid" data-columns={3}>
+              {hasSession(u.voices.session) && <VideoCard session={sessionOf(u.voices.session)} />}
+              {u.voices.stories.map((s) => <QuoteCard key={s} story={s} />)}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
       <section className="section sec" data-tone="paper">
         <div className="wrap">
           <div className="head"><h2>{u.resources.title}</h2></div>
           <ul className="resource-cards">
-            {u.resources.links.map(([title, kind, href]) => <li key={title}><p className="mono">{kind}</p><h3><Go href={href}>{title}</Go></h3><Icon name={href.startsWith('/') ? 'arrow' : 'out'} /></li>)}
+            {u.resources.links.filter(([, , href]) => onSite(href)).map(([title, kind, href]) => <li key={title}><p className="mono">{kind}</p><h3><Go href={href}>{title}</Go></h3><Icon name={href.startsWith('/') ? 'arrow' : 'out'} /></li>)}
           </ul>
         </div>
       </section>

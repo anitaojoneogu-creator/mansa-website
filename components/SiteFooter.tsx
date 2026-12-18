@@ -16,10 +16,7 @@ export function SiteFooter() {
           <p>Africa’s AI thinking partner, built by African Languages Lab.</p>
           <div className="foot-apps">
             <ul className="social">{SOCIAL.map((s) => <li key={s.name}><Go href={s.href} aria-label={`Mansa on ${s.name}`}><Icon name={s.icon} /></Go></li>)}</ul>
-            <div className="stores">
-              <Go href="/download/iphone"><small>Download on the</small> App Store</Go>
-              <Go href="/download/android"><small>Get it on</small> Google Play</Go>
-            </div>
+            {/* The App Store and Google Play badges are on hold with the apps: see LAUNCH-HOLD.md. */}
             <p className="copyright">© 2026 Mansa by African Languages Lab</p>
           </div>
         </div>

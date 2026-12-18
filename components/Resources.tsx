@@ -1,4 +1,4 @@
-import { ARTICLES, articleHref, dateOf, shelf, TOPICS } from '@/content/articles';
+import { ARTICLES, articleHref, BLOG_TOPICS, dateOf, shelf } from '@/content/articles';
 import { type Language, LANGUAGES, type Mode } from '@/content/languages';
 import { ACADEMY, BLOG, BLOG_HOME, EVENTS, GUIDES, METHOD, NEWS, NEWS_TOPICS, SUPPORTED, TUTORIALS } from '@/content/pages/resources';
 import { file, CONTACT_EMAIL, LANGUAGE_COUNT, LINKS, SOCIAL } from '@/content/site';
@@ -28,7 +28,7 @@ function BlogHome() {
       <div className="blog-lead"><ArticleCard article={post(BLOG_HOME.lead)} level={2} text first /><ArticleCard article={post(BLOG_HOME.beside)} level={2} text first /></div>
       <h2>Featured</h2>
       <div className="grid" data-columns={3}>{BLOG_HOME.featured.map((slug) => <ArticleCard key={slug} article={post(slug)} text />)}</div>
-      <div className="blog-research">
+      {BLOG_HOME.research.length > 0 && <div className="blog-research">
         <h2>More from the African Languages Lab research team</h2>
         <ul>
           {BLOG_HOME.research.map(post).map((a, i) => (
@@ -36,7 +36,7 @@ function BlogHome() {
           ))}
         </ul>
         <Go className="text-link" href="/resources/blog?topic=research">All research <Icon name="arrow" /></Go>
-      </div>
+      </div>}
     </div>
   );
 }
@@ -45,7 +45,7 @@ export function Blog() {
   return (
     <div className="wrap blog">
       <Filter
-        what="posts" search="Search posts" topics={TOPICS} all="Home" title="Recently published" className="post-rows" step={8} home={<BlogHome />}
+        what="posts" search="Search posts" topics={BLOG_TOPICS} all="Home" title="Recently published" className="post-rows" step={8} home={<BlogHome />}
         // eslint-disable-next-line @next/next/no-img-element -- already sized, nothing to optimise
         intro={<><img src={file('/img/logo.webp')} alt="" width={72} height={72} /><h1>Mansa Blog</h1><p>{BLOG.description}</p></>}
         entries={shelf('blog').map((a) => ({ key: a.slug, topics: [a.topic], text: `${a.title} ${a.lead}`, node: <ArticleRow article={a} /> }))}
