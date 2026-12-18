@@ -101,3 +101,9 @@ Still up: *Introducing Mansa Interpret*, *Mansa Agent connectors*, *Why African 
 - **Languages.** TechCabal reported about 30 languages in production and data for more than 70. The site says "74+ African languages" throughout. That figure was confirmed, but someone may ask about the difference.
 - **Tutorials.** None of the Mansa Academy videos on the Tutorials page are published yet (see `content/videos.ts`). The pages show what each video covers, but there is nothing to watch. Add each video's address as `url` when it is ready.
 - **Native-speaker check.** Every African-language phrase on the product screens, in the hero transcript and in examples still needs a native speaker to check it (see `content/screens.ts`, `content/film.ts` and `content/products.ts`).
+
+## Carried over from the current live site
+
+- **Privacy Policy and Terms of Service** at `/privacy` and `/terms`, word for word, with the Ghana and United States versions. Keep these addresses: Mansa's Google sign-in points to the privacy policy. The words are in `content/legal.ts`.
+- **Analytics:** Google Tag Manager, Google Analytics and Amplitude, with the same IDs, in `components/Analytics.tsx`. They run only on mymansa.ai, so previews and staging don't count as visits.
+- **Old addresses:** the live repo's `firebase.json` redirects every address the old site had (`/ai`, `/tts`, `/resources/customer-stories`, the old use-case pages and so on) to the closest new page.

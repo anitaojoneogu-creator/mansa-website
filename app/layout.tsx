@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import { Analytics } from '@/components/Analytics';
 import { cardOf, SITE } from '@/components/seo';
 import { BASE, LANGUAGE_COUNT } from '@/content/site';
 import './globals.css';
@@ -55,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${sora.variable} ${soraExt.variable} ${african.variable} ${mono.variable} ${monoAccents.variable}`}>
       {/* Browser extensions add attributes to the body before the page starts, which React would report as an error. */}
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>{children}{!BASE && <Analytics />}</body>
     </html>
   );
 }

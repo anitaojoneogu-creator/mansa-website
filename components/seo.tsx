@@ -47,6 +47,8 @@ export const ENTRIES: Entry[] = [
   fromPage('/enterprise/mansa-for-enterprise', ENTERPRISE.ENTERPRISE),
   fromPage('/enterprise/customers', ENTERPRISE.CUSTOMER_STORIES),
   fromPage('/enterprise/contact-sales', ENTERPRISE.CONTACT_SALES),
+  { path: '/privacy', name: 'Privacy Policy', description: 'How African Languages Lab AI Solutions LTD collects, uses and protects personal information across Mansa and related services.', photo: 'hills' },
+  { path: '/terms', name: 'Terms of Service', description: 'The terms for using Mansa, operated by African Languages Lab.', photo: 'hills' },
   ...STORY_PAGES.map((s): Entry => ({ path: `/enterprise/customers/${s.slug}`, name: s.title, description: s.about, photo: s.photo })),
   fromPage('/pricing', PRICING.INDIVIDUAL),
   fromPage('/pricing/enterprise', PRICING.ENTERPRISE_PRICING),

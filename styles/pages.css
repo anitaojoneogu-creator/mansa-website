@@ -34,6 +34,12 @@
 .prose > * + * { margin-top: 1.375rem; }
 .prose h2 { margin-top: 3rem; font-size: 1.8125rem; }
 .prose h2 + * { margin-top: 1rem; }
+/* Legal pages number their sections down to three levels: 4, 4.1 and 4.2.1. */
+.legal h3 { margin-top: 2.25rem; font-size: 1.25rem; }
+.legal h4 { margin-top: 1.75rem; font-size: 1.0625rem; font-weight: 600; }
+.legal :is(h3, h4) + * { margin-top: .75rem; }
+.legal a { text-decoration: underline; text-underline-offset: .15em; }
+.legal-versions .tab-panels { margin-top: 1.5rem; }
 .prose strong { font-weight: 600; }
 .prose li + li { margin-top: .875rem; }
 .prose ul li { position: relative; padding-left: 1.5rem; }

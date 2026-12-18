@@ -14,8 +14,8 @@ export const LINKS = {
   lab: 'https://www.africanlanguageslab.com',
   research: 'https://www.africanlanguageslab.com/research',
   careers: 'https://www.swarmintelligencehub.ai/opportunities',
-  privacy: `${LIVE_SITE}/privacy`,
-  terms: `${LIVE_SITE}/terms`,
+  privacy: '/privacy',
+  terms: '/terms',
   sales: '/enterprise/contact-sales',
 };
 export const CONTACT_EMAIL = 'info@africanlanguageslab.com';
